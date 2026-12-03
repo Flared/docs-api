@@ -10,7 +10,7 @@ import GatedAccessFeature from '/snippets/gated-access-feature.mdx';
 
   <Step title="Create an intel request">
     Use the
-    [threat_flow/intel/requests <Icon icon="code" size={16} />](/api-reference/v4/endpoints/create-intel-request)
+    [threat_flow/intel/requests <Icon icon="code" size={16} />](/api-reference/v4/endpoints/threat-flow/create-an-intel-request)
     endpoint to queue the generation of a report for a given question.
 
     Send the intelligence question in `question`. Include any time window in the
@@ -21,7 +21,7 @@ import GatedAccessFeature from '/snippets/gated-access-feature.mdx';
 
   <Step title="Poll the intel request">
     Use the
-    [threat_flow/intel/requests/\{id\} <Icon icon="code" size={16} />](/api-reference/v4/endpoints/get-intel-request)
+    [threat_flow/intel/requests/\{id\} <Icon icon="code" size={16} />](/api-reference/v4/endpoints/threat-flow/get-an-intel-request)
     endpoint to poll the request's status.
 
     Generation typically takes 10 to 15 minutes. While the request is in progress, `status` will be
@@ -30,7 +30,7 @@ import GatedAccessFeature from '/snippets/gated-access-feature.mdx';
 
     Once completed, the report identified by `result.report_id` can be retrieved for up to 30 days
     with the
-    [threat_flow/reports/\{id\} <Icon icon="code" size={16} />](/api-reference/v4/endpoints/get-report)
+    [threat_flow/reports/\{id\} <Icon icon="code" size={16} />](/api-reference/v4/endpoints/threat-flow/get-a-report)
     endpoint.
   </Step>
 

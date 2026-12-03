@@ -1,6 +1,6 @@
 ---
-title: "Search"
-openapi: firework-v2-openapi get /firework/v2/search/
+openapi: firework-v2-openapi post /firework/v2/search/
+title: Search
 ---
 
 import PermissionReadTenant from '/snippets/permission-read-tenant.mdx'
@@ -9,7 +9,7 @@ import PermissionReadTenant from '/snippets/permission-read-tenant.mdx'
 
 <Warning>
 **DEPRECATED:** This endpoint should be replaced by
-[/firework/v4/events/global/_search <Icon icon="code" size={16} />](/api-reference/v4/endpoints/global-search)
+[/firework/v4/events/global/_search <Icon icon="code" size={16} />](/api-reference/v4/endpoints/events/search-events-globally)
 </Warning>
 
 import GlobalSearchApiQuotaNote from '/snippets/global-search-api-quota-note.mdx';

@@ -17,16 +17,16 @@ Release notes for the Flare Platform can be found on the [product documentation 
 </Update>
 
 <Update label="2026-10" description="API - October 2026">
-  Added a new [Stream Audit Logs Endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/public/search-audit-logs) to search the audit logs of an organization.
+  Added a new [Stream Audit Logs Endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/audit-logs/search-audit-logs) to search the audit logs of an organization.
 </Update>
 
 <Update label="2026-09" description="API - September 2026">
-  Added a new [Explain Identifier Event URL Endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/explain-identifier-event) to provide evidence as to how an event matches to an identifier.
+  Added a new [Explain Identifier Event URL Endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/events/explain-an-identifier-match) to provide evidence as to how an event matches to an identifier.
 </Update>
 
 
 <Update label="2026-08" description="API - August 2026">
-  Added a new [Create Presigned Upload URL Endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/create-presigned-upload-url) to upload files for later submission to Sandbox for analysis.
+  Added a new [Create Presigned Upload URL Endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/sandbox/create-a-sandbox-upload-url) to upload files for later submission to Sandbox for analysis.
 </Update>
 
 <Update label="2026-07" description="API - July 2026">
@@ -38,12 +38,12 @@ Release notes for the Flare Platform can be found on the [product documentation 
 </Update>
 
 <Update label="2026-05" description="API - May 2026">
-  The `imported_at` filter now works for all query types in the [Global Search Credentials Endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/credentials-global-search)
+  The `imported_at` filter now works for all query types in the [Global Search Credentials Endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/credentials/search-leaked-credentials)
   and the [ASTP Search Credentials Endpoint <Icon icon="code" size={16} />](/api-reference/astp/endpoints/post-credentials-search).
 </Update>
 
 <Update label="2026-04" description="API - April 2026">
-  Added new endpoints to manage [Matching Policies <Icon icon="code" size={16} />](/api-reference/v4/endpoints/list-matching-policies).
+  Added new endpoints to manage [Matching Policies <Icon icon="code" size={16} />](/api-reference/v4/endpoints/matching-policies/list-matching-policies).
 
   This is useful for customers who want precise control over which events appear in an Identifier’s feed, either by including or excluding events based on keywords, or by scoping results with a specific search query.
 
@@ -55,7 +55,7 @@ Release notes for the Flare Platform can be found on the [product documentation 
 </Update>
 
 <Update label="2026-03" description="API - March 2026">
-  Added new value for the `include` parameter in the [Global Search Credentials Endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/credentials-global-search).
+  Added new value for the `include` parameter in the [Global Search Credentials Endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/credentials/search-leaked-credentials).
 
   Added documentation for the `include` parameter in the [ASTP Search Credentials Endpoint <Icon icon="code" size={16} />](/api-reference/astp/endpoints/post-credentials-search).
 
@@ -101,7 +101,7 @@ Release notes for the Flare Platform can be found on the [product documentation 
 </Update>
 
 <Update label="2025-11" description="API - November 2025">
-  Added a [Global Search Credentials Endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/credentials-global-search).
+  Added a [Global Search Credentials Endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/credentials/search-leaked-credentials).
   This new endpoint allows for searching in all of Flare's credentials and counts towards the Global Search quota.
   This is useful for customers that don't have ASTP access.
 </Update>
@@ -204,7 +204,7 @@ client = FlareApiClient.from_env()
   was updated with an example usage.
 
   Released new
-  [event actions endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/event-actions).
+  [event actions endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/events/apply-an-action-to-events).
   It allows ignoring, unignoring, remediating and unremediating events.
 </Update>
 
@@ -229,7 +229,7 @@ client = FlareApiClient.from_env()
   to help you quickly address specific customer needs.
 
   Released new
-  [global search endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/global-search)
+  [global search endpoint <Icon icon="code" size={16} />](/api-reference/v4/endpoints/events/search-events-globally)
   with simpler-to-use filters.
 
   Released new
