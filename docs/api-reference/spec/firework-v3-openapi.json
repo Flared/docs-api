@@ -17,16 +17,19 @@
     ],
     "tags": [
         {
-            "description": "Read and manage a tenant's identifiers",
-            "name": "identifiers"
+            "description": "Identifiers are the assets a tenant monitors, such as domains, keywords and email addresses. Includes recommendations and authorization of sensitive identifiers.",
+            "name": "Identifiers"
         }
     ],
     "paths": {
         "/firework/v3/identifiers/": {
             "get": {
+                "deprecated": true,
+                "description": "Return a page of the identifiers of the tenant the caller is acting in, each with its domain enrichment, event count and rate limits. Results are sorted by `order_by` in ascending order; `size` defaults to 20 and is capped at 100. To get the next page, pass the `next` value of the previous response in `from`. `total_count` is the number of identifiers matching the filters and can be 0 when counting is turned off for the tenant. Requires read access to the tenant's identifiers. Deprecated: use `GET /firework/v4/identifiers/` instead.",
                 "operationId": "get_identifiers_endpoint",
                 "parameters": [
                     {
+                        "description": "Return only identifiers created by this group of sources; defaults to `ALL`.",
                         "in": "query",
                         "name": "source_group",
                         "schema": {
@@ -44,6 +47,7 @@
                         }
                     },
                     {
+                        "description": "Field used to sort the identifiers; defaults to `id`.",
                         "in": "query",
                         "name": "order_by",
                         "schema": {
@@ -57,6 +61,7 @@
                         }
                     },
                     {
+                        "description": "Return only identifiers that have these properties.",
                         "explode": true,
                         "in": "query",
                         "name": "properties",
@@ -77,6 +82,7 @@
                         "style": "form"
                     },
                     {
+                        "description": "Return only identifiers of these types.",
                         "explode": true,
                         "in": "query",
                         "name": "types",
@@ -109,6 +115,7 @@
                         "style": "form"
                     },
                     {
+                        "description": "When true, return disabled identifiers instead of enabled ones; defaults to false.",
                         "in": "query",
                         "name": "is_disabled",
                         "schema": {
@@ -117,6 +124,7 @@
                         }
                     },
                     {
+                        "description": "Return only identifiers whose name contains this text, ignoring case.",
                         "in": "query",
                         "name": "q",
                         "schema": {
@@ -124,6 +132,7 @@
                         }
                     },
                     {
+                        "description": "When true, `q` must equal the identifier name exactly; defaults to false.",
                         "in": "query",
                         "name": "exact_matches_only",
                         "schema": {
@@ -132,6 +141,7 @@
                         }
                     },
                     {
+                        "description": "Return only identifiers of this identifier group; `false` returns identifiers that are in no group.",
                         "in": "query",
                         "name": "parent_group_id",
                         "schema": {
@@ -139,6 +149,7 @@
                         }
                     },
                     {
+                        "description": "Maximum number of identifiers to return; defaults to 20, capped at 100.",
                         "in": "query",
                         "name": "size",
                         "schema": {
@@ -147,6 +158,7 @@
                         }
                     },
                     {
+                        "description": "Pagination cursor: pass the `next` value of the previous response to get the following page, omit it for the first page.",
                         "in": "query",
                         "name": "from",
                         "schema": {
@@ -164,18 +176,32 @@
                             }
                         },
                         "description": "Success"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HttpError"
+                                }
+                            }
+                        },
+                        "description": "The caller lacks the required permission (`FORBIDDEN`)."
                     }
                 },
+                "summary": "List identifiers",
                 "tags": [
-                    "identifiers"
+                    "Identifiers"
                 ]
             }
         },
         "/firework/v3/identifiers/{identifier_id}": {
             "get": {
+                "deprecated": true,
+                "description": "Return one identifier of the tenant the caller is acting in under `identifier`, with its rate limits. `enrichments` and `event_count` are not computed by this operation and are returned as null; use the list operation to get them. Requires read access to the identifier. Deprecated: use `GET /firework/v4/identifiers/{identifier_id}` instead.",
                 "operationId": "get_identifier_endpoint",
                 "parameters": [
                     {
+                        "description": "ID of the identifier.",
                         "in": "path",
                         "name": "identifier_id",
                         "required": true,
@@ -194,18 +220,41 @@
                             }
                         },
                         "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HttpError"
+                                }
+                            }
+                        },
+                        "description": "The identifier does not exist in the caller's tenant."
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HttpError"
+                                }
+                            }
+                        },
+                        "description": "The caller lacks the required permission (`FORBIDDEN`)."
                     }
                 },
+                "summary": "Get an identifier",
                 "tags": [
-                    "identifiers"
+                    "Identifiers"
                 ]
             }
         },
         "/firework/v3/identifiers/{identifier_id}/feed/credentials": {
             "get": {
+                "description": "Return a page of the leaked credentials found in the feed of an identifier, most recent first. To get the next page, pass the `next` value of the previous response in `from`; `total_count` is not computed and is returned as null. Requires read access to the identifier and the credentials browser permission, otherwise 403 `FORBIDDEN` is returned.",
                 "operationId": "get_leaked_credentials_feed_endpoint",
                 "parameters": [
                     {
+                        "description": "ID of the identifier.",
                         "in": "path",
                         "name": "identifier_id",
                         "required": true,
@@ -214,6 +263,7 @@
                         }
                     },
                     {
+                        "description": "Maximum number of credentials to return; defaults to 20.",
                         "in": "query",
                         "name": "size",
                         "schema": {
@@ -222,6 +272,7 @@
                         }
                     },
                     {
+                        "description": "Pagination cursor: pass the `next` value of the previous response to get the following page, omit it for the first page.",
                         "in": "query",
                         "name": "from",
                         "schema": {
@@ -239,10 +290,31 @@
                             }
                         },
                         "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HttpError"
+                                }
+                            }
+                        },
+                        "description": "The identifier does not exist in the caller's tenant."
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HttpError"
+                                }
+                            }
+                        },
+                        "description": "The caller lacks read access to the identifier or the credentials browser permission (`FORBIDDEN`)."
                     }
                 },
+                "summary": "List an identifier's leaked credentials",
                 "tags": [
-                    "identifiers"
+                    "Identifiers"
                 ]
             }
         }
@@ -263,21 +335,42 @@
             }
         },
         "schemas": {
+            "PaginatedIdentifiers": {
+                "properties": {
+                    "next": {
+                        "description": "Cursor to send in the next request to continue after this page, or `null` when no further page is available.",
+                        "type": "string"
+                    },
+                    "items": {
+                        "description": "Results of the current page.",
+                        "items": {
+                            "$ref": "#/components/schemas/Identifier"
+                        },
+                        "type": "array"
+                    }
+                },
+                "type": "object"
+            },
             "Identifier": {
                 "properties": {
                     "id": {
+                        "description": "ID of the identifier.",
                         "type": "integer"
                     },
                     "tenant_id": {
+                        "description": "ID of the tenant that owns the identifier.",
                         "type": "integer"
                     },
                     "feed_id": {
+                        "description": "ID of the feed holding the identifier's events.",
                         "type": "integer"
                     },
                     "feed_owner_id": {
+                        "description": "ID of the feed owner linking the identifier to its feed.",
                         "type": "integer"
                     },
                     "type": {
+                        "description": "Type of the identifier, which defines the shape of `data`.",
                         "enum": [
                             "domain",
                             "name",
@@ -302,6 +395,7 @@
                         "type": "string"
                     },
                     "search_types": {
+                        "description": "Event types monitored for the identifier.",
                         "items": {
                             "enum": [
                                 "attachment",
@@ -377,32 +471,39 @@
                         "type": "array"
                     },
                     "experimental_search_types": {
+                        "description": "Experimental event types monitored for the identifier.",
                         "items": {
                             "type": "string"
                         },
                         "type": "array"
                     },
                     "risks": {
+                        "description": "Risk scores monitored for the identifier, from 1 (info) to 5 (critical).",
                         "items": {
                             "type": "integer"
                         },
                         "type": "array"
                     },
                     "name": {
+                        "description": "Display name of the identifier.",
                         "minLength": 1,
                         "type": "string"
                     },
                     "asset_uuid": {
+                        "description": "UUID of the asset monitored by the identifier.",
                         "type": "string"
                     },
                     "data": {
+                        "description": "Monitored value and its options; the attributes depend on `type`.",
                         "properties": {},
                         "type": "object"
                     },
                     "fetching_progress": {
+                        "description": "Estimated progress of the initial event collection, from 0 to 100, based on the time elapsed since `data_updated_at`.",
                         "type": "integer"
                     },
                     "count": {
+                        "description": "Number of identifiers this identifier counts for in the identifier usage.",
                         "type": "integer"
                     },
                     "urn": {
@@ -410,12 +511,15 @@
                         "type": "string"
                     },
                     "is_disabled": {
+                        "description": "Whether the identifier is disabled.",
                         "type": "boolean"
                     },
                     "is_critical": {
+                        "description": "Whether the identifier is flagged as critical.",
                         "type": "boolean"
                     },
                     "source": {
+                        "description": "How the identifier was created.",
                         "enum": [
                             "USER",
                             "SYSTEM_RELATION",
@@ -428,22 +532,32 @@
                         "type": "string"
                     },
                     "enrichments": {
+                        "description": "Enrichment data of the monitored asset keyed by enrichment type (`domain`), null when not computed.",
                         "properties": {},
                         "type": "object"
                     },
                     "data_updated_at": {
+                        "description": "Date and time the identifier data was last updated.",
                         "format": "date-time",
                         "type": "string"
                     },
                     "event_count": {
+                        "description": "Number of events in the identifier's feed, null when not computed.",
                         "type": "integer"
                     },
                     "first_rate_limited_at": {
+                        "description": "Date and time the identifier was first rate limited, null when it is not rate limited.",
                         "format": "date-time",
                         "type": "string"
                     },
                     "rate_limits": {
-                        "$ref": "#/components/schemas/IdentifierRateLimits"
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/IdentifierRateLimits"
+                            }
+                        ],
+                        "description": "Rate limits applied to the identifier's feed.",
+                        "type": "object"
                     }
                 },
                 "required": [
@@ -460,20 +574,24 @@
             "IdentifierRateLimits": {
                 "properties": {
                     "first_rate_limited_at": {
+                        "description": "Earliest first rate limit date across all event types, null when the identifier is not rate limited.",
                         "format": "date-time",
                         "type": "string"
                     },
                     "last_rate_limited_at": {
+                        "description": "Latest rate limit date across all event types, null when the identifier is not rate limited.",
                         "format": "date-time",
                         "type": "string"
                     },
                     "activity_types": {
+                        "description": "Event types that were rate limited.",
                         "items": {
                             "type": "string"
                         },
                         "type": "array"
                     },
                     "items": {
+                        "description": "Rate limit details, one entry per event type.",
                         "items": {
                             "$ref": "#/components/schemas/IdentifierRateLimit"
                         },
@@ -485,14 +603,17 @@
             "IdentifierRateLimit": {
                 "properties": {
                     "first_rate_limited_at": {
+                        "description": "Date and time the feed was first rate limited for this event type.",
                         "format": "date-time",
                         "type": "string"
                     },
                     "last_rate_limited_at": {
+                        "description": "Date and time the feed was last rate limited for this event type.",
                         "format": "date-time",
                         "type": "string"
                     },
                     "activity_type": {
+                        "description": "Event type that was rate limited.",
                         "type": "string"
                     }
                 },
@@ -503,16 +624,15 @@
                 ],
                 "type": "object"
             },
-            "PaginatedIdentifiers": {
+            "HttpError": {
                 "properties": {
-                    "next": {
+                    "message": {
+                        "description": "Human-readable description of the error.",
                         "type": "string"
                     },
-                    "items": {
-                        "items": {
-                            "$ref": "#/components/schemas/Identifier"
-                        },
-                        "type": "array"
+                    "code": {
+                        "description": "Machine-readable error code.",
+                        "type": "string"
                     }
                 },
                 "type": "object"
@@ -520,9 +640,11 @@
             "PaginatedCredentials": {
                 "properties": {
                     "next": {
+                        "description": "Cursor to send in the next request to continue after this page, or `null` when no further page is available.",
                         "type": "string"
                     },
                     "items": {
+                        "description": "Results of the current page.",
                         "items": {
                             "$ref": "#/components/schemas/LeakActivityCredential"
                         },
