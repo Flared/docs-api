@@ -78,24 +78,24 @@
               {
                 "group": "Events",
                 "pages": [
-                  "api-reference/v2/endpoints/activities/get-fireworkv2activities-",
-                  "api-reference/v4/endpoints/get-event",
-                  "api-reference/v4/endpoints/expand-event-field",
-                  "api-reference/v2/endpoints/activities/get-fireworkv2activities--ai_assistance",
-                  "api-reference/v4/endpoints/event-actions",
-                  "api-reference/v4/endpoints/credential-actions",
-                  "api-reference/v4/endpoints/public/update-tenant-metadata",
-                  "api-reference/v4/endpoints/explain-identifier-event"
+                  "api-reference/v2/endpoints/events/get-an-event",
+                  "api-reference/v4/endpoints/events/get-an-event",
+                  "api-reference/v4/endpoints/events/expand-an-event-field",
+                  "api-reference/v2/endpoints/events/explain-an-event-with-ai",
+                  "api-reference/v4/endpoints/events/apply-an-action-to-events",
+                  "api-reference/v4/endpoints/credentials/apply-an-action-to-credentials",
+                  "api-reference/v4/endpoints/events/update-event-tenant-metadata",
+                  "api-reference/v4/endpoints/events/explain-an-identifier-match"
                 ]
               },
               {
                 "group": "Event Feeds",
                 "pages": [
-                  "api-reference/v4/endpoints/current-tenant-feed",
-                  "api-reference/v2/endpoints/me/get-fireworkv2mefeedcredentials",
-                  "api-reference/v3/endpoints/identifiers/get-fireworkv3identifiers-feedcredentials",
-                  "api-reference/v4/endpoints/identifier-feed",
-                  "api-reference/v4/endpoints/identifier-group-feed"
+                  "api-reference/v4/endpoints/events/search-tenant-events",
+                  "api-reference/v2/endpoints/account/list-tenant-leaked-credentials",
+                  "api-reference/v3/endpoints/identifiers/list-an-identifiers-leaked-credentials",
+                  "api-reference/v4/endpoints/events/search-identifier-events",
+                  "api-reference/v4/endpoints/events/search-identifier-group-events"
                 ]
               }
             ]
@@ -103,8 +103,8 @@
           {
             "group": "Global Search API",
             "pages": [
-              "api-reference/v4/endpoints/global-search",
-              "api-reference/v4/endpoints/credentials-global-search"
+              "api-reference/v4/endpoints/events/search-events-globally",
+              "api-reference/v4/endpoints/credentials/search-leaked-credentials"
             ]
           },
           {
@@ -132,100 +132,100 @@
               {
                 "group": "Identifiers",
                 "pages": [
-                  "api-reference/v4/endpoints/list-identifiers",
-                  "api-reference/v4/endpoints/create-identifier",
-                  "api-reference/v4/endpoints/update-identifier",
-                  "api-reference/v4/endpoints/retrieve-identifier",
-                  "api-reference/v4/endpoints/delete-identifier"
+                  "api-reference/v4/endpoints/identifiers/list-identifiers",
+                  "api-reference/v4/endpoints/identifiers/create-an-identifier",
+                  "api-reference/v4/endpoints/identifiers/update-an-identifier",
+                  "api-reference/v4/endpoints/identifiers/get-an-identifier",
+                  "api-reference/v4/endpoints/identifiers/delete-an-identifier"
                 ]
               },
               {
                 "group": "Identifier Groups",
                 "pages": [
-                  "api-reference/v2/endpoints/identifiers/get-fireworkv2assetsgroups",
-                  "api-reference/v2/endpoints/identifiers/post-fireworkv2assetsgroups",
-                  "api-reference/v2/endpoints/identifiers/get-fireworkv2assetsgroups-1",
-                  "api-reference/v2/endpoints/identifiers/delete-fireworkv2assetsgroups"
+                  "api-reference/v2/endpoints/identifiers/list-identifier-groups",
+                  "api-reference/v2/endpoints/identifiers/create-an-identifier-group",
+                  "api-reference/v2/endpoints/identifiers/get-an-identifier-group",
+                  "api-reference/v2/endpoints/identifiers/delete-an-identifier-group"
                 ]
               },
               {
                 "group": "Identifier Recommendations",
                 "pages": [
-                  "api-reference/v4/endpoints/fetch-identifier-recommendations",
-                  "api-reference/v4/endpoints/create-action-for-identifier-recommendations"
+                  "api-reference/v4/endpoints/identifiers/list-identifier-recommendations",
+                  "api-reference/v4/endpoints/identifiers/accept-or-reject-identifier-recommendations"
                 ]
               },
               {
                 "group": "Matching Policies",
                 "pages": [
-                  "api-reference/v4/endpoints/list-matching-policies",
-                  "api-reference/v4/endpoints/list-matching-policies-by-identifier-id",
-                  "api-reference/v4/endpoints/create-matching-policy",
-                  "api-reference/v4/endpoints/update-matching-policy",
-                  "api-reference/v4/endpoints/get-matching-policy",
-                  "api-reference/v4/endpoints/delete-matching-policy",
-                  "api-reference/v4/endpoints/list-policy-assignments",
-                  "api-reference/v4/endpoints/assign-policy",
-                  "api-reference/v4/endpoints/unassign-policy"
+                  "api-reference/v4/endpoints/matching-policies/list-matching-policies",
+                  "api-reference/v4/endpoints/matching-policies/list-the-matching-policies-of-an-identifier",
+                  "api-reference/v4/endpoints/matching-policies/create-a-matching-policy",
+                  "api-reference/v4/endpoints/matching-policies/update-a-matching-policy",
+                  "api-reference/v4/endpoints/matching-policies/get-a-matching-policy",
+                  "api-reference/v4/endpoints/matching-policies/delete-a-matching-policy",
+                  "api-reference/v4/endpoints/matching-policies/list-the-identifiers-assigned-to-a-matching-policy",
+                  "api-reference/v4/endpoints/matching-policies/assign-a-matching-policy-to-identifiers",
+                  "api-reference/v4/endpoints/matching-policies/unassign-a-matching-policy-from-identifiers"
                 ]
               },
               {
                 "group": "Alerts",
                 "pages": [
-                  "api-reference/v2/endpoints/identifiers/get-fireworkv2assets-alerts",
-                  "api-reference/v2/endpoints/identifiers/post-fireworkv2assets-alerts",
-                  "api-reference/v2/endpoints/identifiers/put-fireworkv2assets-alerts",
-                  "api-reference/v2/endpoints/identifiers/delete-fireworkv2assets-alerts",
-                  "api-reference/v2/endpoints/identifiers/get-fireworkv2assetsgroups-alerts",
-                  "api-reference/v2/endpoints/identifiers/post-fireworkv2assetsgroups-alerts",
-                  "api-reference/v2/endpoints/identifiers/put-fireworkv2assetsgroups-alerts",
-                  "api-reference/v2/endpoints/identifiers/delete-fireworkv2assetsgroups-alerts"
+                  "api-reference/v2/endpoints/identifiers/list-an-identifiers-alerts",
+                  "api-reference/v2/endpoints/identifiers/create-an-identifier-alert",
+                  "api-reference/v2/endpoints/identifiers/update-an-identifier-alert",
+                  "api-reference/v2/endpoints/identifiers/delete-an-identifier-alert",
+                  "api-reference/v2/endpoints/identifiers/list-an-identifier-groups-alerts",
+                  "api-reference/v2/endpoints/identifiers/create-an-identifier-group-alert",
+                  "api-reference/v2/endpoints/identifiers/update-an-identifier-group-alert",
+                  "api-reference/v2/endpoints/identifiers/delete-an-identifier-group-alert"
                 ]
               },
               {
                 "group": "Current User",
                 "pages": [
-                  "api-reference/v2/endpoints/me/get-fireworkv2meprofile",
-                  "api-reference/v2/endpoints/me/get-fireworkv2metenants",
-                  "api-reference/v2/endpoints/me/put-fireworkv2meprofile"
+                  "api-reference/v2/endpoints/account/get-the-current-user-profile",
+                  "api-reference/v2/endpoints/account/list-the-current-user-tenants",
+                  "api-reference/v2/endpoints/account/update-the-current-user-profile"
                 ]
               },
               {
                 "group": "Organization Members",
                 "pages": [
-                  "api-reference/v2/endpoints/organizations/get-fireworkv2organizations-members",
-                  "api-reference/v2/endpoints/organizations/post-fireworkv2organizations-members",
-                  "api-reference/v2/endpoints/organizations/get-fireworkv2organizations-members-1",
-                  "api-reference/v2/endpoints/organizations/put-fireworkv2organizations-members",
-                  "api-reference/v2/endpoints/organizations/post-fireworkv2organizations-members-enable",
-                  "api-reference/v2/endpoints/organizations/post-fireworkv2organizations-members-disable",
-                  "api-reference/v2/endpoints/organizations/get-fireworkv2organizations-members-tenants",
-                  "api-reference/v2/endpoints/organizations/post-fireworkv2organizations-members-permissions"
+                  "api-reference/v2/endpoints/account/list-organization-members",
+                  "api-reference/v2/endpoints/account/create-an-organization-member",
+                  "api-reference/v2/endpoints/account/get-an-organization-member",
+                  "api-reference/v2/endpoints/account/update-an-organization-member",
+                  "api-reference/v2/endpoints/account/enable-an-organization-member",
+                  "api-reference/v2/endpoints/account/disable-an-organization-member",
+                  "api-reference/v2/endpoints/account/list-tenants-of-a-member",
+                  "api-reference/v2/endpoints/account/set-an-organization-member-permission"
                 ]
               },
               {
                 "group": "Reporting",
                 "pages": [
-                  "api-reference/v2/endpoints/reporting/get-fireworkv2reportingreports",
-                  "api-reference/v2/endpoints/reporting/post-fireworkv2reportingreports",
-                  "api-reference/v2/endpoints/reporting/get-fireworkv2reportingreports-1",
-                  "api-reference/v2/endpoints/reporting/patch-fireworkv2reportingreports",
-                  "api-reference/v2/endpoints/reporting/delete-fireworkv2reportingreports",
-                  "api-reference/v2/endpoints/reporting/post-fireworkv2reportingreports-archive",
-                  "api-reference/v2/endpoints/reporting/get-fireworkv2reportingreports-download"
+                  "api-reference/v2/endpoints/reports/list-reports",
+                  "api-reference/v2/endpoints/reports/create-a-report",
+                  "api-reference/v2/endpoints/reports/get-a-report",
+                  "api-reference/v2/endpoints/reports/update-a-report",
+                  "api-reference/v2/endpoints/reports/delete-a-report",
+                  "api-reference/v2/endpoints/reports/archive-a-report",
+                  "api-reference/v2/endpoints/reports/download-a-report"
                 ]
               },
               {
                 "group": "Tenants",
                 "pages": [
-                  "api-reference/v2/endpoints/organizations/get-fireworkv2organizations-tenants",
-                  "api-reference/v2/endpoints/organizations/post-fireworkv2organizations-tenants",
-                  "api-reference/v2/endpoints/tenants/get-fireworkv2tenants",
-                  "api-reference/v2/endpoints/tenants/put-fireworkv2tenants",
-                  "api-reference/v2/endpoints/tenants/post-fireworkv2tenants-archive",
-                  "api-reference/v2/endpoints/tenants/get-fireworkv2tenants-users",
-                  "api-reference/v2/endpoints/tenants/post-fireworkv2tenants-users",
-                  "api-reference/v2/endpoints/tenants/delete-fireworkv2tenants-users"
+                  "api-reference/v2/endpoints/account/list-tenants-of-an-organization",
+                  "api-reference/v2/endpoints/account/create-a-tenant",
+                  "api-reference/v2/endpoints/account/get-a-tenant",
+                  "api-reference/v2/endpoints/account/update-a-tenant",
+                  "api-reference/v2/endpoints/account/archive-a-tenant",
+                  "api-reference/v2/endpoints/account/list-users-of-a-tenant",
+                  "api-reference/v2/endpoints/account/add-users-to-a-tenant",
+                  "api-reference/v2/endpoints/account/remove-a-user-from-a-tenant"
                 ]
               }
             ]
@@ -233,9 +233,9 @@
           {
             "group": "Entities API",
             "pages": [
-              "api-reference/v4/endpoints/public/list-entities",
-              "api-reference/v4/endpoints/public/get-entity",
-              "api-reference/v4/endpoints/public/list-entity-relations"
+              "api-reference/v4/endpoints/entities/search-entities",
+              "api-reference/v4/endpoints/entities/get-an-entity",
+              "api-reference/v4/endpoints/entities/list-relations-of-an-entity"
             ]
           },
           {
@@ -244,20 +244,20 @@
               {
                 "group": "Custom Intel",
                 "pages": [
-                  "api-reference/v4/endpoints/create-intel-request",
-                  "api-reference/v4/endpoints/get-intel-request",
-                  "api-reference/v4/endpoints/get-report"
+                  "api-reference/v4/endpoints/threat-flow/create-an-intel-request",
+                  "api-reference/v4/endpoints/threat-flow/get-an-intel-request",
+                  "api-reference/v4/endpoints/threat-flow/get-a-report"
                 ]
               }
             ]
           },
           {
             "group": "Sandbox API",
-            "pages": ["api-reference/v4/endpoints/create-presigned-upload-url"]
+            "pages": ["api-reference/v4/endpoints/sandbox/create-a-sandbox-upload-url"]
           },
           {
             "group": "Audit Logs",
-            "pages": ["api-reference/v4/endpoints/public/search-audit-logs"]
+            "pages": ["api-reference/v4/endpoints/audit-logs/search-audit-logs"]
           },
           {
             "group": "Deprecated APIs",
@@ -265,8 +265,8 @@
               {
                 "group": "Global Search",
                 "pages": [
-                  "api-reference/v2/endpoints/search/get-fireworkv2search",
-                  "api-reference/v2/endpoints/search/post-fireworkv2search"
+                  "api-reference/v2/endpoints/events/search-events",
+                  "api-reference/v2/endpoints/events/search-events-with-a-json-body"
                 ]
               },
               {
@@ -287,27 +287,27 @@
               {
                 "group": "Event Feeds",
                 "pages": [
-                  "api-reference/v2/endpoints/me/get-fireworkv2mefeed",
-                  "api-reference/v2/endpoints/identifiers/get-fireworkv2assets-feed",
-                  "api-reference/v2/endpoints/identifiers/get-fireworkv2assetsgroups-feed"
+                  "api-reference/v2/endpoints/account/list-tenant-feed-events",
+                  "api-reference/v2/endpoints/identifiers/search-an-identifiers-events",
+                  "api-reference/v2/endpoints/identifiers/search-an-identifier-groups-events"
                 ]
               },
               {
                 "group": "Identifiers",
                 "pages": [
-                  "api-reference/v3/endpoints/identifiers/get-fireworkv3identifiers",
-                  "api-reference/v2/endpoints/identifiers/post-fireworkv2assets",
-                  "api-reference/v2/endpoints/identifiers/put-fireworkv2assets",
-                  "api-reference/v3/endpoints/identifiers/get-fireworkv3identifiers-1",
-                  "api-reference/v2/endpoints/identifiers/delete-fireworkv2assets",
-                  "api-reference/v2/endpoints/identifiers/post-fireworkv2assets-toggle"
+                  "api-reference/v3/endpoints/identifiers/list-identifiers",
+                  "api-reference/v2/endpoints/identifiers/create-an-identifier",
+                  "api-reference/v2/endpoints/identifiers/update-an-identifier",
+                  "api-reference/v3/endpoints/identifiers/get-an-identifier",
+                  "api-reference/v2/endpoints/identifiers/delete-an-identifier",
+                  "api-reference/v2/endpoints/identifiers/enable-or-disable-an-identifier"
                 ]
               },
               {
                 "group": "Threat-Flow Reports",
                 "pages": [
-                  "api-reference/v4/endpoints/create-report-request",
-                  "api-reference/v4/endpoints/get-report-request"
+                  "api-reference/v4/endpoints/threat-flow/create-a-report-request",
+                  "api-reference/v4/endpoints/threat-flow/get-a-report-request"
                 ]
               }
             ]
@@ -437,222 +437,224 @@
   "redirects": [
     {
       "source": "/api-reference/v2/endpoints/activities/get-activities-",
-      "destination": "/api-reference/v2/endpoints/activities/get-fireworkv2activities-"
+      "destination": "/api-reference/v2/endpoints/events/get-an-event"
     },
     {
       "source": "/api-reference/v2/endpoints/activities/get-activities--ai_assistance",
-      "destination": "/api-reference/v2/endpoints/activities/get-fireworkv2activities--ai_assistance"
+      "destination": "/api-reference/v2/endpoints/events/explain-an-event-with-ai"
     },
     {
       "source": "/api-reference/v2/endpoints/me/get-mefeedcredentials",
-      "destination": "/api-reference/v2/endpoints/me/get-fireworkv2mefeedcredentials"
+      "destination": "/api-reference/v2/endpoints/account/list-tenant-leaked-credentials"
     },
     {
       "source": "/api-reference/v3/endpoints/identifiers/get-identifiers-feedcredentials",
-      "destination": "/api-reference/v3/endpoints/identifiers/get-fireworkv3identifiers-feedcredentials"
+      "destination": "/api-reference/v3/endpoints/identifiers/list-an-identifiers-leaked-credentials"
     },
     {
       "source": "/api-reference/v3/endpoints/identifiers/get-identifiers",
-      "destination": "/api-reference/v3/endpoints/identifiers/get-fireworkv3identifiers"
+      "destination": "/api-reference/v3/endpoints/identifiers/list-identifiers"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/post-assets",
-      "destination": "/api-reference/v2/endpoints/identifiers/post-fireworkv2assets"
+      "destination": "/api-reference/v2/endpoints/identifiers/create-an-identifier"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/put-assets",
-      "destination": "/api-reference/v2/endpoints/identifiers/put-fireworkv2assets"
+      "destination": "/api-reference/v2/endpoints/identifiers/update-an-identifier"
     },
     {
       "source": "/api-reference/v3/endpoints/identifiers/get-identifiers-1",
-      "destination": "/api-reference/v3/endpoints/identifiers/get-fireworkv3identifiers-1"
+      "destination": "/api-reference/v3/endpoints/identifiers/get-an-identifier"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/delete-assets",
-      "destination": "/api-reference/v2/endpoints/identifiers/delete-fireworkv2assets"
+      "destination": "/api-reference/v2/endpoints/identifiers/delete-an-identifier"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/post-assets-toggle",
-      "destination": "/api-reference/v2/endpoints/identifiers/post-fireworkv2assets-toggle"
+      "destination": "/api-reference/v2/endpoints/identifiers/enable-or-disable-an-identifier"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/get-assetsgroups",
-      "destination": "/api-reference/v2/endpoints/identifiers/get-fireworkv2assetsgroups"
+      "destination": "/api-reference/v2/endpoints/identifiers/list-identifier-groups"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/post-assetsgroups",
-      "destination": "/api-reference/v2/endpoints/identifiers/post-fireworkv2assetsgroups"
+      "destination": "/api-reference/v2/endpoints/identifiers/create-an-identifier-group"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/get-assetsgroups-1",
-      "destination": "/api-reference/v2/endpoints/identifiers/get-fireworkv2assetsgroups-1"
+      "destination": "/api-reference/v2/endpoints/identifiers/get-an-identifier-group"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/delete-assetsgroups",
-      "destination": "/api-reference/v2/endpoints/identifiers/delete-fireworkv2assetsgroups"
+      "destination": "/api-reference/v2/endpoints/identifiers/delete-an-identifier-group"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/get-assets-alerts",
-      "destination": "/api-reference/v2/endpoints/identifiers/get-fireworkv2assets-alerts"
+      "destination": "/api-reference/v2/endpoints/identifiers/list-an-identifiers-alerts"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/post-assets-alerts",
-      "destination": "/api-reference/v2/endpoints/identifiers/post-fireworkv2assets-alerts"
+      "destination": "/api-reference/v2/endpoints/identifiers/create-an-identifier-alert"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/put-assets-alerts",
-      "destination": "/api-reference/v2/endpoints/identifiers/put-fireworkv2assets-alerts"
+      "destination": "/api-reference/v2/endpoints/identifiers/update-an-identifier-alert"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/delete-assets-alerts",
-      "destination": "/api-reference/v2/endpoints/identifiers/delete-fireworkv2assets-alerts"
+      "destination": "/api-reference/v2/endpoints/identifiers/delete-an-identifier-alert"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/get-assetsgroups-alerts",
-      "destination": "/api-reference/v2/endpoints/identifiers/get-fireworkv2assetsgroups-alerts"
+      "destination": "/api-reference/v2/endpoints/identifiers/list-an-identifier-groups-alerts"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/post-assetsgroups-alerts",
-      "destination": "/api-reference/v2/endpoints/identifiers/post-fireworkv2assetsgroups-alerts"
+      "destination": "/api-reference/v2/endpoints/identifiers/create-an-identifier-group-alert"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/put-assetsgroups-alerts",
-      "destination": "/api-reference/v2/endpoints/identifiers/put-fireworkv2assetsgroups-alerts"
+      "destination": "/api-reference/v2/endpoints/identifiers/update-an-identifier-group-alert"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/delete-assetsgroups-alerts",
-      "destination": "/api-reference/v2/endpoints/identifiers/delete-fireworkv2assetsgroups-alerts"
+      "destination": "/api-reference/v2/endpoints/identifiers/delete-an-identifier-group-alert"
     },
     {
       "source": "/api-reference/v2/endpoints/me/get-meprofile",
-      "destination": "/api-reference/v2/endpoints/me/get-fireworkv2meprofile"
+      "destination": "/api-reference/v2/endpoints/account/get-the-current-user-profile"
     },
     {
       "source": "/api-reference/v2/endpoints/me/get-metenants",
-      "destination": "/api-reference/v2/endpoints/me/get-fireworkv2metenants"
+      "destination": "/api-reference/v2/endpoints/account/list-the-current-user-tenants"
     },
     {
       "source": "/api-reference/v2/endpoints/me/put-meprofile",
-      "destination": "/api-reference/v2/endpoints/me/put-fireworkv2meprofile"
+      "destination": "/api-reference/v2/endpoints/account/update-the-current-user-profile"
     },
     {
       "source": "/api-reference/v2/endpoints/organizations/get-organizations-members",
-      "destination": "/api-reference/v2/endpoints/organizations/get-fireworkv2organizations-members"
+      "destination": "/api-reference/v2/endpoints/account/list-organization-members"
     },
     {
       "source": "/api-reference/v2/endpoints/organizations/post-organizations-members",
-      "destination": "/api-reference/v2/endpoints/organizations/post-fireworkv2organizations-members"
+      "destination": "/api-reference/v2/endpoints/account/create-an-organization-member"
     },
     {
       "source": "/api-reference/v2/endpoints/organizations/get-organizations-members-1",
-      "destination": "/api-reference/v2/endpoints/organizations/get-fireworkv2organizations-members-1"
+      "destination": "/api-reference/v2/endpoints/account/get-an-organization-member"
     },
     {
       "source": "/api-reference/v2/endpoints/organizations/put-organizations-members",
-      "destination": "/api-reference/v2/endpoints/organizations/put-fireworkv2organizations-members"
+      "destination": "/api-reference/v2/endpoints/account/update-an-organization-member"
     },
     {
       "source": "/api-reference/v2/endpoints/organizations/post-organizations-members-enable",
-      "destination": "/api-reference/v2/endpoints/organizations/post-fireworkv2organizations-members-enable"
+      "destination": "/api-reference/v2/endpoints/account/enable-an-organization-member"
     },
     {
       "source": "/api-reference/v2/endpoints/organizations/post-organizations-members-disable",
-      "destination": "/api-reference/v2/endpoints/organizations/post-fireworkv2organizations-members-disable"
+      "destination": "/api-reference/v2/endpoints/account/disable-an-organization-member"
     },
     {
       "source": "/api-reference/v2/endpoints/organizations/get-organizations-members-tenants",
-      "destination": "/api-reference/v2/endpoints/organizations/get-fireworkv2organizations-members-tenants"
+      "destination": "/api-reference/v2/endpoints/account/list-tenants-of-a-member"
     },
     {
       "source": "/api-reference/v2/endpoints/organizations/post-organizations-members-permissions",
-      "destination": "/api-reference/v2/endpoints/organizations/post-fireworkv2organizations-members-permissions"
+      "destination": "/api-reference/v2/endpoints/account/set-an-organization-member-permission"
     },
     {
       "source": "/api-reference/v2/endpoints/reporting/get-reportingreports",
-      "destination": "/api-reference/v2/endpoints/reporting/get-fireworkv2reportingreports"
+      "destination": "/api-reference/v2/endpoints/reports/list-reports"
     },
     {
       "source": "/api-reference/v2/endpoints/reporting/post-reportingreports",
-      "destination": "/api-reference/v2/endpoints/reporting/post-fireworkv2reportingreports"
+      "destination": "/api-reference/v2/endpoints/reports/create-a-report"
     },
     {
       "source": "/api-reference/v2/endpoints/reporting/get-reportingreports-1",
-      "destination": "/api-reference/v2/endpoints/reporting/get-fireworkv2reportingreports-1"
+      "destination": "/api-reference/v2/endpoints/reports/get-a-report"
     },
     {
       "source": "/api-reference/v2/endpoints/reporting/patch-reportingreports",
-      "destination": "/api-reference/v2/endpoints/reporting/patch-fireworkv2reportingreports"
+      "destination": "/api-reference/v2/endpoints/reports/update-a-report"
     },
     {
       "source": "/api-reference/v2/endpoints/reporting/delete-reportingreports",
-      "destination": "/api-reference/v2/endpoints/reporting/delete-fireworkv2reportingreports"
+      "destination": "/api-reference/v2/endpoints/reports/delete-a-report"
     },
     {
       "source": "/api-reference/v2/endpoints/reporting/post-reportingreports-archive",
-      "destination": "/api-reference/v2/endpoints/reporting/post-fireworkv2reportingreports-archive"
+      "destination": "/api-reference/v2/endpoints/reports/archive-a-report"
     },
     {
       "source": "/api-reference/v2/endpoints/reporting/get-reportingreports-download",
-      "destination": "/api-reference/v2/endpoints/reporting/get-fireworkv2reportingreports-download"
+      "destination": "/api-reference/v2/endpoints/reports/download-a-report"
     },
     {
       "source": "/api-reference/v2/endpoints/organizations/get-organizations-tenants",
-      "destination": "/api-reference/v2/endpoints/organizations/get-fireworkv2organizations-tenants"
+      "destination": "/api-reference/v2/endpoints/account/list-tenants-of-an-organization"
     },
     {
       "source": "/api-reference/v2/endpoints/organizations/post-organizations-tenants",
-      "destination": "/api-reference/v2/endpoints/organizations/post-fireworkv2organizations-tenants"
+      "destination": "/api-reference/v2/endpoints/account/create-a-tenant"
     },
     {
       "source": "/api-reference/v2/endpoints/tenants/get-tenants",
-      "destination": "/api-reference/v2/endpoints/tenants/get-fireworkv2tenants"
+      "destination": "/api-reference/v2/endpoints/account/get-a-tenant"
     },
     {
       "source": "/api-reference/v2/endpoints/tenants/put-tenants",
-      "destination": "/api-reference/v2/endpoints/tenants/put-fireworkv2tenants"
+      "destination": "/api-reference/v2/endpoints/account/update-a-tenant"
     },
     {
       "source": "/api-reference/v2/endpoints/tenants/post-tenants-archive",
-      "destination": "/api-reference/v2/endpoints/tenants/post-fireworkv2tenants-archive"
+      "destination": "/api-reference/v2/endpoints/account/archive-a-tenant"
     },
     {
       "source": "/api-reference/v2/endpoints/tenants/get-tenants-users",
-      "destination": "/api-reference/v2/endpoints/tenants/get-fireworkv2tenants-users"
+      "destination": "/api-reference/v2/endpoints/account/list-users-of-a-tenant"
     },
     {
       "source": "/api-reference/v2/endpoints/tenants/post-tenants-users",
-      "destination": "/api-reference/v2/endpoints/tenants/post-fireworkv2tenants-users"
+      "destination": "/api-reference/v2/endpoints/account/add-users-to-a-tenant"
     },
     {
       "source": "/api-reference/v2/endpoints/tenants/delete-tenants-users",
-      "destination": "/api-reference/v2/endpoints/tenants/delete-fireworkv2tenants-users"
+      "destination": "/api-reference/v2/endpoints/account/remove-a-user-from-a-tenant"
     },
     {
       "source": "/api-reference/v2/endpoints/search/get-search",
-      "destination": "/api-reference/v2/endpoints/search/get-fireworkv2search"
+      "destination": "/api-reference/v2/endpoints/events/search-events"
     },
     {
       "source": "/api-reference/v2/endpoints/search/post-search",
-      "destination": "/api-reference/v2/endpoints/search/post-fireworkv2search"
+      "destination": "/api-reference/v2/endpoints/events/search-events-with-a-json-body"
     },
     {
       "source": "/api-reference/v2/endpoints/me/get-mefeed",
-      "destination": "/api-reference/v2/endpoints/me/get-fireworkv2mefeed"
+      "destination": "/api-reference/v2/endpoints/account/list-tenant-feed-events"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/get-assets-feed",
-      "destination": "/api-reference/v2/endpoints/identifiers/get-fireworkv2assets-feed"
+      "destination": "/api-reference/v2/endpoints/identifiers/search-an-identifiers-events"
     },
     {
       "source": "/api-reference/v2/endpoints/identifiers/get-assetsgroups-feed",
-      "destination": "/api-reference/v2/endpoints/identifiers/get-fireworkv2assetsgroups-feed"
+      "destination": "/api-reference/v2/endpoints/identifiers/search-an-identifier-groups-events"
     },
     {
       "source": "/api-reference/v4/endpoints/list-entities",
-      "destination": "/api-reference/v4/endpoints/public/list-entities"
+      "destination": "/api-reference/v4/endpoints/entities/search-entities"
     },
     {
       "source": "/api-reference/v4/endpoints/get-entity",
+      "destination": "/api-reference/v4/endpoints/entities/get-an-entity"
+    },
       "destination": "/api-reference/v4/endpoints/public/get-entity"
     },
     {
@@ -666,6 +668,365 @@
     {
       "source": "/event-types/leak",
       "destination": "/event-types/leaked-credential"
+    {
+      "source": "/api-reference/v2/endpoints/activities/get-fireworkv2activities-",
+      "destination": "/api-reference/v2/endpoints/events/get-an-event"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/activities/get-fireworkv2activities--ai_assistance",
+      "destination": "/api-reference/v2/endpoints/events/explain-an-event-with-ai"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/delete-fireworkv2assets",
+      "destination": "/api-reference/v2/endpoints/identifiers/delete-an-identifier"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/delete-fireworkv2assets-alerts",
+      "destination": "/api-reference/v2/endpoints/identifiers/delete-an-identifier-alert"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/delete-fireworkv2assetsgroups",
+      "destination": "/api-reference/v2/endpoints/identifiers/delete-an-identifier-group"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/delete-fireworkv2assetsgroups-alerts",
+      "destination": "/api-reference/v2/endpoints/identifiers/delete-an-identifier-group-alert"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/get-fireworkv2assets-alerts",
+      "destination": "/api-reference/v2/endpoints/identifiers/list-an-identifiers-alerts"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/get-fireworkv2assets-feed",
+      "destination": "/api-reference/v2/endpoints/identifiers/search-an-identifiers-events"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/get-fireworkv2assetsgroups",
+      "destination": "/api-reference/v2/endpoints/identifiers/list-identifier-groups"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/get-fireworkv2assetsgroups-1",
+      "destination": "/api-reference/v2/endpoints/identifiers/get-an-identifier-group"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/get-fireworkv2assetsgroups-alerts",
+      "destination": "/api-reference/v2/endpoints/identifiers/list-an-identifier-groups-alerts"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/get-fireworkv2assetsgroups-feed",
+      "destination": "/api-reference/v2/endpoints/identifiers/search-an-identifier-groups-events"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/post-fireworkv2assets",
+      "destination": "/api-reference/v2/endpoints/identifiers/create-an-identifier"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/post-fireworkv2assets-alerts",
+      "destination": "/api-reference/v2/endpoints/identifiers/create-an-identifier-alert"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/post-fireworkv2assets-toggle",
+      "destination": "/api-reference/v2/endpoints/identifiers/enable-or-disable-an-identifier"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/post-fireworkv2assetsgroups",
+      "destination": "/api-reference/v2/endpoints/identifiers/create-an-identifier-group"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/post-fireworkv2assetsgroups-alerts",
+      "destination": "/api-reference/v2/endpoints/identifiers/create-an-identifier-group-alert"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/put-fireworkv2assets",
+      "destination": "/api-reference/v2/endpoints/identifiers/update-an-identifier"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/put-fireworkv2assets-alerts",
+      "destination": "/api-reference/v2/endpoints/identifiers/update-an-identifier-alert"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/identifiers/put-fireworkv2assetsgroups-alerts",
+      "destination": "/api-reference/v2/endpoints/identifiers/update-an-identifier-group-alert"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/me/get-fireworkv2mefeed",
+      "destination": "/api-reference/v2/endpoints/account/list-tenant-feed-events"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/me/get-fireworkv2mefeedcredentials",
+      "destination": "/api-reference/v2/endpoints/account/list-tenant-leaked-credentials"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/me/get-fireworkv2meprofile",
+      "destination": "/api-reference/v2/endpoints/account/get-the-current-user-profile"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/me/get-fireworkv2metenants",
+      "destination": "/api-reference/v2/endpoints/account/list-the-current-user-tenants"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/me/put-fireworkv2meprofile",
+      "destination": "/api-reference/v2/endpoints/account/update-the-current-user-profile"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/organizations/get-fireworkv2organizations-members",
+      "destination": "/api-reference/v2/endpoints/account/list-organization-members"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/organizations/get-fireworkv2organizations-members-1",
+      "destination": "/api-reference/v2/endpoints/account/get-an-organization-member"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/organizations/get-fireworkv2organizations-members-tenants",
+      "destination": "/api-reference/v2/endpoints/account/list-tenants-of-a-member"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/organizations/get-fireworkv2organizations-tenants",
+      "destination": "/api-reference/v2/endpoints/account/list-tenants-of-an-organization"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/organizations/post-fireworkv2organizations-members",
+      "destination": "/api-reference/v2/endpoints/account/create-an-organization-member"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/organizations/post-fireworkv2organizations-members-disable",
+      "destination": "/api-reference/v2/endpoints/account/disable-an-organization-member"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/organizations/post-fireworkv2organizations-members-enable",
+      "destination": "/api-reference/v2/endpoints/account/enable-an-organization-member"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/organizations/post-fireworkv2organizations-members-permissions",
+      "destination": "/api-reference/v2/endpoints/account/set-an-organization-member-permission"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/organizations/post-fireworkv2organizations-tenants",
+      "destination": "/api-reference/v2/endpoints/account/create-a-tenant"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/organizations/put-fireworkv2organizations-members",
+      "destination": "/api-reference/v2/endpoints/account/update-an-organization-member"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/reporting/delete-fireworkv2reportingreports",
+      "destination": "/api-reference/v2/endpoints/reports/delete-a-report"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/reporting/get-fireworkv2reportingreports",
+      "destination": "/api-reference/v2/endpoints/reports/list-reports"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/reporting/get-fireworkv2reportingreports-1",
+      "destination": "/api-reference/v2/endpoints/reports/get-a-report"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/reporting/get-fireworkv2reportingreports-download",
+      "destination": "/api-reference/v2/endpoints/reports/download-a-report"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/reporting/patch-fireworkv2reportingreports",
+      "destination": "/api-reference/v2/endpoints/reports/update-a-report"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/reporting/post-fireworkv2reportingreports",
+      "destination": "/api-reference/v2/endpoints/reports/create-a-report"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/reporting/post-fireworkv2reportingreports-archive",
+      "destination": "/api-reference/v2/endpoints/reports/archive-a-report"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/search/get-fireworkv2search",
+      "destination": "/api-reference/v2/endpoints/events/search-events"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/search/post-fireworkv2search",
+      "destination": "/api-reference/v2/endpoints/events/search-events-with-a-json-body"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/tenants/delete-fireworkv2tenants-users",
+      "destination": "/api-reference/v2/endpoints/account/remove-a-user-from-a-tenant"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/tenants/get-fireworkv2tenants",
+      "destination": "/api-reference/v2/endpoints/account/get-a-tenant"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/tenants/get-fireworkv2tenants-users",
+      "destination": "/api-reference/v2/endpoints/account/list-users-of-a-tenant"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/tenants/post-fireworkv2tenants-archive",
+      "destination": "/api-reference/v2/endpoints/account/archive-a-tenant"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/tenants/post-fireworkv2tenants-users",
+      "destination": "/api-reference/v2/endpoints/account/add-users-to-a-tenant"
+    },
+    {
+      "source": "/api-reference/v2/endpoints/tenants/put-fireworkv2tenants",
+      "destination": "/api-reference/v2/endpoints/account/update-a-tenant"
+    },
+    {
+      "source": "/api-reference/v3/endpoints/identifiers/get-fireworkv3identifiers",
+      "destination": "/api-reference/v3/endpoints/identifiers/list-identifiers"
+    },
+    {
+      "source": "/api-reference/v3/endpoints/identifiers/get-fireworkv3identifiers-1",
+      "destination": "/api-reference/v3/endpoints/identifiers/get-an-identifier"
+    },
+    {
+      "source": "/api-reference/v3/endpoints/identifiers/get-fireworkv3identifiers-feedcredentials",
+      "destination": "/api-reference/v3/endpoints/identifiers/list-an-identifiers-leaked-credentials"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/assign-policy",
+      "destination": "/api-reference/v4/endpoints/matching-policies/assign-a-matching-policy-to-identifiers"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/create-action-for-identifier-recommendations",
+      "destination": "/api-reference/v4/endpoints/identifiers/accept-or-reject-identifier-recommendations"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/create-identifier",
+      "destination": "/api-reference/v4/endpoints/identifiers/create-an-identifier"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/create-intel-request",
+      "destination": "/api-reference/v4/endpoints/threat-flow/create-an-intel-request"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/create-matching-policy",
+      "destination": "/api-reference/v4/endpoints/matching-policies/create-a-matching-policy"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/create-presigned-upload-url",
+      "destination": "/api-reference/v4/endpoints/sandbox/create-a-sandbox-upload-url"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/create-report-request",
+      "destination": "/api-reference/v4/endpoints/threat-flow/create-a-report-request"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/credential-actions",
+      "destination": "/api-reference/v4/endpoints/credentials/apply-an-action-to-credentials"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/credentials-global-search",
+      "destination": "/api-reference/v4/endpoints/credentials/search-leaked-credentials"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/current-tenant-feed",
+      "destination": "/api-reference/v4/endpoints/events/search-tenant-events"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/delete-identifier",
+      "destination": "/api-reference/v4/endpoints/identifiers/delete-an-identifier"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/delete-matching-policy",
+      "destination": "/api-reference/v4/endpoints/matching-policies/delete-a-matching-policy"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/event-actions",
+      "destination": "/api-reference/v4/endpoints/events/apply-an-action-to-events"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/expand-event-field",
+      "destination": "/api-reference/v4/endpoints/events/expand-an-event-field"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/explain-identifier-event",
+      "destination": "/api-reference/v4/endpoints/events/explain-an-identifier-match"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/fetch-identifier-recommendations",
+      "destination": "/api-reference/v4/endpoints/identifiers/list-identifier-recommendations"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/get-event",
+      "destination": "/api-reference/v4/endpoints/events/get-an-event"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/get-intel-request",
+      "destination": "/api-reference/v4/endpoints/threat-flow/get-an-intel-request"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/get-matching-policy",
+      "destination": "/api-reference/v4/endpoints/matching-policies/get-a-matching-policy"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/get-report",
+      "destination": "/api-reference/v4/endpoints/threat-flow/get-a-report"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/get-report-request",
+      "destination": "/api-reference/v4/endpoints/threat-flow/get-a-report-request"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/global-search",
+      "destination": "/api-reference/v4/endpoints/events/search-events-globally"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/identifier-feed",
+      "destination": "/api-reference/v4/endpoints/events/search-identifier-events"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/identifier-group-feed",
+      "destination": "/api-reference/v4/endpoints/events/search-identifier-group-events"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/list-identifiers",
+      "destination": "/api-reference/v4/endpoints/identifiers/list-identifiers"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/list-matching-policies",
+      "destination": "/api-reference/v4/endpoints/matching-policies/list-matching-policies"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/list-matching-policies-by-identifier-id",
+      "destination": "/api-reference/v4/endpoints/matching-policies/list-the-matching-policies-of-an-identifier"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/list-policy-assignments",
+      "destination": "/api-reference/v4/endpoints/matching-policies/list-the-identifiers-assigned-to-a-matching-policy"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/public/get-entity",
+      "destination": "/api-reference/v4/endpoints/entities/get-an-entity"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/public/list-entities",
+      "destination": "/api-reference/v4/endpoints/entities/search-entities"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/public/list-entity-relations",
+      "destination": "/api-reference/v4/endpoints/entities/list-relations-of-an-entity"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/public/search-audit-logs",
+      "destination": "/api-reference/v4/endpoints/audit-logs/search-audit-logs"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/public/update-tenant-metadata",
+      "destination": "/api-reference/v4/endpoints/events/update-event-tenant-metadata"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/retrieve-identifier",
+      "destination": "/api-reference/v4/endpoints/identifiers/get-an-identifier"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/unassign-policy",
+      "destination": "/api-reference/v4/endpoints/matching-policies/unassign-a-matching-policy-from-identifiers"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/update-identifier",
+      "destination": "/api-reference/v4/endpoints/identifiers/update-an-identifier"
+    },
+    {
+      "source": "/api-reference/v4/endpoints/update-matching-policy",
+      "destination": "/api-reference/v4/endpoints/matching-policies/update-a-matching-policy"
     }
   ]
 }

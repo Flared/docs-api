@@ -10,8 +10,15 @@
             "schema": {
               "$ref": "#/definitions/PaginatedIdentifiers"
             }
+          },
+          "403": {
+            "description": "The caller lacks the required permission (`FORBIDDEN`).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
           }
         },
+        "description": "Return a page of the identifiers of the tenant the caller is acting in, each with its domain enrichment, event count and rate limits. Results are sorted by `order_by` in ascending order; `size` defaults to 20 and is capped at 100. To get the next page, pass the `next` value of the previous response in `from`. `total_count` is the number of identifiers matching the filters and can be 0 when counting is turned off for the tenant. Requires read access to the tenant's identifiers. Deprecated: use `GET /firework/v4/identifiers/` instead.",
         "operationId": "get_identifiers_endpoint",
         "parameters": [
           {
@@ -27,7 +34,8 @@
               "USER_AND_ATTRIBUTE",
               "USER_AND_SYSTEM",
               "AUTO_MONITOR"
-            ]
+            ],
+            "description": "Return only identifiers created by this group of sources; defaults to `ALL`."
           },
           {
             "name": "order_by",
@@ -38,7 +46,8 @@
               "id",
               "name",
               "type"
-            ]
+            ],
+            "description": "Field used to sort the identifiers; defaults to `id`."
           },
           {
             "name": "properties",
@@ -55,7 +64,8 @@
                 "unreachable"
               ]
             },
-            "collectionFormat": "multi"
+            "collectionFormat": "multi",
+            "description": "Return only identifiers that have these properties."
           },
           {
             "name": "types",
@@ -84,56 +94,57 @@
                 "phone_number"
               ]
             },
-            "collectionFormat": "multi"
+            "collectionFormat": "multi",
+            "description": "Return only identifiers of these types."
           },
           {
             "name": "is_disabled",
             "in": "query",
             "type": "boolean",
-            "default": false
+            "default": false,
+            "description": "When true, return disabled identifiers instead of enabled ones; defaults to false."
           },
           {
             "name": "q",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "description": "Return only identifiers whose name contains this text, ignoring case."
           },
           {
             "name": "exact_matches_only",
             "in": "query",
             "type": "boolean",
-            "default": false
+            "default": false,
+            "description": "When true, `q` must equal the identifier name exactly; defaults to false."
           },
           {
             "name": "parent_group_id",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "description": "Return only identifiers of this identifier group; `false` returns identifiers that are in no group."
           },
           {
             "name": "size",
             "in": "query",
             "type": "integer",
-            "default": 20
+            "default": 20,
+            "description": "Maximum number of identifiers to return; defaults to 20, capped at 100."
           },
           {
             "name": "from",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "description": "Pagination cursor: pass the `next` value of the previous response to get the following page, omit it for the first page."
           }
         ],
+        "deprecated": true,
+        "summary": "List identifiers",
         "tags": [
-          "identifiers"
+          "Identifiers"
         ]
       }
     },
     "/firework/v3/identifiers/{identifier_id}": {
-      "parameters": [
-        {
-          "name": "identifier_id",
-          "in": "path",
-          "required": true,
-          "type": "integer"
-        }
-      ],
       "get": {
         "responses": {
           "200": {
@@ -145,23 +156,39 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "The identifier does not exist in the caller's tenant.",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          },
+          "403": {
+            "description": "The caller lacks the required permission (`FORBIDDEN`).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
           }
         },
+        "description": "Return one identifier of the tenant the caller is acting in under `identifier`, with its rate limits. `enrichments` and `event_count` are not computed by this operation and are returned as null; use the list operation to get them. Requires read access to the identifier. Deprecated: use `GET /firework/v4/identifiers/{identifier_id}` instead.",
         "operationId": "get_identifier_endpoint",
+        "parameters": [
+          {
+            "name": "identifier_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID of the identifier."
+          }
+        ],
+        "deprecated": true,
+        "summary": "Get an identifier",
         "tags": [
-          "identifiers"
+          "Identifiers"
         ]
       }
     },
     "/firework/v3/identifiers/{identifier_id}/feed/credentials": {
-      "parameters": [
-        {
-          "name": "identifier_id",
-          "in": "path",
-          "required": true,
-          "type": "integer"
-        }
-      ],
       "get": {
         "responses": {
           "200": {
@@ -169,24 +196,47 @@
             "schema": {
               "$ref": "#/definitions/PaginatedCredentials"
             }
+          },
+          "404": {
+            "description": "The identifier does not exist in the caller's tenant.",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          },
+          "403": {
+            "description": "The caller lacks read access to the identifier or the credentials browser permission (`FORBIDDEN`).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
           }
         },
+        "description": "Return a page of the leaked credentials found in the feed of an identifier, most recent first. To get the next page, pass the `next` value of the previous response in `from`; `total_count` is not computed and is returned as null. Requires read access to the identifier and the credentials browser permission, otherwise 403 `FORBIDDEN` is returned.",
         "operationId": "get_leaked_credentials_feed_endpoint",
         "parameters": [
+          {
+            "name": "identifier_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID of the identifier."
+          },
           {
             "name": "size",
             "in": "query",
             "type": "integer",
-            "default": 20
+            "default": 20,
+            "description": "Maximum number of credentials to return; defaults to 20."
           },
           {
             "name": "from",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "description": "Pagination cursor: pass the `next` value of the previous response to get the following page, omit it for the first page."
           }
         ],
+        "summary": "List an identifier's leaked credentials",
         "tags": [
-          "identifiers"
+          "Identifiers"
         ]
       }
     }
@@ -216,87 +266,94 @@
   ],
   "tags": [
     {
-      "name": "identifiers",
-      "description": "Read and manage a tenant's identifiers"
+      "name": "Identifiers",
+      "description": "Identifiers are the assets a tenant monitors, such as domains, keywords and email addresses. Includes recommendations and authorization of sensitive identifiers."
     }
   ],
   "definitions": {
-    "Asset": {
+    "AssetRelation": {
       "required": [
-        "asset_type"
+        "type"
       ],
       "properties": {
         "uuid": {
           "type": "string"
         },
-        "asset_type": {
-          "type": "string",
-          "example": "account",
-          "enum": [
-            "account",
-            "azure_tenant",
-            "bin",
-            "birth_year",
-            "brand",
-            "credentials",
-            "cve",
-            "directory",
-            "domain",
-            "email",
-            "external_id",
-            "favicon",
-            "file",
-            "filename",
-            "canonical_name",
-            "github_repository",
-            "address_data",
-            "ip",
-            "ipv6_addr",
-            "keyword",
-            "mac_addr",
-            "mitre_technique",
-            "mutex",
-            "naics_code",
-            "name",
-            "phone_number",
-            "ransomleak",
-            "role",
-            "screenshot",
-            "search_query",
-            "secret",
-            "thread",
-            "url",
-            "user_id",
-            "username",
-            "windows_registry_key",
-            "x509_certificate",
-            "actor",
-            "attack_pattern",
-            "chat_channel",
-            "campaign",
-            "external_report",
-            "forum_thread",
-            "identity",
-            "indicator",
-            "industry",
-            "infrastructure",
-            "location",
-            "malware",
-            "organization",
-            "threat_actor",
-            "threat_actor_group",
-            "tool",
-            "vulnerability"
-          ]
+        "source_uuid": {
+          "type": "string"
         },
-        "data": {
+        "source_type": {
+          "type": "string"
+        },
+        "target_type": {
+          "type": "string"
+        },
+        "target_uuid": {
+          "type": "string"
+        },
+        "target_data": {
           "$ref": "#/definitions/AssetData"
         },
-        "enrichments": {
-          "type": "object"
+        "source_data": {
+          "$ref": "#/definitions/AssetData"
         },
-        "cursor": {
-          "type": "string"
+        "type": {
+          "type": "string",
+          "example": "analysis_of",
+          "enum": [
+            "analysis_of",
+            "attributed_to",
+            "authored_by",
+            "based_on",
+            "beacons_to",
+            "characterizes",
+            "commits_with",
+            "communicates_with",
+            "compromises",
+            "consists_of",
+            "contributed_to",
+            "controls",
+            "delivers",
+            "downloads",
+            "drops",
+            "duplicate_of",
+            "dynamic_analysis_of",
+            "exfiltrates_to",
+            "exploits",
+            "found_from",
+            "has",
+            "has_account_on",
+            "has_favicon",
+            "has_screenshot",
+            "hosts",
+            "impersonates",
+            "indicates",
+            "investigates",
+            "links_to_azure_tenant",
+            "located_at",
+            "looks_like",
+            "mentioned_in",
+            "mitigates",
+            "operates_in",
+            "originates_from",
+            "owns",
+            "related_to",
+            "remediates",
+            "resolves_to",
+            "revoked_by",
+            "static_analysis_of",
+            "subdomain_of",
+            "subtechnique_of",
+            "targets",
+            "uses",
+            "variant_of"
+          ]
+        },
+        "metadata": {
+          "$ref": "#/definitions/AssetRelationMetadata"
+        },
+        "params": {
+          "$ref": "#/definitions/AssetRelationParams"
         }
       },
       "type": "object"
@@ -357,88 +414,6 @@
       },
       "type": "object"
     },
-    "AssetRelation": {
-      "required": [
-        "type"
-      ],
-      "properties": {
-        "uuid": {
-          "type": "string"
-        },
-        "source_uuid": {
-          "type": "string"
-        },
-        "source_type": {
-          "type": "string"
-        },
-        "target_type": {
-          "type": "string"
-        },
-        "target_uuid": {
-          "type": "string"
-        },
-        "target_data": {
-          "$ref": "#/definitions/AssetData"
-        },
-        "source_data": {
-          "$ref": "#/definitions/AssetData"
-        },
-        "type": {
-          "type": "string",
-          "example": "analysis_of",
-          "enum": [
-            "analysis_of",
-            "attributed_to",
-            "authored_by",
-            "based_on",
-            "beacons_to",
-            "characterizes",
-            "commits_with",
-            "communicates_with",
-            "compromises",
-            "consists_of",
-            "contributed_to",
-            "controls",
-            "delivers",
-            "downloads",
-            "drops",
-            "dynamic_analysis_of",
-            "exfiltrate_to",
-            "exploits",
-            "found_from",
-            "has",
-            "has_account_on",
-            "has_favicon",
-            "has_screenshot",
-            "hosts",
-            "impersonates",
-            "indicates",
-            "investigates",
-            "links_to_azure_tenant",
-            "located_at",
-            "looks_like",
-            "mentioned_in",
-            "mitigates",
-            "originates_from",
-            "owns",
-            "related_to",
-            "resolves_to",
-            "static_analysis_of",
-            "subdomain_of",
-            "targets",
-            "uses",
-            "variant_of"
-          ]
-        },
-        "metadata": {
-          "$ref": "#/definitions/AssetRelationMetadata"
-        },
-        "params": {
-          "$ref": "#/definitions/AssetRelationParams"
-        }
-      },
-      "type": "object"
-    },
     "AssetRelationMetadata": {
       "properties": {
         "first_seen_at": {
@@ -478,41 +453,26 @@
       },
       "type": "object"
     },
-    "Search": {
-      "properties": {
-        "items": {
-          "type": "array",
-          "items": {
-            "type": "object"
-          }
-        },
-        "nb_hits": {
-          "type": "integer"
-        },
-        "links": {
-          "$ref": "#/definitions/SearchLinks"
-        },
-        "search_after": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "SearchLinks": {
+    "PaginatedIdentifiers": {
       "properties": {
         "next": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "IdentifierChild": {
-      "properties": {
-        "metadata": {
-          "$ref": "#/definitions/AssetRelationMetadata"
+          "type": "string",
+          "description": "Cursor to send in the next request to continue after this page, or `null` when no further page is available."
         },
-        "child_identifier": {
-          "$ref": "#/definitions/Identifier"
+        "items": {
+          "type": "array",
+          "description": "Results of the current page.",
+          "items": {
+            "$ref": "#/definitions/Identifier"
+          }
+        },
+        "total_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Total number of results across all pages, when known.",
+          "example": "nullable integer"
         }
       },
       "type": "object"
@@ -529,19 +489,24 @@
       ],
       "properties": {
         "id": {
-          "type": "integer"
+          "type": "integer",
+          "description": "ID of the identifier."
         },
         "tenant_id": {
-          "type": "integer"
+          "type": "integer",
+          "description": "ID of the tenant that owns the identifier."
         },
         "feed_id": {
-          "type": "integer"
+          "type": "integer",
+          "description": "ID of the feed holding the identifier's events."
         },
         "feed_owner_id": {
-          "type": "integer"
+          "type": "integer",
+          "description": "ID of the feed owner linking the identifier to its feed."
         },
         "type": {
           "type": "string",
+          "description": "Type of the identifier, which defines the shape of `data`.",
           "example": "domain",
           "enum": [
             "domain",
@@ -566,6 +531,7 @@
         },
         "search_types": {
           "type": "array",
+          "description": "Event types monitored for the identifier.",
           "items": {
             "type": "string",
             "example": "attachment",
@@ -641,51 +607,62 @@
         },
         "experimental_search_types": {
           "type": "array",
+          "description": "Experimental event types monitored for the identifier.",
           "items": {
             "type": "string"
           }
         },
         "risks": {
           "type": "array",
+          "description": "Risk scores monitored for the identifier, from 1 (info) to 5 (critical).",
           "items": {
             "type": "integer"
           }
         },
         "name": {
           "type": "string",
+          "description": "Display name of the identifier.",
           "minLength": 1
         },
         "asset_uuid": {
-          "type": "string"
+          "type": "string",
+          "description": "UUID of the asset monitored by the identifier."
         },
         "data": {
-          "type": "object"
+          "type": "object",
+          "description": "Monitored value and its options; the attributes depend on `type`."
         },
         "identifier_group_id": {
           "type": [
             "integer",
             "null"
           ],
+          "description": "ID of the identifier group containing the identifier, null when it is in no group.",
           "example": "nullable integer"
         },
         "fetching_progress": {
-          "type": "integer"
+          "type": "integer",
+          "description": "Estimated progress of the initial event collection, from 0 to 100, based on the time elapsed since `data_updated_at`."
         },
         "count": {
-          "type": "integer"
+          "type": "integer",
+          "description": "Number of identifiers this identifier counts for in the identifier usage."
         },
         "urn": {
           "type": "string",
           "description": "The uniform resource name of the identifier."
         },
         "is_disabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether the identifier is disabled."
         },
         "is_critical": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether the identifier is flagged as critical."
         },
         "source": {
           "type": "string",
+          "description": "How the identifier was created.",
           "example": "USER",
           "enum": [
             "USER",
@@ -697,21 +674,30 @@
           ]
         },
         "enrichments": {
-          "type": "object"
+          "type": "object",
+          "description": "Enrichment data of the monitored asset keyed by enrichment type (`domain`), null when not computed."
         },
         "data_updated_at": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Date and time the identifier data was last updated."
         },
         "event_count": {
-          "type": "integer"
+          "type": "integer",
+          "description": "Number of events in the identifier's feed, null when not computed."
         },
         "first_rate_limited_at": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Date and time the identifier was first rate limited, null when it is not rate limited."
         },
         "rate_limits": {
-          "$ref": "#/definitions/IdentifierRateLimits"
+          "description": "Rate limits applied to the identifier's feed.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/IdentifierRateLimits"
+            }
+          ]
         }
       },
       "type": "object"
@@ -720,20 +706,24 @@
       "properties": {
         "first_rate_limited_at": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Earliest first rate limit date across all event types, null when the identifier is not rate limited."
         },
         "last_rate_limited_at": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Latest rate limit date across all event types, null when the identifier is not rate limited."
         },
         "activity_types": {
           "type": "array",
+          "description": "Event types that were rate limited.",
           "items": {
             "type": "string"
           }
         },
         "items": {
           "type": "array",
+          "description": "Rate limit details, one entry per event type.",
           "items": {
             "$ref": "#/definitions/IdentifierRateLimit"
           }
@@ -750,35 +740,30 @@
       "properties": {
         "first_rate_limited_at": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Date and time the feed was first rate limited for this event type."
         },
         "last_rate_limited_at": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Date and time the feed was last rate limited for this event type."
         },
         "activity_type": {
-          "type": "string"
+          "type": "string",
+          "description": "Event type that was rate limited."
         }
       },
       "type": "object"
     },
-    "PaginatedIdentifiers": {
+    "HttpError": {
       "properties": {
-        "next": {
-          "type": "string"
+        "message": {
+          "type": "string",
+          "description": "Human-readable description of the error."
         },
-        "items": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/Identifier"
-          }
-        },
-        "total_count": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "example": "nullable integer"
+        "code": {
+          "type": "string",
+          "description": "Machine-readable error code."
         }
       },
       "type": "object"
@@ -890,10 +875,12 @@
     "PaginatedCredentials": {
       "properties": {
         "next": {
-          "type": "string"
+          "type": "string",
+          "description": "Cursor to send in the next request to continue after this page, or `null` when no further page is available."
         },
         "items": {
           "type": "array",
+          "description": "Results of the current page.",
           "items": {
             "$ref": "#/definitions/LeakActivityCredential"
           }
@@ -903,6 +890,7 @@
             "integer",
             "null"
           ],
+          "description": "Total number of results across all pages, when known.",
           "example": "nullable integer"
         }
       },
@@ -988,9 +976,6 @@
         "id": {
           "type": "integer"
         },
-        "asset_id": {
-          "type": "integer"
-        },
         "asset": {
           "$ref": "#/definitions/Asset"
         },
@@ -1034,6 +1019,87 @@
       },
       "type": "object"
     },
+    "Asset": {
+      "required": [
+        "asset_type"
+      ],
+      "properties": {
+        "uuid": {
+          "type": "string"
+        },
+        "asset_type": {
+          "type": "string",
+          "example": "account",
+          "enum": [
+            "account",
+            "azure_tenant",
+            "bin",
+            "birth_year",
+            "brand",
+            "credentials",
+            "cve",
+            "directory",
+            "domain",
+            "email",
+            "external_id",
+            "favicon",
+            "file",
+            "filename",
+            "canonical_name",
+            "github_repository",
+            "address_data",
+            "ip",
+            "ipv6_addr",
+            "keyword",
+            "mac_addr",
+            "mitre_technique",
+            "mutex",
+            "naics_code",
+            "name",
+            "phone_number",
+            "ransomleak",
+            "role",
+            "screenshot",
+            "search_query",
+            "secret",
+            "thread",
+            "url",
+            "user_id",
+            "username",
+            "windows_registry_key",
+            "x509_certificate",
+            "actor",
+            "application",
+            "attack_pattern",
+            "chat_channel",
+            "campaign",
+            "external_report",
+            "forum_thread",
+            "identity",
+            "indicator",
+            "industry",
+            "infrastructure",
+            "location",
+            "malware",
+            "organization",
+            "threat_actor",
+            "threat_actor_group",
+            "tool",
+            "vulnerability"
+          ]
+        },
+        "data": {
+          "$ref": "#/definitions/AssetData"
+        },
+        "enrichments": {
+          "type": "object"
+        },
+        "cursor": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "Reason": {
       "properties": {
         "from_identifier_id": {
@@ -1072,13 +1138,6 @@
         },
         "tenant_id": {
           "type": "integer"
-        },
-        "asset_id": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "example": "nullable integer"
         },
         "name": {
           "type": [
@@ -1133,13 +1192,6 @@
         },
         "tenant_id": {
           "type": "integer"
-        },
-        "asset_id": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "example": "nullable integer"
         },
         "name": {
           "type": [
@@ -1211,96 +1263,120 @@
     "Header": {
       "properties": {
         "actor": {
-          "type": "string"
+          "type": "string",
+          "description": "Name of the actor or author of the event, if any."
         },
         "actor_id": {
-          "type": "string"
+          "type": "string",
+          "description": "Identifier of the actor on the source, if any."
         },
         "asset_uuid": {
           "type": [
             "string",
             "null"
           ],
+          "description": "UUID of the asset associated with the event.",
           "example": "nullable string"
         },
         "bank": {
-          "type": "string"
+          "type": "string",
+          "description": "Issuing bank, for financial data events."
         },
         "bin": {
-          "type": "string"
+          "type": "string",
+          "description": "Bank identification number, for financial data events."
         },
         "brand": {
-          "type": "string"
+          "type": "string",
+          "description": "Card brand, for financial data events."
         },
         "credential_count": {
-          "type": "integer"
+          "type": "integer",
+          "description": "Number of credentials of a stealer log event."
         },
         "category_name": {
-          "type": "string"
+          "type": "string",
+          "description": "Name of the category the event belongs to on its source, if any."
         },
         "content_hash": {
-          "type": "string"
+          "type": "string",
+          "description": "Hash of the content, used to group duplicate events."
         },
         "content_preview": {
-          "type": "string"
+          "type": "string",
+          "description": "Short excerpt of the content of the event."
         },
         "country": {
-          "type": "string"
+          "type": "string",
+          "description": "Country associated with the event, if any."
         },
         "duplicates": {
           "type": "array",
+          "description": "Headers of the duplicates of the event.",
           "items": {
             "type": "object"
           }
         },
         "es_score": {
-          "type": "number"
+          "type": "number",
+          "description": "Relevance score of the event for the search that returned it."
         },
         "expiration": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Expiration date associated with the event."
         },
         "highlights": {
-          "type": "object"
+          "type": "object",
+          "description": "Fragments of the event that matched the search, by field."
         },
         "host": {
           "type": [
             "string",
             "null"
           ],
+          "description": "Host associated with the event, if any.",
           "example": "nullable string"
         },
         "id": {
-          "type": "string"
+          "type": "string",
+          "description": "Identifier of the event within its source: the last part of the uid."
         },
         "infection_date": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Date at which the device was infected, for stealer log events."
         },
         "parent_id": {
-          "type": "string"
+          "type": "string",
+          "description": "Identifier of the parent event, if any."
         },
         "parent_title": {
-          "type": "string"
+          "type": "string",
+          "description": "Title of the parent event, if any."
         },
         "parent_title_en": {
           "type": [
             "string",
             "null"
           ],
+          "description": "English title of the parent event, when available.",
           "example": "nullable string"
         },
         "parent_uid": {
-          "type": "string"
+          "type": "string",
+          "description": "Uid of the parent event, if any."
         },
         "parent_uids": {
           "type": "array",
+          "description": "Uids of the parent events.",
           "items": {
             "type": "string"
           }
         },
         "applications": {
           "type": "array",
+          "description": "Application labels of the event.",
           "default": [],
           "items": {
             "type": "string"
@@ -1308,6 +1384,7 @@
         },
         "access_types": {
           "type": "array",
+          "description": "Access type labels of the event.",
           "default": [],
           "items": {
             "$ref": "#/definitions/LabelDescription"
@@ -1315,6 +1392,15 @@
         },
         "analysis_labels": {
           "type": "array",
+          "description": "Analysis labels of the event.",
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/LabelDescription"
+          }
+        },
+        "tenant_analysis_labels": {
+          "type": "array",
+          "description": "Analysis labels of the event that are specific to the tenant.",
           "default": [],
           "items": {
             "$ref": "#/definitions/LabelDescription"
@@ -1322,6 +1408,7 @@
         },
         "pii_type": {
           "type": "array",
+          "description": "Types of personal information found in the event.",
           "default": [],
           "items": {
             "$ref": "#/definitions/LabelDescription"
@@ -1329,56 +1416,74 @@
         },
         "fact_labels": {
           "type": "array",
+          "description": "Fact labels of the event.",
           "default": [],
           "items": {
             "$ref": "#/definitions/LabelDescription"
           }
         },
         "risk": {
-          "$ref": "#/definitions/Risk"
+          "description": "Risk of the event.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Risk"
+            }
+          ]
         },
         "similar_items_count": {
-          "type": "integer"
+          "type": "integer",
+          "description": "Number of events similar to this one."
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "description": "Identifier of the source the event was collected from."
         },
         "source_name": {
-          "type": "string"
+          "type": "string",
+          "description": "Display name of the source."
         },
         "target_name": {
-          "type": "string"
+          "type": "string",
+          "description": "Name of the target of the event, if any."
         },
         "tags": {
           "type": "array",
+          "description": "Tags of the event.",
           "items": {
             "$ref": "#/definitions/Tag"
           }
         },
         "notes": {
-          "type": "string"
+          "type": "string",
+          "description": "Notes of the event."
         },
         "state_code": {
-          "type": "string"
+          "type": "string",
+          "description": "State code, for financial data events."
         },
         "timestamp": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Estimated date at which the content was created on its source."
         },
         "title": {
-          "type": "string"
+          "type": "string",
+          "description": "Title of the event."
         },
         "type": {
-          "type": "string"
+          "type": "string",
+          "description": "Type of the event, for example `forum_post`."
         },
         "uid": {
-          "type": "string"
+          "type": "string",
+          "description": "Unique identifier of the event, in the form `index/source/id`."
         },
         "user_risk_score": {
           "type": [
             "integer",
             "null"
           ],
+          "description": "Risk score set by the tenant for the event, from 1 to 5; null when not overridden.",
           "example": "nullable integer"
         },
         "user_notes": {
@@ -1386,24 +1491,29 @@
             "string",
             "null"
           ],
+          "description": "Notes written by the tenant on the event.",
           "example": "nullable string"
         },
         "ignored_at": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Date at which the tenant ignored the event."
         },
         "remediated_at": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Date at which the tenant remediated the event."
         },
         "verb": {
-          "type": "string"
+          "type": "string",
+          "description": "Verb describing the event; empty for most event types."
         },
         "external_url": {
           "type": [
             "string",
             "null"
           ],
+          "description": "URL of the content on its source, if any.",
           "example": "nullable string"
         },
         "external_netloc": {
@@ -1411,28 +1521,35 @@
             "string",
             "null"
           ],
+          "description": "Network location of the content on its source, if any.",
           "example": "nullable string"
         },
         "can_have_duplicates": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether duplicates are grouped for this type of event."
         },
         "priority_action_uuid_related": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether the event is related to a priority action."
         },
         "analyzers_items_uids": {
           "type": "array",
+          "description": "Uids of the events derived from this event by content analyzers.",
           "items": {
             "type": "string"
           }
         },
         "victim_name": {
-          "type": "string"
+          "type": "string",
+          "description": "Name of the victim, for ransom leak events."
         },
         "contains_secrets": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether secrets were detected in the event."
         },
         "secrets_metadata": {
           "type": "array",
+          "description": "Types of secrets detected in the event with their number of occurrences.",
           "items": {
             "$ref": "#/definitions/SecretMetadata"
           }
@@ -1442,6 +1559,7 @@
             "string",
             "null"
           ],
+          "description": "Identity of a leaked credential event, for example an email address or a username.",
           "example": "nullable string"
         },
         "password": {
@@ -1449,6 +1567,7 @@
             "string",
             "null"
           ],
+          "description": "Password of a leaked credential event, subject to the password visibility of the caller.",
           "example": "nullable string"
         }
       },
@@ -1457,13 +1576,15 @@
     "LabelDescription": {
       "properties": {
         "value": {
-          "type": "string"
+          "type": "string",
+          "description": "Value of the label."
         },
         "description": {
           "type": [
             "string",
             "null"
           ],
+          "description": "Readable description of the label; null when there is none.",
           "example": "nullable string"
         }
       },
@@ -1472,7 +1593,8 @@
     "Risk": {
       "properties": {
         "score": {
-          "type": "integer"
+          "type": "integer",
+          "description": "Risk score, from 1 (info) to 5 (critical)."
         }
       },
       "type": "object"
@@ -1480,13 +1602,16 @@
     "Tag": {
       "properties": {
         "name": {
-          "type": "string"
+          "type": "string",
+          "description": "Name of the tag."
         },
         "info": {
-          "type": "string"
+          "type": "string",
+          "description": "Additional information about the tag."
         },
         "type": {
           "type": "string",
+          "description": "Kind of tag, for example `user` or `classification`.",
           "example": "classification",
           "enum": [
             "classification",
@@ -1507,6 +1632,7 @@
       "properties": {
         "type": {
           "type": "string",
+          "description": "Type of secret detected.",
           "example": "adafruit_io_key",
           "enum": [
             "adafruit_io_key",
@@ -1811,6 +1937,7 @@
             "openweather_map_api_key",
             "opsgenie_api_key",
             "optimizely_personal_access_token",
+            "orcarouter_cyber_inference_api_key",
             "owlbot_api_key",
             "packagecloud_api_key",
             "pagerduty_api_key",
@@ -1955,7 +2082,8 @@
           ]
         },
         "occurrence": {
-          "type": "integer"
+          "type": "integer",
+          "description": "Number of occurrences of this type of secret in the event."
         }
       },
       "type": "object"
@@ -1964,34 +2092,43 @@
       "properties": {
         "estimated_created_at": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Estimated date at which the content was created on its source."
         },
         "event_id": {
-          "type": "string"
+          "type": "string",
+          "description": "Internal identifier of the collection event."
         },
         "first_crawled_at": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Date at which the content was first collected."
         },
         "last_crawled_at": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Date at which the content was last collected."
         },
         "payload_digest": {
-          "type": "string"
+          "type": "string",
+          "description": "Digest of the collected payload."
         },
         "scraped_at": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Date at which the content was scraped."
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "description": "Identifier of the source the content was collected from."
         },
         "crawled_by": {
-          "type": "string"
+          "type": "string",
+          "description": "Name of the collector that produced the event."
         },
         "flare_url": {
-          "type": "string"
+          "type": "string",
+          "description": "URL of the event in the Flare web application."
         }
       },
       "type": "object"

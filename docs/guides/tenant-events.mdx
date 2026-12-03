@@ -3,7 +3,7 @@ title: 'List Events Within a Tenant'
 ---
 
 Browsing events within a tenant is exposed through the
-[List Tenant Events <Icon icon="code" size={16} />](/api-reference/v4/endpoints/current-tenant-feed)
+[List Tenant Events <Icon icon="code" size={16} />](/api-reference/v4/endpoints/events/search-tenant-events)
 API.
 
 This guide explains how to use the tenant feed API perform a full export
@@ -31,7 +31,7 @@ endpoint.
 ### List events for a tenant
 
 If you're looking to export the events of a tenant, refer to the
-[List Tenant Events <Icon icon="code" size={16} />](/api-reference/v4/endpoints/current-tenant-feed)
+[List Tenant Events <Icon icon="code" size={16} />](/api-reference/v4/endpoints/events/search-tenant-events)
 endpoint.
 
 ```python
@@ -50,7 +50,7 @@ for resp in api_client.scroll(
 ### List events for a single identifier
 
 If you're looking to export the events of a single identifier, refer to the
-[List Identifier Events <Icon icon="code" size={16} />](/api-reference/v4/endpoints/identifier-feed)
+[List Identifier Events <Icon icon="code" size={16} />](/api-reference/v4/endpoints/events/search-identifier-events)
 endpoint.
 
 ```python
@@ -71,7 +71,7 @@ for resp in api_client.scroll(
 
 ### List events for an identifier group
 
-If you're looking to export the events of an entire identifier group, refer to the [List Identifier Group's Events <Icon icon="code" size={16} />](/api-reference/v4/endpoints/identifier-group-feed) endpoint.
+If you're looking to export the events of an entire identifier group, refer to the [List Identifier Group's Events <Icon icon="code" size={16} />](/api-reference/v4/endpoints/events/search-identifier-group-events) endpoint.
 
 ```python
 # (incomplete example)
