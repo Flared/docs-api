@@ -777,7 +777,7 @@
                     "Entities"
                 ],
                 "summary": "Search entities",
-                "description": "Searches Flare's threat intelligence entities, such as threat actors, malware, indicators or forum threads, with a free-text query and filters. Entities are shared across Flare and are not specific to the tenant the caller acts in. Each item is a summary whose `data` depends on `entity_type`; use `GET /entities/{id}` for the full entity and `POST /entities/{id}/relations` for its relations. Application, industry and organization entities are only returned when the industries and locations feature is enabled for the caller.\n\nWithout `sort`, results are ordered by relevance when `query` is set and by most recently updated otherwise. To paginate, pass the `next` value of a response as `from` in the following request with the same body, and stop when `next` is `null`. A `400 RESTRICTED_TERM` is returned when `query` is a restricted search term for the caller.",
+                "description": "Searches Flare's threat intelligence entities, such as threat actors, malware, indicators or forum threads, with a free-text query and filters. Entities are shared across Flare and are not specific to the tenant the caller acts in. Each item is a summary whose `data` depends on `entity_type`; use `GET /entities/{id}` for the full entity and `POST /entities/{id}/relations` for its relations.\n\nWithout `sort`, results are ordered by relevance when `query` is set and by most recently updated otherwise. To paginate, pass the `next` value of a response as `from` in the following request with the same body, and stop when `next` is `null`. A `400 RESTRICTED_TERM` is returned when `query` is a restricted search term for the caller.\n\nFlare CTI is required to get the full set of entities. Without it only actor, application, chat channel, forum thread, industry and organization entities are returned.",
                 "operationId": "list_entities_entities_global__search_post",
                 "requestBody": {
                     "content": {
@@ -877,7 +877,7 @@
                     "Entities"
                 ],
                 "summary": "Get an entity",
-                "description": "Returns the full details of a threat intelligence entity. The shape of `data` depends on `entity_type` and holds more attributes than the summary returned by `POST /entities/global/_search`. `404 NOT_FOUND` is returned when no entity has this ID, or when it is an application, industry or organization entity and the industries and locations feature is not enabled for the caller.",
+                "description": "Returns the full details of a threat intelligence entity. The shape of `data` depends on `entity_type` and holds more attributes than the summary returned by `POST /entities/global/_search`. `404 NOT_FOUND` is returned when no entity has this ID.",
                 "operationId": "get_entity_entities__id__get",
                 "parameters": [
                     {
@@ -1041,7 +1041,7 @@
                     "Entities"
                 ],
                 "summary": "List relations of an entity",
-                "description": "Lists the relations between a threat intelligence entity and other entities, optionally restricted to related entities of given types and to relations of given types, such as `uses` or `targets`. Each relation gives its two entities, its type and its sources. To paginate, pass the `next` value of a response as `from` in the following request, and stop when `next` is `null`. `404 NOT_FOUND` is returned when no entity has this ID, or when it is an application, industry or organization entity and the industries and locations feature is not enabled for the caller; without that feature, relations with application, industry and organization entities are left out.",
+                "description": "Lists the relations between a threat intelligence entity and other entities, optionally restricted to related entities of given types and to relations of given types, such as `uses` or `targets`. Each relation gives its two entities, its type and its sources. To paginate, pass the `next` value of a response as `from` in the following request, and stop when `next` is `null`. `404 NOT_FOUND` is returned when no entity has this ID.",
                 "operationId": "list_entity_relations_entities__id__relations_post",
                 "parameters": [
                     {
@@ -14828,7 +14828,7 @@
                             }
                         ],
                         "title": "Locations",
-                        "description": "Only return entities referencing at least one of these location entity IDs; ignored unless the industries and locations feature is enabled for the caller."
+                        "description": "Only return entities referencing at least one of these location entity IDs."
                     },
                     "industries": {
                         "anyOf": [
@@ -14844,7 +14844,7 @@
                             }
                         ],
                         "title": "Industries",
-                        "description": "Only return entities referencing at least one of these industry entity IDs; ignored unless the industries and locations feature is enabled for the caller."
+                        "description": "Only return entities referencing at least one of these industry entity IDs."
                     },
                     "confidence": {
                         "$ref": "#/components/schemas/IntRangeFilter",
@@ -39212,7 +39212,9 @@
                                 "type": "null"
                             }
                         ],
-                        "title": "Display Name"
+                        "title": "Display Name",
+                        "description": "Deprecated, use `name` or `organizations`.",
+                        "deprecated": true
                     },
                     "domain": {
                         "anyOf": [
@@ -39250,7 +39252,8 @@
                             }
                         ],
                         "title": "Industry",
-                        "description": "Deprecated. The industry of the company or organization that was breached."
+                        "description": "Deprecated, use `industries`. The industry of the company or organization that was breached.",
+                        "deprecated": true
                     },
                     "employee_count": {
                         "anyOf": [
@@ -39274,7 +39277,8 @@
                             }
                         ],
                         "title": "City",
-                        "description": "Deprecated. The city of operation of the company or organization that was breached."
+                        "description": "Deprecated. The city of operation of the company or organization that was breached.",
+                        "deprecated": true
                     },
                     "state": {
                         "anyOf": [
@@ -39286,7 +39290,8 @@
                             }
                         ],
                         "title": "State",
-                        "description": "Deprecated. The state of operation of the company or organization that was breached."
+                        "description": "Deprecated. The state of operation of the company or organization that was breached.",
+                        "deprecated": true
                     },
                     "country": {
                         "anyOf": [
@@ -39298,7 +39303,8 @@
                             }
                         ],
                         "title": "Country",
-                        "description": "The country of operation of the company or organization that was breached in alpha-2 format."
+                        "description": "Deprecated, use `locations`. The country of operation of the company or organization that was breached in alpha-2 format.",
+                        "deprecated": true
                     },
                     "latitude": {
                         "anyOf": [
@@ -39309,7 +39315,9 @@
                                 "type": "null"
                             }
                         ],
-                        "title": "Latitude"
+                        "title": "Latitude",
+                        "description": "Deprecated.",
+                        "deprecated": true
                     },
                     "longitude": {
                         "anyOf": [
@@ -39320,7 +39328,39 @@
                                 "type": "null"
                             }
                         ],
-                        "title": "Longitude"
+                        "title": "Longitude",
+                        "description": "Deprecated.",
+                        "deprecated": true
+                    },
+                    "organizations": {
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "type": "array",
+                        "title": "Organizations",
+                        "description": "IDs (UUIDs) of the organization entities of the victim, usable as the `id` of the entity endpoints.",
+                        "default": []
+                    },
+                    "industries": {
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "type": "array",
+                        "title": "Industries",
+                        "description": "IDs (UUIDs) of the industry entities of the victim, usable as the `id` of the entity endpoints.",
+                        "default": []
+                    },
+                    "locations": {
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "type": "array",
+                        "title": "Locations",
+                        "description": "IDs (UUIDs) of the location entities of the victim, its country of operation and the regions that contain it, usable as the `id` of the entity endpoints.",
+                        "default": []
                     }
                 },
                 "type": "object",

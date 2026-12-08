@@ -5,10 +5,21 @@ title: "Ransomleak (document)"
 The `ransomleak` (or `document` subtype) represents a public leak post made by a ransomware group on a dark web site or leak portal.  
 Each record corresponds to a specific victim organization whose exfiltrated data is published as part of extortion attempts.  
 These entries typically include:
-- Victim details (company name, country, industry).
+- Victim details: the company name and domain, and the organizations, industries and locations it is linked to.
 - Leak description and download links to stolen archives.
 - Threat statements or ransom instructions.
 - Screenshots or excerpts of the leaked data for proof.
+
+The `victim_metadata.organizations`, `victim_metadata.industries` and `victim_metadata.locations` fields contain entity IDs.
+To get an entity's details, such as its name, use
+[Get an entity <Icon icon="code" size={16} />](/api-reference/v4/endpoints/entities/get-an-entity).
+
+<Warning>
+**DEPRECATED:** The following `victim_metadata` fields should be replaced by entities:
+- `display_name`: use `name` or `organizations`.
+- `industry`: use `industries`.
+- `city`, `state`, `country`, `latitude` and `longitude`: use `locations`.
+</Warning>
 
 ```json Example Content
 {
@@ -39,16 +50,25 @@ These entries typically include:
   ],
   "victim_metadata": {
     "name": "Example Financial Institution S.A.",
-    "display_name": "Example Financial Institution S.A.",
+    "display_name": null,
     "domain": "example.com",
     "alternative_domains": null,
-    "industry": "Financial Services",
+    "industry": null,
     "employee_count": 250,
-    "city": "Example City",
-    "state": "Example State",
-    "country": "Example Country",
-    "latitude": -25.3,
-    "longitude": -57.63
+    "city": null,
+    "state": null,
+    "country": null,
+    "latitude": null,
+    "longitude": null,
+    "organizations": [
+      "92ccce98-1f30-4b1c-974f-303be8dbe3be"
+    ],
+    "industries": [
+      "aa8755cb-6b2d-48eb-89d5-363007ea44bb"
+    ],
+    "locations": [
+      "b70683e2-925f-4b1d-a68a-92b1cb99005c"
+    ]
   },
   "duplicates": [],
   "header": {

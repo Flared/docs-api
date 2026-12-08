@@ -7,7 +7,18 @@ import RansomLeakExample from '/snippets/event_model_examples/ransom_leak.mdx'
 The `ransomleak` (or `document` subtype) represents a public leak post made by a ransomware group on a dark web site or leak portal.
 Each record corresponds to a specific victim organization whose exfiltrated data is published as part of extortion attempts.
 These entries typically include:
-- Victim details (company name, country, industry).
+- Victim details: the company name and domain, and the organizations, industries and locations it is linked to.
 - Threat statements or ransom instructions.
+
+The `victim_information.organizations`, `victim_information.industries` and `victim_information.locations` fields contain entity IDs.
+To get an entity's details, such as its name, use
+[Get an entity <Icon icon="code" size={16} />](/api-reference/v4/endpoints/entities/get-an-entity).
+
+<Warning>
+**DEPRECATED:** The following `victim_information` fields should be replaced by entities:
+- `display_name`: use `name` or `organizations`.
+- `industry`: use `industries`.
+- `city`, `state`, `country`, `latitude` and `longitude`: use `locations`.
+</Warning>
 
 <RansomLeakExample />
