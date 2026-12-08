@@ -1,0 +1,46 @@
+{/*
+    If you are in pyro:
+    - If this file changes, you should also modify the API docs.
+    - https://github.com/flared/docs-api/
+
+    If you are in mintlify:
+    - Don't edit this directly, edit the generator in pyro.
+    - pyro/pyro/mintlify/test_firework_event_models.py
+*/}
+
+```json Lookalike Domain DNS Records
+{
+    "event_type": "domain_dns_records",
+    "data": {
+        "domain": "importante.com",
+        "a_records": [
+            "93.184.216.34"
+        ],
+        "aaaa_records": [
+            "2606:2800:220:1:248:1893:25c8:1946"
+        ],
+        "mx_records": [
+            {
+                "priority": 10,
+                "exchange": "mail.importante.com"
+            }
+        ],
+        "ns_records": [
+            "ns1.importante.com",
+            "ns2.importante.com"
+        ],
+        "txt_records": [
+            "v=spf1 include:_spf.google.com ~all"
+        ],
+        "has_spf": true,
+        "has_dmarc": false
+    },
+    "metadata": {
+        "estimated_created_at": "2025-01-01T00:00:00",
+        "flare_url": "https://app.flare.io/#/uid",
+        "matched_at": null,
+        "severity": "info",
+        "uid": "index/source/id"
+    }
+}
+```
