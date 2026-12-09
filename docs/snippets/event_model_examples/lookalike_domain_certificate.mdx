@@ -1,0 +1,38 @@
+{/*
+    If you are in pyro:
+    - If this file changes, you should also modify the API docs.
+    - https://github.com/flared/docs-api/
+
+    If you are in mintlify:
+    - Don't edit this directly, edit the generator in pyro.
+    - pyro/pyro/mintlify/test_firework_event_models.py
+*/}
+
+```json Lookalike Domain Certificate
+{
+    "event_type": "domain_certificate",
+    "data": {
+        "domain": "importante.com",
+        "subject": "/CN=importante.com",
+        "issuer": "/C=US/CN=R3/O=Let's Encrypt",
+        "not_before": "2025-01-01T00:00:00",
+        "not_after": "2025-04-01T00:00:00",
+        "authority_info_access": [
+            "CA Issuers - URI:http://r3.i.lencr.org/",
+            "OCSP - URI:http://r3.o.lencr.org"
+        ],
+        "subject_alt_names": [
+            "importante.com",
+            "www.importante.com"
+        ],
+        "is_extended_validation": false
+    },
+    "metadata": {
+        "estimated_created_at": "2025-01-01T00:00:00",
+        "flare_url": "https://app.flare.io/#/uid",
+        "matched_at": null,
+        "severity": "info",
+        "uid": "index/source/id"
+    }
+}
+```
