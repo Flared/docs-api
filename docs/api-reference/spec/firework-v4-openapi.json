@@ -15562,6 +15562,18 @@
                         "title": "Tags",
                         "description": "Restrict to events carrying at least one of these tags. Applied by the tenant feed only."
                     },
+                    "has_notes": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Has Notes",
+                        "description": "Restrict to events that have a note when true, or to events without a note when false. No filter is applied when omitted."
+                    },
                     "status": {
                         "items": {
                             "$ref": "#/components/schemas/EventStatus"

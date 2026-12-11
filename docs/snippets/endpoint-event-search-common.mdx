@@ -310,6 +310,10 @@ This endpoint supports the
       If provided, results will be filtered on the tags.
     </ParamField>
 
+    <ParamField body="has_notes" type="bool">
+      If set to true, results will only contain events that have a note. If set to false, results will only contain events without a note. If not set, events are returned whether or not they have a note.
+    </ParamField>
+
     <ParamField body="status" type="string[]">
       If provided, results will only contain events that match one of the specified statuses.
 
