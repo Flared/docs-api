@@ -12324,6 +12324,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/BlogPostData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -12346,6 +12356,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -12565,6 +12585,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/BucketEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -12611,6 +12641,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/BucketObjectEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -13084,6 +13124,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -14003,6 +14053,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -14114,6 +14174,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -14329,6 +14399,16 @@
                         "additionalProperties": true,
                         "type": "object",
                         "title": "Data"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -15298,6 +15378,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -15926,6 +16016,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -16202,6 +16302,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -16224,6 +16334,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/ForumProfileEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -16549,6 +16669,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/ForumTopicEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -17030,6 +17160,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/GoogleEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -18473,6 +18613,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/CredentialEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -18594,6 +18744,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/LeakEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -18707,6 +18867,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/LeakedCredentialEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -18930,6 +19100,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -19220,6 +19400,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -19769,6 +19959,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/MitigatedCredentialEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -20699,6 +20899,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -21584,6 +21794,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -22623,6 +22843,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/SellerEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -22768,6 +22998,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -23021,6 +23261,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -23085,6 +23335,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/SourceCodeEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -23217,6 +23477,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/SourceCodeSecretEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -23415,6 +23685,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/StackExchangePostEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -23523,6 +23803,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/StackExchangeTopicEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -24845,6 +25135,16 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/CredentialEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
@@ -39421,6 +39721,16 @@
                     },
                     "metadata": {
                         "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     }
                 },
                 "type": "object",
