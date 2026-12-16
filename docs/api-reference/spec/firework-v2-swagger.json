@@ -184,32 +184,6 @@
       }
     },
     "/firework/v2/assets/groups/": {
-      "get": {
-        "responses": {
-          "200": {
-            "description": "Success",
-            "schema": {
-              "properties": {
-                "assets_groups": {
-                  "$ref": "#/definitions/IdentifierGroup"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "The caller lacks the required permission (`FORBIDDEN`).",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          }
-        },
-        "description": "Return every identifier group of the tenant the caller is acting in under `assets_groups`, ordered by ID. The list is not paginated. Requires read access to the tenant's identifier groups.",
-        "operationId": "get_assets_groups",
-        "summary": "List identifier groups",
-        "tags": [
-          "Identifiers"
-        ]
-      },
       "post": {
         "responses": {
           "200": {
@@ -248,6 +222,32 @@
           }
         ],
         "summary": "Create an identifier group",
+        "tags": [
+          "Identifiers"
+        ]
+      },
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "properties": {
+                "assets_groups": {
+                  "$ref": "#/definitions/IdentifierGroup"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller lacks the required permission (`FORBIDDEN`).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          }
+        },
+        "description": "Return every identifier group of the tenant the caller is acting in under `assets_groups`, ordered by ID. The list is not paginated. Requires read access to the tenant's identifier groups.",
+        "operationId": "get_assets_groups",
+        "summary": "List identifier groups",
         "tags": [
           "Identifiers"
         ]
@@ -331,47 +331,6 @@
       }
     },
     "/firework/v2/assets/groups/{assets_group_id}/alerts": {
-      "get": {
-        "responses": {
-          "200": {
-            "description": "Success",
-            "schema": {
-              "properties": {
-                "alerts": {
-                  "$ref": "#/definitions/FeedAlert"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "The identifier group does not exist.",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          },
-          "403": {
-            "description": "The caller lacks the required permission (`FORBIDDEN`).",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          }
-        },
-        "description": "Return every alert configured on an identifier group under `alerts`. The list is not paginated. Requires read access to the tenant's alerts.",
-        "operationId": "get_assets_group_alerts",
-        "parameters": [
-          {
-            "name": "assets_group_id",
-            "in": "path",
-            "required": true,
-            "type": "integer",
-            "description": "ID of the identifier group."
-          }
-        ],
-        "summary": "List an identifier group's alerts",
-        "tags": [
-          "Identifiers"
-        ]
-      },
       "post": {
         "responses": {
           "200": {
@@ -419,6 +378,47 @@
           }
         ],
         "summary": "Create an identifier group alert",
+        "tags": [
+          "Identifiers"
+        ]
+      },
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "properties": {
+                "alerts": {
+                  "$ref": "#/definitions/FeedAlert"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The identifier group does not exist.",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          },
+          "403": {
+            "description": "The caller lacks the required permission (`FORBIDDEN`).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          }
+        },
+        "description": "Return every alert configured on an identifier group under `alerts`. The list is not paginated. Requires read access to the tenant's alerts.",
+        "operationId": "get_assets_group_alerts",
+        "parameters": [
+          {
+            "name": "assets_group_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID of the identifier group."
+          }
+        ],
+        "summary": "List an identifier group's alerts",
         "tags": [
           "Identifiers"
         ]
@@ -618,7 +618,7 @@
             "name": "types",
             "in": "query",
             "type": "array",
-            "description": "\nType of activities to search through.\n\n*Expected values* : attachment, listing, ransomleak, forum_post, forum_topic, forum_profile, blog_post, seller, paste, leak, chat_message, domain, bot, stealer_log, infected_devices, driller, driller_forum_topic, driller_forum_post, driller_profile, cc, ccbin, financial_data, leaked_data, leaked_file, document, account, actor, forum_content, blog_content, profile, leaked_credential, valid_credential, invalid_credential, mitigated_credential, illicit_networks, open_web, domains, intelligence_object, leaks, social_media_account, social_media, source_code, source_code_secrets_np, source_code_secrets, source_code_files, secret, docker, stack_exchange, google, service, driller_host, buckets, bucket, bucket_object, whois, cookie, pii, experimental, lookalike_discovery, lookalike_title, lookalike_favicon, lookalike_screenshot, lookalike_ip_address, lookalike_dns, lookalike_whois_rdap, lookalike_ssl_certificate\n\n*Some search types contain others*\n- illicit_networks: stealer_log, bot, chat_message, financial_data, forum_profile, blog_post, seller, forum_topic, listing, forum_post, ransomleak\n- open_web: bucket, bucket_object, source_code_files, stack_exchange, source_code_secrets, docker, google, paste, social_media_account, service\n- leaks: invalid_credential, valid_credential, mitigated_credential, leak\n- domains: domain\n",
+            "description": "\nType of activities to search through.\n\n*Expected values* : attachment, listing, ransomleak, forum_post, forum_topic, forum_profile, blog_post, seller, paste, leak, chat_message, domain, bot, stealer_log, infected_devices, driller, driller_forum_topic, driller_forum_post, driller_profile, cc, ccbin, financial_data, leaked_data, leaked_file, document, account, actor, forum_content, blog_content, profile, leaked_credential, valid_credential, invalid_credential, mitigated_credential, illicit_networks, open_web, domains, intelligence_object, leaks, social_media_account, social_media, source_code, source_code_secrets_np, source_code_secrets, source_code_files, secret, docker, stack_exchange, google, service, driller_host, buckets, bucket, bucket_object, whois, cookie, pii, experimental, lookalike_discovery, lookalike_title, lookalike_favicon, lookalike_screenshot, lookalike_ip_address, lookalike_dns, lookalike_whois_rdap, lookalike_ssl_certificate\n\n*Some search types contain others*\n- illicit_networks: blog_post, forum_topic, ransomleak, forum_post, forum_profile, stealer_log, chat_message, bot, financial_data, listing, seller\n- open_web: google, paste, source_code_files, social_media_account, bucket_object, bucket, docker, source_code_secrets, stack_exchange, service\n- leaks: mitigated_credential, leak, invalid_credential, valid_credential\n- domains: domain\n",
             "items": {
               "type": "string",
               "enum": [
@@ -920,47 +920,6 @@
       }
     },
     "/firework/v2/assets/{asset_id}/alerts": {
-      "get": {
-        "responses": {
-          "200": {
-            "description": "Success",
-            "schema": {
-              "properties": {
-                "alerts": {
-                  "$ref": "#/definitions/FeedAlert"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "The identifier does not exist.",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          },
-          "403": {
-            "description": "The caller lacks the required permission (`FORBIDDEN`).",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          }
-        },
-        "description": "Return every alert configured on an identifier under `alerts`. The list is not paginated. Requires read access to the tenant's alerts.",
-        "operationId": "get_asset_alerts",
-        "parameters": [
-          {
-            "name": "asset_id",
-            "in": "path",
-            "required": true,
-            "type": "integer",
-            "description": "ID of the identifier."
-          }
-        ],
-        "summary": "List an identifier's alerts",
-        "tags": [
-          "Identifiers"
-        ]
-      },
       "post": {
         "responses": {
           "200": {
@@ -1008,6 +967,47 @@
           }
         ],
         "summary": "Create an identifier alert",
+        "tags": [
+          "Identifiers"
+        ]
+      },
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "properties": {
+                "alerts": {
+                  "$ref": "#/definitions/FeedAlert"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The identifier does not exist.",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          },
+          "403": {
+            "description": "The caller lacks the required permission (`FORBIDDEN`).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          }
+        },
+        "description": "Return every alert configured on an identifier under `alerts`. The list is not paginated. Requires read access to the tenant's alerts.",
+        "operationId": "get_asset_alerts",
+        "parameters": [
+          {
+            "name": "asset_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID of the identifier."
+          }
+        ],
+        "summary": "List an identifier's alerts",
         "tags": [
           "Identifiers"
         ]
@@ -1207,7 +1207,7 @@
             "name": "types",
             "in": "query",
             "type": "array",
-            "description": "\nType of activities to search through.\n\n*Expected values* : attachment, listing, ransomleak, forum_post, forum_topic, forum_profile, blog_post, seller, paste, leak, chat_message, domain, bot, stealer_log, infected_devices, driller, driller_forum_topic, driller_forum_post, driller_profile, cc, ccbin, financial_data, leaked_data, leaked_file, document, account, actor, forum_content, blog_content, profile, leaked_credential, valid_credential, invalid_credential, mitigated_credential, illicit_networks, open_web, domains, intelligence_object, leaks, social_media_account, social_media, source_code, source_code_secrets_np, source_code_secrets, source_code_files, secret, docker, stack_exchange, google, service, driller_host, buckets, bucket, bucket_object, whois, cookie, pii, experimental, lookalike_discovery, lookalike_title, lookalike_favicon, lookalike_screenshot, lookalike_ip_address, lookalike_dns, lookalike_whois_rdap, lookalike_ssl_certificate\n\n*Some search types contain others*\n- illicit_networks: stealer_log, bot, chat_message, financial_data, forum_profile, blog_post, seller, forum_topic, listing, forum_post, ransomleak\n- open_web: bucket, bucket_object, source_code_files, stack_exchange, source_code_secrets, docker, google, paste, social_media_account, service\n- leaks: invalid_credential, valid_credential, mitigated_credential, leak\n- domains: domain\n",
+            "description": "\nType of activities to search through.\n\n*Expected values* : attachment, listing, ransomleak, forum_post, forum_topic, forum_profile, blog_post, seller, paste, leak, chat_message, domain, bot, stealer_log, infected_devices, driller, driller_forum_topic, driller_forum_post, driller_profile, cc, ccbin, financial_data, leaked_data, leaked_file, document, account, actor, forum_content, blog_content, profile, leaked_credential, valid_credential, invalid_credential, mitigated_credential, illicit_networks, open_web, domains, intelligence_object, leaks, social_media_account, social_media, source_code, source_code_secrets_np, source_code_secrets, source_code_files, secret, docker, stack_exchange, google, service, driller_host, buckets, bucket, bucket_object, whois, cookie, pii, experimental, lookalike_discovery, lookalike_title, lookalike_favicon, lookalike_screenshot, lookalike_ip_address, lookalike_dns, lookalike_whois_rdap, lookalike_ssl_certificate\n\n*Some search types contain others*\n- illicit_networks: blog_post, forum_topic, ransomleak, forum_post, forum_profile, stealer_log, chat_message, bot, financial_data, listing, seller\n- open_web: google, paste, source_code_files, social_media_account, bucket_object, bucket, docker, source_code_secrets, stack_exchange, service\n- leaks: mitigated_credential, leak, invalid_credential, valid_credential\n- domains: domain\n",
             "items": {
               "type": "string",
               "enum": [
@@ -1536,7 +1536,7 @@
             "name": "types",
             "in": "query",
             "type": "array",
-            "description": "\nType of activities to search through.\n\n*Expected values* : attachment, listing, ransomleak, forum_post, forum_topic, forum_profile, blog_post, seller, paste, leak, chat_message, domain, bot, stealer_log, infected_devices, driller, driller_forum_topic, driller_forum_post, driller_profile, cc, ccbin, financial_data, leaked_data, leaked_file, document, account, actor, forum_content, blog_content, profile, leaked_credential, valid_credential, invalid_credential, mitigated_credential, illicit_networks, open_web, domains, intelligence_object, leaks, social_media_account, social_media, source_code, source_code_secrets_np, source_code_secrets, source_code_files, secret, docker, stack_exchange, google, service, driller_host, buckets, bucket, bucket_object, whois, cookie, pii, experimental, lookalike_discovery, lookalike_title, lookalike_favicon, lookalike_screenshot, lookalike_ip_address, lookalike_dns, lookalike_whois_rdap, lookalike_ssl_certificate\n\n*Some search types contain others*\n- illicit_networks: stealer_log, bot, chat_message, financial_data, forum_profile, blog_post, seller, forum_topic, listing, forum_post, ransomleak\n- open_web: bucket, bucket_object, source_code_files, stack_exchange, source_code_secrets, docker, google, paste, social_media_account, service\n- leaks: invalid_credential, valid_credential, mitigated_credential, leak\n- domains: domain\n",
+            "description": "\nType of activities to search through.\n\n*Expected values* : attachment, listing, ransomleak, forum_post, forum_topic, forum_profile, blog_post, seller, paste, leak, chat_message, domain, bot, stealer_log, infected_devices, driller, driller_forum_topic, driller_forum_post, driller_profile, cc, ccbin, financial_data, leaked_data, leaked_file, document, account, actor, forum_content, blog_content, profile, leaked_credential, valid_credential, invalid_credential, mitigated_credential, illicit_networks, open_web, domains, intelligence_object, leaks, social_media_account, social_media, source_code, source_code_secrets_np, source_code_secrets, source_code_files, secret, docker, stack_exchange, google, service, driller_host, buckets, bucket, bucket_object, whois, cookie, pii, experimental, lookalike_discovery, lookalike_title, lookalike_favicon, lookalike_screenshot, lookalike_ip_address, lookalike_dns, lookalike_whois_rdap, lookalike_ssl_certificate\n\n*Some search types contain others*\n- illicit_networks: blog_post, forum_topic, ransomleak, forum_post, forum_profile, stealer_log, chat_message, bot, financial_data, listing, seller\n- open_web: google, paste, source_code_files, social_media_account, bucket_object, bucket, docker, source_code_secrets, stack_exchange, service\n- leaks: mitigated_credential, leak, invalid_credential, valid_credential\n- domains: domain\n",
             "items": {
               "type": "string",
               "enum": [
@@ -1796,26 +1796,6 @@
       }
     },
     "/firework/v2/me/profile": {
-      "get": {
-        "responses": {
-          "200": {
-            "description": "Returns the current user's profile",
-            "schema": {
-              "properties": {
-                "profile": {
-                  "$ref": "#/definitions/UserProfile"
-                }
-              }
-            }
-          }
-        },
-        "description": "Return the profile of the authenticated user, wrapped in a `profile` object: identity, settings, language, color scheme, feature flags, organization and tenants. `tenants` holds up to 50 tenants of the user's organization that the user can read, plus the tenant the caller is acting in. Use `PUT /me/profile` to update the profile and `GET /me/tenants` to list only the tenants.",
-        "operationId": "get_current_user_profile",
-        "summary": "Get the current user profile",
-        "tags": [
-          "Account"
-        ]
-      },
       "put": {
         "responses": {
           "400": {
@@ -1851,6 +1831,26 @@
         "tags": [
           "Account"
         ]
+      },
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Returns the current user's profile",
+            "schema": {
+              "properties": {
+                "profile": {
+                  "$ref": "#/definitions/UserProfile"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return the profile of the authenticated user, wrapped in a `profile` object: identity, settings, language, color scheme, feature flags, organization and tenants. `tenants` holds up to 50 tenants of the user's organization that the user can read, plus the tenant the caller is acting in. Use `PUT /me/profile` to update the profile and `GET /me/tenants` to list only the tenants.",
+        "operationId": "get_current_user_profile",
+        "summary": "Get the current user profile",
+        "tags": [
+          "Account"
+        ]
       }
     },
     "/firework/v2/me/tenants": {
@@ -1876,6 +1876,61 @@
       }
     },
     "/firework/v2/organizations/{organization_id}/members": {
+      "post": {
+        "responses": {
+          "404": {
+            "description": "The organization does not exist or its members are not visible to the caller (code `NOT_FOUND`).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          },
+          "200": {
+            "description": "Success",
+            "schema": {
+              "properties": {
+                "member": {
+                  "$ref": "#/definitions/OrganizationMemberWithMetadata"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Codes: `FORBIDDEN` (the caller cannot add members to this organization), `MEMBER_LIMIT_REACHED` (the organization reached its active user limit).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          },
+          "400": {
+            "description": "The request body is invalid or the member cannot be created. Codes: `INVITE_ERROR` (this email address cannot be invited), `INVALID_EMAIL_ADDRESS`, `MINIMUM_OF_ONE_TENANT` (`memberships` is empty), `EMAIL_NOT_AUTHORIZED` (email domain not allowed for this organization), `INVALID_AUTH_TENANT_ID` (`auth_tenant_id` is not a tenant of the organization).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          }
+        },
+        "description": "Create a user in an organization, add it to the tenants listed in `memberships` (at least one) and return the new member. A tenant role defaults to `viewer`; on demo tenants it is forced to `admin` for organization admins and `viewer` for everyone else. A welcome email is sent unless `send_welcome_email` is false. Creation is refused when the organization reached its active user limit. Requires write permission on the members of the organization.",
+        "operationId": "post_organization_members_api",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID of the organization."
+          },
+          {
+            "name": "payload",
+            "required": true,
+            "in": "body",
+            "schema": {
+              "$ref": "#/definitions/OrganizationMemberData"
+            }
+          }
+        ],
+        "summary": "Create an organization member",
+        "tags": [
+          "Account"
+        ]
+      },
       "get": {
         "responses": {
           "404": {
@@ -1934,106 +1989,9 @@
         "tags": [
           "Account"
         ]
-      },
-      "post": {
-        "responses": {
-          "404": {
-            "description": "The organization does not exist or its members are not visible to the caller (code `NOT_FOUND`).",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          },
-          "200": {
-            "description": "Success",
-            "schema": {
-              "properties": {
-                "member": {
-                  "$ref": "#/definitions/OrganizationMemberWithMetadata"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Codes: `FORBIDDEN` (the caller cannot add members to this organization), `MEMBER_LIMIT_REACHED` (the organization reached its active user limit).",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          },
-          "400": {
-            "description": "The request body is invalid or the member cannot be created. Codes: `INVITE_ERROR` (this email address cannot be invited), `INVALID_EMAIL_ADDRESS`, `MINIMUM_OF_ONE_TENANT` (`memberships` is empty), `EMAIL_NOT_AUTHORIZED` (email domain not allowed for this organization), `INVALID_AUTH_TENANT_ID` (`auth_tenant_id` is not a tenant of the organization).",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          }
-        },
-        "description": "Create a user in an organization, add it to the tenants listed in `memberships` (at least one) and return the new member. A tenant role defaults to `viewer`; on demo tenants it is forced to `admin` for organization admins and `viewer` for everyone else. A welcome email is sent unless `send_welcome_email` is false. Creation is refused when the organization reached its active user limit. Requires write permission on the members of the organization.",
-        "operationId": "post_organization_members_api",
-        "parameters": [
-          {
-            "name": "organization_id",
-            "in": "path",
-            "required": true,
-            "type": "integer",
-            "description": "ID of the organization."
-          },
-          {
-            "name": "payload",
-            "required": true,
-            "in": "body",
-            "schema": {
-              "$ref": "#/definitions/OrganizationMemberData"
-            }
-          }
-        ],
-        "summary": "Create an organization member",
-        "tags": [
-          "Account"
-        ]
       }
     },
     "/firework/v2/organizations/{organization_id}/members/{user_id}": {
-      "get": {
-        "responses": {
-          "200": {
-            "description": "Success",
-            "schema": {
-              "properties": {
-                "member": {
-                  "$ref": "#/definitions/OrganizationMemberWithMetadata"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "The member does not exist in this organization or is not visible to the caller (code `NOT_FOUND`).",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          }
-        },
-        "description": "Return one member (user) of an organization with the number of tenants it belongs to. `is_mfa_enabled` is only filled when the caller is an admin of the organization or a Flare super admin. Requires read permission on the member.",
-        "operationId": "get_organization_member_api",
-        "parameters": [
-          {
-            "name": "organization_id",
-            "in": "path",
-            "required": true,
-            "type": "integer",
-            "description": "ID of the organization."
-          },
-          {
-            "name": "user_id",
-            "in": "path",
-            "required": true,
-            "type": "integer",
-            "description": "ID of the member (user) within the organization."
-          }
-        ],
-        "summary": "Get an organization member",
-        "tags": [
-          "Account"
-        ]
-      },
       "put": {
         "responses": {
           "200": {
@@ -2092,6 +2050,48 @@
           }
         ],
         "summary": "Update an organization member",
+        "tags": [
+          "Account"
+        ]
+      },
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "properties": {
+                "member": {
+                  "$ref": "#/definitions/OrganizationMemberWithMetadata"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The member does not exist in this organization or is not visible to the caller (code `NOT_FOUND`).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          }
+        },
+        "description": "Return one member (user) of an organization with the number of tenants it belongs to. `is_mfa_enabled` is only filled when the caller is an admin of the organization or a Flare super admin. Requires read permission on the member.",
+        "operationId": "get_organization_member_api",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID of the organization."
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID of the member (user) within the organization."
+          }
+        ],
+        "summary": "Get an organization member",
         "tags": [
           "Account"
         ]
@@ -2338,85 +2338,6 @@
       }
     },
     "/firework/v2/organizations/{organization_id}/tenants": {
-      "get": {
-        "responses": {
-          "200": {
-            "description": "Success",
-            "schema": {
-              "$ref": "#/definitions/PaginatedTenantsWithCounts"
-            }
-          },
-          "404": {
-            "description": "The tenants of the organization are not visible to the caller (code `NOT_FOUND`).",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          }
-        },
-        "description": "List the tenants of an organization, ordered by tenant ID ascending, each with its identifier, user and global search counts and limits. The response holds the tenants in `items`. Disabled tenants are left out, except disabled demo tenants that are not archived when `include_disabled_demo` is true. Paginated: pass the `next` value of a response as `from` to get the following page; `next` is null once a page comes back empty. Requires read permission on the tenants of the organization.",
-        "operationId": "get_organization_tenants_api",
-        "parameters": [
-          {
-            "name": "organization_id",
-            "in": "path",
-            "required": true,
-            "type": "integer",
-            "description": "ID of the organization."
-          },
-          {
-            "description": "Maximum number of tenants to return (default 20).",
-            "in": "query",
-            "type": "integer",
-            "default": 20,
-            "name": "size"
-          },
-          {
-            "description": "Pagination cursor: pass the `next` value of the previous response to get the following page, omit it for the first page.",
-            "in": "query",
-            "type": "string",
-            "name": "from"
-          },
-          {
-            "description": "Also return disabled demo tenants that are not archived.",
-            "in": "query",
-            "type": "boolean",
-            "default": false,
-            "name": "include_disabled_demo"
-          },
-          {
-            "description": "Case-insensitive text to find in the tenant name or description; a number also matches the tenant ID.",
-            "in": "query",
-            "type": "string",
-            "name": "q"
-          },
-          {
-            "description": "Only return tenants of these types; repeat to pass several.",
-            "in": "query",
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "regular",
-                "service-firm",
-                "micro",
-                "starter",
-                "essential",
-                "core",
-                "enterprise",
-                "mssp",
-                "demo",
-                "training"
-              ]
-            },
-            "collectionFormat": "multi",
-            "name": "types[]"
-          }
-        ],
-        "summary": "List tenants of an organization",
-        "tags": [
-          "Account"
-        ]
-      },
       "post": {
         "responses": {
           "200": {
@@ -2467,9 +2388,143 @@
         "tags": [
           "Account"
         ]
+      },
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/PaginatedTenantsWithCounts"
+            }
+          },
+          "404": {
+            "description": "The tenants of the organization are not visible to the caller (code `NOT_FOUND`).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          }
+        },
+        "description": "List the tenants of an organization, ordered by tenant ID ascending, each with its identifier, user and global search counts and limits. The response holds the tenants in `items`. Disabled tenants are left out, except disabled demo tenants that are not archived when `include_disabled_demo` is true. Paginated: pass the `next` value of a response as `from` to get the following page; `next` is null once a page comes back empty. Requires read permission on the tenants of the organization.",
+        "operationId": "get_organization_tenants_api",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID of the organization."
+          },
+          {
+            "description": "Maximum number of tenants to return (default 20).",
+            "in": "query",
+            "type": "integer",
+            "default": 20,
+            "name": "size"
+          },
+          {
+            "description": "Pagination cursor: pass the `next` value of the previous response to get the following page, omit it for the first page.",
+            "in": "query",
+            "type": "string",
+            "name": "from"
+          },
+          {
+            "description": "Also return disabled demo tenants that are not archived.",
+            "in": "query",
+            "type": "boolean",
+            "default": false,
+            "name": "include_disabled_demo"
+          },
+          {
+            "description": "Also return disabled training (guided) tenants.",
+            "in": "query",
+            "type": "boolean",
+            "default": false,
+            "name": "include_disabled_training"
+          },
+          {
+            "description": "Case-insensitive text to find in the tenant name or description; a number also matches the tenant ID.",
+            "in": "query",
+            "type": "string",
+            "name": "q"
+          },
+          {
+            "description": "Only return tenants of these types; repeat to pass several.",
+            "in": "query",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "regular",
+                "service-firm",
+                "micro",
+                "starter",
+                "essential",
+                "core",
+                "enterprise",
+                "mssp",
+                "demo",
+                "training"
+              ]
+            },
+            "collectionFormat": "multi",
+            "name": "types[]"
+          }
+        ],
+        "summary": "List tenants of an organization",
+        "tags": [
+          "Account"
+        ]
       }
     },
     "/firework/v2/reporting/reports": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Creates a new report on the current tenant.",
+            "schema": {
+              "properties": {
+                "report": {
+                  "$ref": "#/definitions/Report"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The tenant's subscription does not include identifiers.",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          },
+          "403": {
+            "description": "The caller cannot modify this tenant's reports (code FORBIDDEN).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          },
+          "400": {
+            "description": "The request body is invalid.",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          }
+        },
+        "description": "Create a report on the tenant the caller is acting in and return it with its elements. The report covers the 30 days before its creation and is created with a default set of elements (summary, charts, actions, events, remediated events, logo, introduction) plus one element per priority action whose status changed in that period. Elements are processed asynchronously: poll `GET /reporting/reports/{report_id}` until `is_ready_for_generation` is true before downloading. As a side effect, the tenant's reports created more than 90 days ago are archived. Requires write access to the tenant's reports, and returns 404 when the tenant's subscription does not include identifiers.",
+        "operationId": "post_reports_endpoint",
+        "parameters": [
+          {
+            "name": "payload",
+            "required": true,
+            "in": "body",
+            "schema": {
+              "$ref": "#/definitions/NewReport"
+            }
+          }
+        ],
+        "summary": "Create a report",
+        "tags": [
+          "Reports"
+        ]
+      },
       "get": {
         "responses": {
           "200": {
@@ -2519,54 +2574,6 @@
         "tags": [
           "Reports"
         ]
-      },
-      "post": {
-        "responses": {
-          "200": {
-            "description": "Creates a new report on the current tenant.",
-            "schema": {
-              "properties": {
-                "report": {
-                  "$ref": "#/definitions/Report"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "The tenant's subscription does not include identifiers.",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          },
-          "403": {
-            "description": "The caller cannot modify this tenant's reports (code FORBIDDEN).",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          },
-          "400": {
-            "description": "The request body is invalid.",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          }
-        },
-        "description": "Create a report on the tenant the caller is acting in and return it with its elements. The report covers the 30 days before its creation and is created with a default set of elements (summary, charts, actions, events, remediated events, logo, introduction) plus one element per priority action whose status changed in that period. Elements are processed asynchronously: poll `GET /reporting/reports/{report_id}` until `is_ready_for_generation` is true before downloading. As a side effect, the tenant's reports created more than 90 days ago are archived. Requires write access to the tenant's reports, and returns 404 when the tenant's subscription does not include identifiers.",
-        "operationId": "post_reports_endpoint",
-        "parameters": [
-          {
-            "name": "payload",
-            "required": true,
-            "in": "body",
-            "schema": {
-              "$ref": "#/definitions/NewReport"
-            }
-          }
-        ],
-        "summary": "Create a report",
-        "tags": [
-          "Reports"
-        ]
       }
     },
     "/firework/v2/reporting/reports/{report_id}": {
@@ -2607,47 +2614,6 @@
           }
         ],
         "summary": "Delete a report",
-        "tags": [
-          "Reports"
-        ]
-      },
-      "get": {
-        "responses": {
-          "200": {
-            "description": "Returns a report and its elements.",
-            "schema": {
-              "properties": {
-                "report": {
-                  "$ref": "#/definitions/Report"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "The report does not exist or belongs to another tenant.",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          },
-          "403": {
-            "description": "The caller cannot read this tenant's reports (code FORBIDDEN).",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          }
-        },
-        "description": "Return a report of the tenant the caller is acting in, with all of its elements, under the `report` key. `is_ready_for_generation` tells whether the report can be downloaded with `GET /reporting/reports/{report_id}/download`, and `is_mutable` whether it can still be updated. Requires read access to the tenant's reports.",
-        "operationId": "get_report_endpoint",
-        "parameters": [
-          {
-            "name": "report_id",
-            "in": "path",
-            "required": true,
-            "type": "integer",
-            "description": "Numeric ID of the report."
-          }
-        ],
-        "summary": "Get a report",
         "tags": [
           "Reports"
         ]
@@ -2703,6 +2669,47 @@
           }
         ],
         "summary": "Update a report",
+        "tags": [
+          "Reports"
+        ]
+      },
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Returns a report and its elements.",
+            "schema": {
+              "properties": {
+                "report": {
+                  "$ref": "#/definitions/Report"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The report does not exist or belongs to another tenant.",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          },
+          "403": {
+            "description": "The caller cannot read this tenant's reports (code FORBIDDEN).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          }
+        },
+        "description": "Return a report of the tenant the caller is acting in, with all of its elements, under the `report` key. `is_ready_for_generation` tells whether the report can be downloaded with `GET /reporting/reports/{report_id}/download`, and `is_mutable` whether it can still be updated. Requires read access to the tenant's reports.",
+        "operationId": "get_report_endpoint",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "Numeric ID of the report."
+          }
+        ],
+        "summary": "Get a report",
         "tags": [
           "Reports"
         ]
@@ -2805,306 +2812,6 @@
       }
     },
     "/firework/v2/search/": {
-      "get": {
-        "responses": {
-          "400": {
-            "description": "Query is invalid.",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          },
-          "200": {
-            "description": "Returns the search result(s).",
-            "schema": {
-              "$ref": "#/definitions/Search"
-            }
-          },
-          "403": {
-            "description": "The global search quota of the tenant is exhausted (`GLOBAL_SEARCH_LIMIT_REACHED`) or the query uses a field the caller is not allowed to search (`RESTRICTED_FIELD`).",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          }
-        },
-        "description": "Search all the events collected by Flare (global search), not only those of the tenant feed, with a Lucene `query` and optional filters on event types, risk scores, time span, tags and labels. To get the next page, pass the `search_after` value of the last response (also returned as `next`) in the `from` or `search_after` parameter, or follow `links.next`. Results are sorted by `sort_by` in `order` (newest first by default) and `size` is capped at 10 results per page. Searches are subject to the global search quota of the tenant: 403 `GLOBAL_SEARCH_LIMIT_REACHED` is returned once it is exhausted. Other errors are 400 `INVALID_SEARCH_ARGUMENTS` (invalid parameter), `INVALID_QUERY` (the query cannot be executed), `WILDCARD_FIELD` and `RESTRICTED_TERM`, and 403 `RESTRICTED_FIELD`. Deprecated: use `POST /firework/v4/events/global/_search` instead.",
-        "operationId": "get_search",
-        "parameters": [
-          {
-            "name": "fields",
-            "in": "query",
-            "type": "array",
-            "description": "Fields to includes in the results in a dotted form. For example, \"data.actor_name\" will include items similar to:```json\n        \"items\": [{\n            \"data\": {\n                \"actor_name\": \"Seller123\"\n            }\n        }]\n        ```\n\n        By default, all fields are included in the response.\n        ",
-            "items": {
-              "type": "string"
-            },
-            "collectionFormat": "multi"
-          },
-          {
-            "name": "time",
-            "in": "query",
-            "type": "string",
-            "description": "  The `time` parameter is used to limit results to those found in the provided time span.  \n\n  *Expected format* : from@to  \n\n  *Example value* : 2019-09-03T04:00:00.000Z@2019-09-14T04:00:00.000Z"
-          },
-          {
-            "name": "size",
-            "in": "query",
-            "type": "integer",
-            "description": "The `size` parameter is used to limit the number of results returned for the search query.",
-            "default": 10
-          },
-          {
-            "name": "search_after",
-            "in": "query",
-            "type": "string",
-            "description": "The `search_after` parameter is used to paginate through results.  \n\nTo get the first page of results, omit this parameter. Afterward, include the `search_after` parameter in your next request with the latest response's `search_after` value to get the next page of results."
-          },
-          {
-            "name": "from",
-            "in": "query",
-            "type": "string",
-            "description": "The `from` parameter is used to paginate through results.  \n\nTo get the first page of results, omit this parameter. Afterward, include the `from` parameter in your next request with the latest response's `next` value to get the next page of results."
-          },
-          {
-            "name": "tags",
-            "in": "query",
-            "type": "array",
-            "description": "User defined tags used to filter search results",
-            "items": {
-              "type": "string"
-            },
-            "collectionFormat": "multi"
-          },
-          {
-            "name": "tags_query_operator",
-            "in": "query",
-            "type": "string",
-            "description": "User defined operator to apply to tags filter"
-          },
-          {
-            "name": "types",
-            "in": "query",
-            "type": "array",
-            "description": "\nType of activities to search through.\n\n*Expected values* : attachment, listing, ransomleak, forum_post, forum_topic, forum_profile, blog_post, seller, paste, leak, chat_message, domain, bot, stealer_log, infected_devices, driller, driller_forum_topic, driller_forum_post, driller_profile, cc, ccbin, financial_data, leaked_data, leaked_file, document, account, actor, forum_content, blog_content, profile, leaked_credential, valid_credential, invalid_credential, mitigated_credential, illicit_networks, open_web, domains, intelligence_object, leaks, social_media_account, social_media, source_code, source_code_secrets_np, source_code_secrets, source_code_files, secret, docker, stack_exchange, google, service, driller_host, buckets, bucket, bucket_object, whois, cookie, pii, experimental, lookalike_discovery, lookalike_title, lookalike_favicon, lookalike_screenshot, lookalike_ip_address, lookalike_dns, lookalike_whois_rdap, lookalike_ssl_certificate\n\n*Some search types contain others*\n- illicit_networks: stealer_log, bot, chat_message, financial_data, forum_profile, blog_post, seller, forum_topic, listing, forum_post, ransomleak\n- open_web: bucket, bucket_object, source_code_files, stack_exchange, source_code_secrets, docker, google, paste, social_media_account, service\n- leaks: invalid_credential, valid_credential, mitigated_credential, leak\n- domains: domain\n",
-            "items": {
-              "type": "string",
-              "enum": [
-                "attachment",
-                "listing",
-                "ransomleak",
-                "forum_post",
-                "forum_topic",
-                "forum_profile",
-                "blog_post",
-                "seller",
-                "paste",
-                "leak",
-                "chat_message",
-                "domain",
-                "bot",
-                "stealer_log",
-                "infected_devices",
-                "driller",
-                "driller_forum_topic",
-                "driller_forum_post",
-                "driller_profile",
-                "cc",
-                "ccbin",
-                "financial_data",
-                "leaked_data",
-                "leaked_file",
-                "document",
-                "account",
-                "actor",
-                "forum_content",
-                "blog_content",
-                "profile",
-                "leaked_credential",
-                "valid_credential",
-                "invalid_credential",
-                "mitigated_credential",
-                "illicit_networks",
-                "open_web",
-                "domains",
-                "intelligence_object",
-                "leaks",
-                "social_media_account",
-                "social_media",
-                "source_code",
-                "source_code_secrets_np",
-                "source_code_secrets",
-                "source_code_files",
-                "secret",
-                "docker",
-                "stack_exchange",
-                "google",
-                "service",
-                "driller_host",
-                "buckets",
-                "bucket",
-                "bucket_object",
-                "whois",
-                "cookie",
-                "pii",
-                "experimental",
-                "lookalike_discovery",
-                "lookalike_title",
-                "lookalike_favicon",
-                "lookalike_screenshot",
-                "lookalike_ip_address",
-                "lookalike_dns",
-                "lookalike_whois_rdap",
-                "lookalike_ssl_certificate"
-              ]
-            },
-            "collectionFormat": "multi"
-          },
-          {
-            "name": "experimental_types",
-            "in": "query",
-            "type": "array",
-            "description": "Type of experimental activities to search through.",
-            "items": {
-              "type": "string"
-            },
-            "collectionFormat": "multi"
-          },
-          {
-            "name": "event_action",
-            "in": "query",
-            "type": "string",
-            "enum": [
-              "default",
-              "ignored",
-              "remediated",
-              "risk_score_edited",
-              "exclude_ignored",
-              "ignored_or_remediated"
-            ],
-            "description": "Triage state filter used when `event_actions` is not given; `default` excludes ignored and remediated events."
-          },
-          {
-            "name": "event_actions",
-            "in": "query",
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "default",
-                "ignored",
-                "remediated",
-                "risk_score_edited",
-                "exclude_ignored",
-                "ignored_or_remediated"
-              ]
-            },
-            "collectionFormat": "multi",
-            "description": "Triage states to include; takes precedence over `event_action`."
-          },
-          {
-            "name": "risks",
-            "in": "query",
-            "type": "array",
-            "items": {
-              "type": "integer",
-              "enum": [
-                1,
-                2,
-                3,
-                4,
-                5
-              ]
-            },
-            "collectionFormat": "multi",
-            "description": "Risk scores to include, from 1 (info) to 5 (critical); all risk scores when omitted."
-          },
-          {
-            "name": "order",
-            "in": "query",
-            "type": "string",
-            "default": "desc",
-            "enum": [
-              "asc",
-              "desc"
-            ],
-            "description": "Sort direction: `desc` (default) or `asc`."
-          },
-          {
-            "name": "sort_by",
-            "in": "query",
-            "type": "string",
-            "default": "created",
-            "enum": [
-              "created",
-              "indexed",
-              "updated",
-              "alertable-materialized",
-              "materialized",
-              "searchable"
-            ],
-            "description": "Date used to sort the results: `created` (default, estimated creation date), `indexed` (first collected), `updated` (last collected), `searchable`, `materialized` or `alertable-materialized`."
-          },
-          {
-            "name": "use_global_policies",
-            "in": "query",
-            "type": "boolean",
-            "default": true,
-            "description": "Not used by this operation."
-          },
-          {
-            "name": "time_zone",
-            "in": "query",
-            "type": "string",
-            "description": "The time zone used to compute the statistics."
-          },
-          {
-            "name": "query",
-            "in": "query",
-            "type": "string",
-            "description": "Query used to filter results. Search query uses the [Lucene query](https://www.elastic.co/guide/en/elasticsearch/reference/6.x/query-dsl-query-string-query.html#query-string-syntax) syntax."
-          },
-          {
-            "name": "has_modified_risk_score",
-            "in": "query",
-            "type": "boolean",
-            "default": false,
-            "description": "When true, only return events whose risk score was modified by the tenant."
-          },
-          {
-            "name": "has_notes",
-            "in": "query",
-            "type": "boolean",
-            "default": false,
-            "description": "When true, only return events on which the tenant wrote notes."
-          },
-          {
-            "name": "labels",
-            "in": "query",
-            "type": "array",
-            "description": "Stealer log labels used to filter search results",
-            "items": {
-              "type": "string",
-              "enum": [
-                "stealer_log_applications",
-                "stealer_log_access_types",
-                "stealer_log_pii",
-                "stealer_log_tenant_device",
-                "stealer_log_corporate_device",
-                "stealer_log_personal_device",
-                "stealer_log_high_privilege_device",
-                "forum_post_topics",
-                "forum_post_intents",
-                "chat_message_topics"
-              ]
-            },
-            "collectionFormat": "multi"
-          }
-        ],
-        "deprecated": true,
-        "summary": "Search events",
-        "tags": [
-          "Events"
-        ]
-      },
       "post": {
         "responses": {
           "400": {
@@ -3184,7 +2891,7 @@
             "name": "types",
             "in": "query",
             "type": "array",
-            "description": "\nType of activities to search through.\n\n*Expected values* : attachment, listing, ransomleak, forum_post, forum_topic, forum_profile, blog_post, seller, paste, leak, chat_message, domain, bot, stealer_log, infected_devices, driller, driller_forum_topic, driller_forum_post, driller_profile, cc, ccbin, financial_data, leaked_data, leaked_file, document, account, actor, forum_content, blog_content, profile, leaked_credential, valid_credential, invalid_credential, mitigated_credential, illicit_networks, open_web, domains, intelligence_object, leaks, social_media_account, social_media, source_code, source_code_secrets_np, source_code_secrets, source_code_files, secret, docker, stack_exchange, google, service, driller_host, buckets, bucket, bucket_object, whois, cookie, pii, experimental, lookalike_discovery, lookalike_title, lookalike_favicon, lookalike_screenshot, lookalike_ip_address, lookalike_dns, lookalike_whois_rdap, lookalike_ssl_certificate\n\n*Some search types contain others*\n- illicit_networks: stealer_log, bot, chat_message, financial_data, forum_profile, blog_post, seller, forum_topic, listing, forum_post, ransomleak\n- open_web: bucket, bucket_object, source_code_files, stack_exchange, source_code_secrets, docker, google, paste, social_media_account, service\n- leaks: invalid_credential, valid_credential, mitigated_credential, leak\n- domains: domain\n",
+            "description": "\nType of activities to search through.\n\n*Expected values* : attachment, listing, ransomleak, forum_post, forum_topic, forum_profile, blog_post, seller, paste, leak, chat_message, domain, bot, stealer_log, infected_devices, driller, driller_forum_topic, driller_forum_post, driller_profile, cc, ccbin, financial_data, leaked_data, leaked_file, document, account, actor, forum_content, blog_content, profile, leaked_credential, valid_credential, invalid_credential, mitigated_credential, illicit_networks, open_web, domains, intelligence_object, leaks, social_media_account, social_media, source_code, source_code_secrets_np, source_code_secrets, source_code_files, secret, docker, stack_exchange, google, service, driller_host, buckets, bucket, bucket_object, whois, cookie, pii, experimental, lookalike_discovery, lookalike_title, lookalike_favicon, lookalike_screenshot, lookalike_ip_address, lookalike_dns, lookalike_whois_rdap, lookalike_ssl_certificate\n\n*Some search types contain others*\n- illicit_networks: blog_post, forum_topic, ransomleak, forum_post, forum_profile, stealer_log, chat_message, bot, financial_data, listing, seller\n- open_web: google, paste, source_code_files, social_media_account, bucket_object, bucket, docker, source_code_secrets, stack_exchange, service\n- leaks: mitigated_credential, leak, invalid_credential, valid_credential\n- domains: domain\n",
             "items": {
               "type": "string",
               "enum": [
@@ -3404,40 +3111,309 @@
         "tags": [
           "Events"
         ]
-      }
-    },
-    "/firework/v2/tenants/{tenant_id}": {
+      },
       "get": {
         "responses": {
-          "200": {
-            "description": "Success",
+          "400": {
+            "description": "Query is invalid.",
             "schema": {
-              "$ref": "#/definitions/TenantWithCounts"
+              "$ref": "#/definitions/HttpError"
             }
           },
-          "404": {
-            "description": "The tenant does not exist or is not visible to the caller (code `NOT_FOUND`).",
+          "200": {
+            "description": "Returns the search result(s).",
+            "schema": {
+              "$ref": "#/definitions/Search"
+            }
+          },
+          "403": {
+            "description": "The global search quota of the tenant is exhausted (`GLOBAL_SEARCH_LIMIT_REACHED`) or the query uses a field the caller is not allowed to search (`RESTRICTED_FIELD`).",
             "schema": {
               "$ref": "#/definitions/HttpError"
             }
           }
         },
-        "description": "Return a tenant, including a disabled one, with its identifier and user counts and its identifier, global search and sandbox submission limits and usage. Requires read permission on the tenant.",
-        "operationId": "get_tenant_api",
+        "description": "Search all the events collected by Flare (global search), not only those of the tenant feed, with a Lucene `query` and optional filters on event types, risk scores, time span, tags and labels. To get the next page, pass the `search_after` value of the last response (also returned as `next`) in the `from` or `search_after` parameter, or follow `links.next`. Results are sorted by `sort_by` in `order` (newest first by default) and `size` is capped at 10 results per page. Searches are subject to the global search quota of the tenant: 403 `GLOBAL_SEARCH_LIMIT_REACHED` is returned once it is exhausted. Other errors are 400 `INVALID_SEARCH_ARGUMENTS` (invalid parameter), `INVALID_QUERY` (the query cannot be executed), `WILDCARD_FIELD` and `RESTRICTED_TERM`, and 403 `RESTRICTED_FIELD`. Deprecated: use `POST /firework/v4/events/global/_search` instead.",
+        "operationId": "get_search",
         "parameters": [
           {
-            "name": "tenant_id",
-            "in": "path",
-            "required": true,
+            "name": "fields",
+            "in": "query",
+            "type": "array",
+            "description": "Fields to includes in the results in a dotted form. For example, \"data.actor_name\" will include items similar to:```json\n        \"items\": [{\n            \"data\": {\n                \"actor_name\": \"Seller123\"\n            }\n        }]\n        ```\n\n        By default, all fields are included in the response.\n        ",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "time",
+            "in": "query",
+            "type": "string",
+            "description": "  The `time` parameter is used to limit results to those found in the provided time span.  \n\n  *Expected format* : from@to  \n\n  *Example value* : 2019-09-03T04:00:00.000Z@2019-09-14T04:00:00.000Z"
+          },
+          {
+            "name": "size",
+            "in": "query",
             "type": "integer",
-            "description": "ID of the tenant."
+            "description": "The `size` parameter is used to limit the number of results returned for the search query.",
+            "default": 10
+          },
+          {
+            "name": "search_after",
+            "in": "query",
+            "type": "string",
+            "description": "The `search_after` parameter is used to paginate through results.  \n\nTo get the first page of results, omit this parameter. Afterward, include the `search_after` parameter in your next request with the latest response's `search_after` value to get the next page of results."
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "type": "string",
+            "description": "The `from` parameter is used to paginate through results.  \n\nTo get the first page of results, omit this parameter. Afterward, include the `from` parameter in your next request with the latest response's `next` value to get the next page of results."
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "type": "array",
+            "description": "User defined tags used to filter search results",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "tags_query_operator",
+            "in": "query",
+            "type": "string",
+            "description": "User defined operator to apply to tags filter"
+          },
+          {
+            "name": "types",
+            "in": "query",
+            "type": "array",
+            "description": "\nType of activities to search through.\n\n*Expected values* : attachment, listing, ransomleak, forum_post, forum_topic, forum_profile, blog_post, seller, paste, leak, chat_message, domain, bot, stealer_log, infected_devices, driller, driller_forum_topic, driller_forum_post, driller_profile, cc, ccbin, financial_data, leaked_data, leaked_file, document, account, actor, forum_content, blog_content, profile, leaked_credential, valid_credential, invalid_credential, mitigated_credential, illicit_networks, open_web, domains, intelligence_object, leaks, social_media_account, social_media, source_code, source_code_secrets_np, source_code_secrets, source_code_files, secret, docker, stack_exchange, google, service, driller_host, buckets, bucket, bucket_object, whois, cookie, pii, experimental, lookalike_discovery, lookalike_title, lookalike_favicon, lookalike_screenshot, lookalike_ip_address, lookalike_dns, lookalike_whois_rdap, lookalike_ssl_certificate\n\n*Some search types contain others*\n- illicit_networks: blog_post, forum_topic, ransomleak, forum_post, forum_profile, stealer_log, chat_message, bot, financial_data, listing, seller\n- open_web: google, paste, source_code_files, social_media_account, bucket_object, bucket, docker, source_code_secrets, stack_exchange, service\n- leaks: mitigated_credential, leak, invalid_credential, valid_credential\n- domains: domain\n",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachment",
+                "listing",
+                "ransomleak",
+                "forum_post",
+                "forum_topic",
+                "forum_profile",
+                "blog_post",
+                "seller",
+                "paste",
+                "leak",
+                "chat_message",
+                "domain",
+                "bot",
+                "stealer_log",
+                "infected_devices",
+                "driller",
+                "driller_forum_topic",
+                "driller_forum_post",
+                "driller_profile",
+                "cc",
+                "ccbin",
+                "financial_data",
+                "leaked_data",
+                "leaked_file",
+                "document",
+                "account",
+                "actor",
+                "forum_content",
+                "blog_content",
+                "profile",
+                "leaked_credential",
+                "valid_credential",
+                "invalid_credential",
+                "mitigated_credential",
+                "illicit_networks",
+                "open_web",
+                "domains",
+                "intelligence_object",
+                "leaks",
+                "social_media_account",
+                "social_media",
+                "source_code",
+                "source_code_secrets_np",
+                "source_code_secrets",
+                "source_code_files",
+                "secret",
+                "docker",
+                "stack_exchange",
+                "google",
+                "service",
+                "driller_host",
+                "buckets",
+                "bucket",
+                "bucket_object",
+                "whois",
+                "cookie",
+                "pii",
+                "experimental",
+                "lookalike_discovery",
+                "lookalike_title",
+                "lookalike_favicon",
+                "lookalike_screenshot",
+                "lookalike_ip_address",
+                "lookalike_dns",
+                "lookalike_whois_rdap",
+                "lookalike_ssl_certificate"
+              ]
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "experimental_types",
+            "in": "query",
+            "type": "array",
+            "description": "Type of experimental activities to search through.",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "event_action",
+            "in": "query",
+            "type": "string",
+            "enum": [
+              "default",
+              "ignored",
+              "remediated",
+              "risk_score_edited",
+              "exclude_ignored",
+              "ignored_or_remediated"
+            ],
+            "description": "Triage state filter used when `event_actions` is not given; `default` excludes ignored and remediated events."
+          },
+          {
+            "name": "event_actions",
+            "in": "query",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "default",
+                "ignored",
+                "remediated",
+                "risk_score_edited",
+                "exclude_ignored",
+                "ignored_or_remediated"
+              ]
+            },
+            "collectionFormat": "multi",
+            "description": "Triage states to include; takes precedence over `event_action`."
+          },
+          {
+            "name": "risks",
+            "in": "query",
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "collectionFormat": "multi",
+            "description": "Risk scores to include, from 1 (info) to 5 (critical); all risk scores when omitted."
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "type": "string",
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Sort direction: `desc` (default) or `asc`."
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "type": "string",
+            "default": "created",
+            "enum": [
+              "created",
+              "indexed",
+              "updated",
+              "alertable-materialized",
+              "materialized",
+              "searchable"
+            ],
+            "description": "Date used to sort the results: `created` (default, estimated creation date), `indexed` (first collected), `updated` (last collected), `searchable`, `materialized` or `alertable-materialized`."
+          },
+          {
+            "name": "use_global_policies",
+            "in": "query",
+            "type": "boolean",
+            "default": true,
+            "description": "Not used by this operation."
+          },
+          {
+            "name": "time_zone",
+            "in": "query",
+            "type": "string",
+            "description": "The time zone used to compute the statistics."
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "type": "string",
+            "description": "Query used to filter results. Search query uses the [Lucene query](https://www.elastic.co/guide/en/elasticsearch/reference/6.x/query-dsl-query-string-query.html#query-string-syntax) syntax."
+          },
+          {
+            "name": "has_modified_risk_score",
+            "in": "query",
+            "type": "boolean",
+            "default": false,
+            "description": "When true, only return events whose risk score was modified by the tenant."
+          },
+          {
+            "name": "has_notes",
+            "in": "query",
+            "type": "boolean",
+            "default": false,
+            "description": "When true, only return events on which the tenant wrote notes."
+          },
+          {
+            "name": "labels",
+            "in": "query",
+            "type": "array",
+            "description": "Stealer log labels used to filter search results",
+            "items": {
+              "type": "string",
+              "enum": [
+                "stealer_log_applications",
+                "stealer_log_access_types",
+                "stealer_log_pii",
+                "stealer_log_tenant_device",
+                "stealer_log_corporate_device",
+                "stealer_log_personal_device",
+                "stealer_log_high_privilege_device",
+                "forum_post_topics",
+                "forum_post_intents",
+                "chat_message_topics"
+              ]
+            },
+            "collectionFormat": "multi"
           }
         ],
-        "summary": "Get a tenant",
+        "deprecated": true,
+        "summary": "Search events",
         "tags": [
-          "Account"
+          "Events"
         ]
-      },
+      }
+    },
+    "/firework/v2/tenants/{tenant_id}": {
       "put": {
         "responses": {
           "200": {
@@ -3488,6 +3464,37 @@
         "tags": [
           "Account"
         ]
+      },
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/TenantWithCounts"
+            }
+          },
+          "404": {
+            "description": "The tenant does not exist or is not visible to the caller (code `NOT_FOUND`).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          }
+        },
+        "description": "Return a tenant, including a disabled one, with its identifier and user counts and its identifier, global search and sandbox submission limits and usage. Requires read permission on the tenant.",
+        "operationId": "get_tenant_api",
+        "parameters": [
+          {
+            "name": "tenant_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID of the tenant."
+          }
+        ],
+        "summary": "Get a tenant",
+        "tags": [
+          "Account"
+        ]
       }
     },
     "/firework/v2/tenants/{tenant_id}/archive": {
@@ -3512,10 +3519,10 @@
             }
           },
           "200": {
-            "description": "The tenant was archived; the response body is empty."
+            "description": "The tenant was marked for archival; the response body is empty."
           }
         },
-        "description": "Archive a tenant: disable its identifiers, archive its reports and mark the tenant as archived and disabled. Refused when the tenant is the only tenant the caller belongs to. The response body is empty. Requires write permission on the tenants of the organization, or on the tenant itself when it is a demo tenant.",
+        "description": "Mark a tenant for archival: it is disabled right away and archived asynchronously, which disables its identifiers and archives its reports. Refused when the tenant is the only tenant the caller belongs to. The response body is empty. Requires write permission on the tenants of the organization, or on the tenant itself when it is a demo tenant.",
         "operationId": "post_tenant_archive_api",
         "parameters": [
           {
@@ -3533,50 +3540,6 @@
       }
     },
     "/firework/v2/tenants/{tenant_id}/users": {
-      "get": {
-        "responses": {
-          "200": {
-            "description": "Lists users for the specified tenant, ordered by id.",
-            "schema": {
-              "$ref": "#/definitions/TenantUsers"
-            }
-          },
-          "404": {
-            "description": "The members of the tenant are not visible to the caller (code `NOT_FOUND`).",
-            "schema": {
-              "$ref": "#/definitions/HttpError"
-            }
-          }
-        },
-        "description": "List the users that are members of a tenant, ordered by user ID ascending, each with its role in the tenant. Disabled users are only returned when the caller is an organization admin or a tenant admin. Paginated: pass the `next` value of a response (the ID of the last user of the page) as `from` to get the following page; `next` is null once a page comes back empty. Requires read permission on the members of the tenant.",
-        "operationId": "get_tenant_users_api",
-        "parameters": [
-          {
-            "name": "tenant_id",
-            "in": "path",
-            "required": true,
-            "type": "integer",
-            "description": "ID of the tenant."
-          },
-          {
-            "description": "Maximum number of users to return (default 20).",
-            "in": "query",
-            "type": "integer",
-            "default": 20,
-            "name": "size"
-          },
-          {
-            "description": "Pagination cursor: the `next` value returned with the previous page; only users with a higher ID are returned.",
-            "in": "query",
-            "type": "integer",
-            "name": "from"
-          }
-        ],
-        "summary": "List users of a tenant",
-        "tags": [
-          "Account"
-        ]
-      },
       "post": {
         "responses": {
           "200": {
@@ -3621,6 +3584,50 @@
           }
         ],
         "summary": "Add users to a tenant",
+        "tags": [
+          "Account"
+        ]
+      },
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Lists users for the specified tenant, ordered by id.",
+            "schema": {
+              "$ref": "#/definitions/TenantUsers"
+            }
+          },
+          "404": {
+            "description": "The members of the tenant are not visible to the caller (code `NOT_FOUND`).",
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            }
+          }
+        },
+        "description": "List the users that are members of a tenant, ordered by user ID ascending, each with its role in the tenant. Disabled users are only returned when the caller is an organization admin or a tenant admin. Paginated: pass the `next` value of a response (the ID of the last user of the page) as `from` to get the following page; `next` is null once a page comes back empty. Requires read permission on the members of the tenant.",
+        "operationId": "get_tenant_users_api",
+        "parameters": [
+          {
+            "name": "tenant_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID of the tenant."
+          },
+          {
+            "description": "Maximum number of users to return (default 20).",
+            "in": "query",
+            "type": "integer",
+            "default": 20,
+            "name": "size"
+          },
+          {
+            "description": "Pagination cursor: the `next` value returned with the previous page; only users with a higher ID are returned.",
+            "in": "query",
+            "type": "integer",
+            "name": "from"
+          }
+        ],
+        "summary": "List users of a tenant",
         "tags": [
           "Account"
         ]
@@ -3811,35 +3818,35 @@
           "description": "Event types to monitor for the identifier.",
           "items": {
             "type": "string",
-            "example": "bot",
+            "example": "google",
             "enum": [
-              "bot",
-              "chat_message",
-              "financial_data",
-              "leak",
-              "listing",
-              "ad",
-              "stealer_log",
               "google",
-              "domain",
-              "valid_credential",
-              "seller",
-              "forum_topic",
-              "bucket",
-              "bucket_object",
+              "blog_post",
               "source_code_files",
-              "stack_exchange",
-              "source_code_secrets",
-              "docker",
-              "mitigated_credential",
+              "leak",
+              "valid_credential",
+              "ad",
               "ransomleak",
               "forum_profile",
-              "blog_post",
+              "bucket",
+              "service",
+              "stealer_log",
+              "chat_message",
+              "listing",
+              "seller",
+              "domain",
+              "mitigated_credential",
+              "forum_topic",
+              "forum_post",
+              "invalid_credential",
+              "docker",
               "paste",
               "social_media_account",
-              "forum_post",
-              "service",
-              "invalid_credential",
+              "bot",
+              "bucket_object",
+              "financial_data",
+              "source_code_secrets",
+              "stack_exchange",
               "illicit_networks",
               "open_web",
               "buckets",
@@ -3926,34 +3933,34 @@
           "description": "Event types monitored for the identifier.",
           "items": {
             "type": "string",
-            "example": "bot",
+            "example": "google",
             "enum": [
-              "bot",
-              "chat_message",
-              "financial_data",
-              "leak",
-              "listing",
-              "stealer_log",
               "google",
-              "domain",
-              "valid_credential",
-              "seller",
-              "forum_topic",
-              "bucket",
-              "bucket_object",
+              "blog_post",
               "source_code_files",
-              "stack_exchange",
-              "source_code_secrets",
-              "docker",
-              "mitigated_credential",
+              "leak",
+              "valid_credential",
               "ransomleak",
               "forum_profile",
-              "blog_post",
+              "bucket",
+              "service",
+              "stealer_log",
+              "chat_message",
+              "listing",
+              "seller",
+              "domain",
+              "mitigated_credential",
+              "forum_topic",
+              "forum_post",
+              "invalid_credential",
+              "docker",
               "paste",
               "social_media_account",
-              "forum_post",
-              "service",
-              "invalid_credential",
+              "bot",
+              "bucket_object",
+              "financial_data",
+              "source_code_secrets",
+              "stack_exchange",
               "illicit_networks",
               "open_web",
               "buckets",
@@ -4469,6 +4476,9 @@
       "type": "object"
     },
     "NewTenantInfo": {
+      "required": [
+        "name"
+      ],
       "properties": {
         "name": {
           "type": "string",
@@ -4510,87 +4520,6 @@
           ],
           "description": "Maximum number of identifiers the tenant can have; cannot be higher than the identifier limit of the organization's plan.",
           "example": "nullable integer"
-        }
-      },
-      "type": "object"
-    },
-    "PaginatedTenantsWithCounts": {
-      "properties": {
-        "next": {
-          "type": "string",
-          "description": "Cursor to send in the next request to continue after this page, or `null` when no further page is available."
-        },
-        "items": {
-          "type": "array",
-          "description": "Results of the current page.",
-          "items": {
-            "$ref": "#/definitions/TenantWithCounts"
-          }
-        },
-        "total_count": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "description": "Total number of results across all pages, when known.",
-          "example": "nullable integer"
-        }
-      },
-      "type": "object"
-    },
-    "TenantWithCounts": {
-      "properties": {
-        "tenant": {
-          "description": "The tenant.",
-          "allOf": [
-            {
-              "$ref": "#/definitions/Tenant"
-            }
-          ]
-        },
-        "identifier_count": {
-          "type": "integer",
-          "description": "Number of identifiers counted against the identifier limit of the tenant."
-        },
-        "user_count": {
-          "type": "integer",
-          "description": "Number of users that are members of the tenant."
-        },
-        "identifier_limit": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "description": "Maximum number of identifiers the tenant can have; falls back to the default of the tenant type when none is set.",
-          "example": "nullable integer"
-        },
-        "global_search_calls_limit": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "description": "Number of global search calls allowed for the tenant.",
-          "example": "nullable integer"
-        },
-        "global_search_calls_count": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "description": "Number of global search calls used by the tenant.",
-          "example": "nullable integer"
-        },
-        "identities_limit": {
-          "type": "integer",
-          "description": "Maximum number of identities for the tenant."
-        },
-        "sandbox_submissions_limit": {
-          "type": "integer",
-          "description": "Maximum number of sandbox submissions for the tenant."
-        },
-        "sandbox_submissions_usage": {
-          "type": "integer",
-          "description": "Number of sandbox submissions used by the tenant."
         }
       },
       "type": "object"
@@ -4675,6 +4604,87 @@
           ],
           "description": "The HubSpot tenant ID",
           "example": "nullable integer"
+        }
+      },
+      "type": "object"
+    },
+    "PaginatedTenantsWithCounts": {
+      "properties": {
+        "next": {
+          "type": "string",
+          "description": "Cursor to send in the next request to continue after this page, or `null` when no further page is available."
+        },
+        "items": {
+          "type": "array",
+          "description": "Results of the current page.",
+          "items": {
+            "$ref": "#/definitions/TenantWithCounts"
+          }
+        },
+        "total_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Total number of results across all pages, when known.",
+          "example": "nullable integer"
+        }
+      },
+      "type": "object"
+    },
+    "TenantWithCounts": {
+      "properties": {
+        "tenant": {
+          "description": "The tenant.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Tenant"
+            }
+          ]
+        },
+        "identifier_count": {
+          "type": "integer",
+          "description": "Number of identifiers counted against the identifier limit of the tenant."
+        },
+        "user_count": {
+          "type": "integer",
+          "description": "Number of users that are members of the tenant."
+        },
+        "identifier_limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Maximum number of identifiers the tenant can have; falls back to the default of the tenant type when none is set.",
+          "example": "nullable integer"
+        },
+        "global_search_calls_limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Number of global search calls allowed for the tenant.",
+          "example": "nullable integer"
+        },
+        "global_search_calls_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Number of global search calls used by the tenant.",
+          "example": "nullable integer"
+        },
+        "identities_limit": {
+          "type": "integer",
+          "description": "Maximum number of identities for the tenant."
+        },
+        "sandbox_submissions_limit": {
+          "type": "integer",
+          "description": "Maximum number of sandbox submissions for the tenant."
+        },
+        "sandbox_submissions_usage": {
+          "type": "integer",
+          "description": "Number of sandbox submissions used by the tenant."
         }
       },
       "type": "object"
@@ -4798,26 +4808,6 @@
       },
       "type": "object"
     },
-    "OrganizationMemberPage": {
-      "properties": {
-        "members": {
-          "type": "array",
-          "description": "Members of the page, ordered by user ID ascending.",
-          "items": {
-            "$ref": "#/definitions/OrganizationMemberWithMetadata"
-          }
-        },
-        "next": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Cursor to pass as `from` to get the following page; null when the page is empty.",
-          "example": "nullable string"
-        }
-      },
-      "type": "object"
-    },
     "OrganizationMemberWithMetadata": {
       "properties": {
         "user": {
@@ -4901,6 +4891,26 @@
           "additionalProperties": {
             "type": "boolean"
           }
+        }
+      },
+      "type": "object"
+    },
+    "OrganizationMemberPage": {
+      "properties": {
+        "members": {
+          "type": "array",
+          "description": "Members of the page, ordered by user ID ascending.",
+          "items": {
+            "$ref": "#/definitions/OrganizationMemberWithMetadata"
+          }
+        },
+        "next": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Cursor to pass as `from` to get the following page; null when the page is empty.",
+          "example": "nullable string"
         }
       },
       "type": "object"
@@ -6801,30 +6811,6 @@
       },
       "type": "object"
     },
-    "PaginatedReports": {
-      "properties": {
-        "next": {
-          "type": "integer",
-          "description": "Cursor to send in the next request to continue after this page, or `null` when no further page is available."
-        },
-        "items": {
-          "type": "array",
-          "description": "Results of the current page.",
-          "items": {
-            "$ref": "#/definitions/Report"
-          }
-        },
-        "total_count": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "description": "Total number of results across all pages, when known.",
-          "example": "nullable integer"
-        }
-      },
-      "type": "object"
-    },
     "Report": {
       "properties": {
         "id": {
@@ -6928,6 +6914,30 @@
           "type": "string",
           "format": "date-time",
           "description": "Date and time (ISO 8601) the element content was last processed, or null while processing is pending."
+        }
+      },
+      "type": "object"
+    },
+    "PaginatedReports": {
+      "properties": {
+        "next": {
+          "type": "integer",
+          "description": "Cursor to send in the next request to continue after this page, or `null` when no further page is available."
+        },
+        "items": {
+          "type": "array",
+          "description": "Results of the current page.",
+          "items": {
+            "$ref": "#/definitions/Report"
+          }
+        },
+        "total_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Total number of results across all pages, when known.",
+          "example": "nullable integer"
         }
       },
       "type": "object"
@@ -7209,6 +7219,21 @@
         }
       },
       "type": "object"
+    },
+    "LeakActivityCredentialWithSourceParams": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LeakActivityCredential"
+        },
+        {
+          "properties": {
+            "source_params": {
+              "type": "object"
+            }
+          },
+          "type": "object"
+        }
+      ]
     },
     "CredentialUrl": {
       "properties": {

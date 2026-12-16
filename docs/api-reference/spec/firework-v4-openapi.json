@@ -16,7 +16,7 @@
                     "Threat Flow"
                 ],
                 "summary": "Create an intel request",
-                "description": "Queues the generation of a Custom Intel report answering `question` for the tenant of the authenticated user, and returns a `request_id`. The generation is asynchronous: poll `GET /firework/v4/threat_flow/intel/requests/{id}` until `status` is `completed` or `error`. The time range covered by the report is inferred from the question. A tenant can have at most 10 requests in `pending` or `processing` status; beyond that the call fails with `429 MAXIMUM_CONCURRENT_INTEL_REQUEST_EXCEEDED` until one finishes. `400 INVALID_QUESTION` means the question was rejected by validation and the error message states the reason. Requires write access to Custom Intel in the tenant.",
+                "description": "Queues the generation of a Custom Intel report answering `question` for the tenant of the authenticated user, and returns a `request_id`. The generation is asynchronous: poll `GET /firework/v4/threat_flow/intel/requests/{id}` until `status` is `completed` or `error`. The time range covered by the report is inferred from the question.",
                 "operationId": "create_intel_request_threat_flow_intel_requests_post",
                 "requestBody": {
                     "required": true,
@@ -276,7 +276,7 @@
                         }
                     },
                     "429": {
-                        "description": "MAXIMUM_CONCURRENT_INTEL_REQUEST_EXCEEDED",
+                        "description": "- `MAXIMUM_CONCURRENT_INTEL_REQUEST_EXCEEDED`: The tenant already has 10 requests in `pending` or `processing` status. Retry once one finishes.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -353,7 +353,7 @@
                     "Threat Flow"
                 ],
                 "summary": "Get an intel request",
-                "description": "Returns the status and progress of an intel request created with `POST /firework/v4/threat_flow/intel/requests`. `status` goes from `pending` to `processing`, then ends as `completed` or `error`; `result` reports the progress of the generation. Once `status` is `completed`, `report` contains the generated Custom Intel report. Only requests of the tenant of the authenticated user are visible; any other `id` returns `404 REQUEST_NOT_FOUND`. Requires read access to Custom Intel in the tenant.",
+                "description": "Returns the status and progress of an intel request. `status` goes from `pending` to `processing`, then ends as `completed` or `error`. Once it is `completed`, `report` contains the generated Custom Intel report.",
                 "operationId": "get_intel_request_threat_flow_intel_requests__id__get",
                 "parameters": [
                     {
@@ -499,7 +499,7 @@
                         }
                     },
                     "404": {
-                        "description": "NOT_FOUND, REQUEST_NOT_FOUND",
+                        "description": "- `NOT_FOUND`\n- `REQUEST_NOT_FOUND`: No request of the tenant of the authenticated user has this `id`.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -577,7 +577,7 @@
                     "Credentials"
                 ],
                 "summary": "Search leaked credentials",
-                "description": "Searches all leaked credentials collected by Flare, not only those matching the tenant's identifiers, by domain, email, keyword, secret or authentication domain. Requires the tenant to have access to global search and the caller to have the global search and credentials browser permissions, otherwise `403 FORBIDDEN` is returned.\n\n`order` sets the sort direction and results are paginated with a cursor: pass the `next` value of a response as `from` in the following request with the same `query`, and stop when `next` is `null`. Depending on the caller's access, passwords in `hash` can be partially or fully masked.\n\nSearches count against the global search quota. A search term counts as one search per batch of 100 results fetched, and repeating the same term and batch within 10 minutes is generally not counted again. When a quota applies, a page never crosses a batch of 100 results, so it can hold fewer items than `size`, and the `X-Flare-Global-Searches-Remaining` response header gives the number of searches left. When the quota is exhausted and enforced, `403 GLOBAL_SEARCH_LIMIT_REACHED` is returned.\n\nA `400` is returned with the code `RESTRICTED_TERM` when the term is a restricted search term for the caller, or with the code reported by the credentials store when it rejects the query.",
+                "description": "Searches all leaked credentials collected by Flare, not only those matching the tenant's identifiers. Depending on the password visibility enabled on the account, passwords in `hash` can be partially or fully masked.\n\nSearches count against the global search quota. A search term counts as one search per batch of 100 results fetched, and repeating the same term and batch within 10 minutes is generally not counted again. The `X-Flare-Global-Searches-Remaining` response header gives the number of searches left.",
                 "operationId": "credentials_global_search_credentials_global__search_post",
                 "requestBody": {
                     "content": {
@@ -600,6 +600,12 @@
                             }
                         }
                     },
+                    "400": {
+                        "description": "`RESTRICTED_TERM` when the term is a restricted search term for the caller, or the code reported by the credentials store when it rejects the query."
+                    },
+                    "403": {
+                        "description": "`FORBIDDEN` when Global Search or the Credentials Browser is not enabled on the account, or the API key lacks the permission to use them. `GLOBAL_SEARCH_LIMIT_REACHED` when the global search quota is exhausted and enforced."
+                    },
                     "422": {
                         "description": "Validation Error",
                         "content": {
@@ -619,7 +625,7 @@
                     "Credentials"
                 ],
                 "summary": "Apply an action to credentials",
-                "description": "Ignores, unignores, remediates or unremediates up to 100 leaked credentials for the tenant the caller acts in. Credentials are designated by the `credential_hash` returned by the credentials search endpoints. `ignore` and `unignore` apply to the identity of the credential (every credential sharing its `identity_name`), while `remediate` and `unremediate` apply to that exact credential. If any hash is unknown, `404 CREDENTIAL_NOT_FOUND` is returned and no action is applied. The response body is `null` on success.",
+                "description": "Ignores, unignores, remediates or unremediates up to 100 leaked credentials for the tenant the caller acts in. `ignore` and `unignore` apply to every credential sharing the `identity_name` of the credential, while `remediate` and `unremediate` apply to that exact credential.",
                 "operationId": "credential_actions_credentials_actions_post",
                 "requestBody": {
                     "content": {
@@ -700,7 +706,7 @@
                         }
                     },
                     "404": {
-                        "description": "CREDENTIAL_NOT_FOUND",
+                        "description": "- `CREDENTIAL_NOT_FOUND`: A `credential_hash` is unknown. No action is applied.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -777,7 +783,7 @@
                     "Entities"
                 ],
                 "summary": "Search entities",
-                "description": "Searches Flare's threat intelligence entities, such as threat actors, malware, indicators or forum threads, with a free-text query and filters. Entities are shared across Flare and are not specific to the tenant the caller acts in. Each item is a summary whose `data` depends on `entity_type`; use `GET /entities/{id}` for the full entity and `POST /entities/{id}/relations` for its relations.\n\nWithout `sort`, results are ordered by relevance when `query` is set and by most recently updated otherwise. To paginate, pass the `next` value of a response as `from` in the following request with the same body, and stop when `next` is `null`. A `400 RESTRICTED_TERM` is returned when `query` is a restricted search term for the caller.\n\nFlare CTI is required to get the full set of entities. Without it only actor, application, chat channel, forum thread, industry and organization entities are returned.",
+                "description": "Searches Flare's threat intelligence entities, such as threat actors, malware, indicators or forum threads. Entities are shared across Flare and are not specific to the tenant the caller acts in. Each item is a summary whose `data` depends on `entity_type`.\n\nFlare CTI is required to get the full set of entities. Without it only actor, application, chat channel, forum thread, industry and organization entities are returned.",
                 "operationId": "list_entities_entities_global__search_post",
                 "requestBody": {
                     "content": {
@@ -858,6 +864,65 @@
                             }
                         }
                     },
+                    "403": {
+                        "description": "- `FORBIDDEN`: Flare CTI is required to search the requested entity types.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "properties": {
+                                                "code": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "FORBIDDEN"
+                                                    ]
+                                                },
+                                                "data": {
+                                                    "anyOf": [
+                                                        {
+                                                            "additionalProperties": true,
+                                                            "type": "object"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ],
+                                                    "title": "Data"
+                                                },
+                                                "message": {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "items": {},
+                                                            "type": "array"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ],
+                                                    "title": "Message"
+                                                }
+                                            },
+                                            "type": "object",
+                                            "required": [
+                                                "code",
+                                                "data",
+                                                "message"
+                                            ],
+                                            "title": "HTTPError"
+                                        }
+                                    },
+                                    "type": "object",
+                                    "required": [
+                                        "error"
+                                    ]
+                                }
+                            }
+                        }
+                    },
                     "422": {
                         "description": "Validation Error",
                         "content": {
@@ -877,7 +942,7 @@
                     "Entities"
                 ],
                 "summary": "Get an entity",
-                "description": "Returns the full details of a threat intelligence entity. The shape of `data` depends on `entity_type` and holds more attributes than the summary returned by `POST /entities/global/_search`. `404 NOT_FOUND` is returned when no entity has this ID.",
+                "description": "Returns the full details of a threat intelligence entity. The shape of `data` depends on `entity_type`.",
                 "operationId": "get_entity_entities__id__get",
                 "parameters": [
                     {
@@ -964,7 +1029,7 @@
                         }
                     },
                     "404": {
-                        "description": "NOT_FOUND",
+                        "description": "- `NOT_FOUND`: No entity has this ID.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -1041,7 +1106,7 @@
                     "Entities"
                 ],
                 "summary": "List relations of an entity",
-                "description": "Lists the relations between a threat intelligence entity and other entities, optionally restricted to related entities of given types and to relations of given types, such as `uses` or `targets`. Each relation gives its two entities, its type and its sources. To paginate, pass the `next` value of a response as `from` in the following request, and stop when `next` is `null`. `404 NOT_FOUND` is returned when no entity has this ID.",
+                "description": "Lists the relations between a threat intelligence entity and other entities, optionally restricted to given entity types and relation types. Each relation gives its two entities, its type and its sources.",
                 "operationId": "list_entity_relations_entities__id__relations_post",
                 "parameters": [
                     {
@@ -1137,7 +1202,7 @@
                         }
                     },
                     "404": {
-                        "description": "NOT_FOUND",
+                        "description": "- `NOT_FOUND`: No entity has this ID.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -1214,7 +1279,7 @@
                     "Events"
                 ],
                 "summary": "Get an event",
-                "description": "Returns the full details of a single event identified by its `uid`. The response schema depends on the type of the event; types without a dedicated schema are returned with their `metadata` and an empty `data` object. Fields that are null are omitted from the response. Use `/events/_expand` to page through the nested collections of an event, such as the credentials and cookies of a stealer log. A 403 `FORBIDDEN` means the caller is not allowed to view this event.",
+                "description": "Returns the full details of a single event. The response schema depends on the type of the event. Types without a dedicated schema are returned with their `metadata` and an empty `data` object, and null fields are omitted.",
                 "operationId": "get_event_events__get",
                 "parameters": [
                     {
@@ -1293,6 +1358,27 @@
                                                     "$ref": "#/components/schemas/LookalikeDomainEvent"
                                                 },
                                                 {
+                                                    "$ref": "#/components/schemas/DomainCertificateEvent"
+                                                },
+                                                {
+                                                    "$ref": "#/components/schemas/DomainDnsRecordsEvent"
+                                                },
+                                                {
+                                                    "$ref": "#/components/schemas/DomainFaviconEvent"
+                                                },
+                                                {
+                                                    "$ref": "#/components/schemas/DomainIpAddressEvent"
+                                                },
+                                                {
+                                                    "$ref": "#/components/schemas/DomainScreenshotEvent"
+                                                },
+                                                {
+                                                    "$ref": "#/components/schemas/DomainTitleEvent"
+                                                },
+                                                {
+                                                    "$ref": "#/components/schemas/DomainWhoisRdapEvent"
+                                                },
+                                                {
                                                     "$ref": "#/components/schemas/MitigatedCredentialEvent"
                                                 },
                                                 {
@@ -1350,6 +1436,13 @@
                                                     "leaked_credential": "#/components/schemas/LeakedCredentialEvent",
                                                     "listing": "#/components/schemas/ListingEvent",
                                                     "lookalike": "#/components/schemas/LookalikeDomainEvent",
+                                                    "domain_certificate": "#/components/schemas/DomainCertificateEvent",
+                                                    "domain_dns_records": "#/components/schemas/DomainDnsRecordsEvent",
+                                                    "domain_favicon": "#/components/schemas/DomainFaviconEvent",
+                                                    "domain_ip_address": "#/components/schemas/DomainIpAddressEvent",
+                                                    "domain_screenshot": "#/components/schemas/DomainScreenshotEvent",
+                                                    "domain_title": "#/components/schemas/DomainTitleEvent",
+                                                    "domain_whois_rdap": "#/components/schemas/DomainWhoisRdapEvent",
                                                     "mitigated_credential": "#/components/schemas/MitigatedCredentialEvent",
                                                     "paste": "#/components/schemas/PasteEvent",
                                                     "ransomleak": "#/components/schemas/RansomLeakEvent",
@@ -1493,7 +1586,7 @@
                         }
                     },
                     "403": {
-                        "description": "FORBIDDEN",
+                        "description": "- `FORBIDDEN`: The API key lacks the permission to read this event, or its full contents are not available to the account.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -1688,7 +1781,7 @@
                     "Events"
                 ],
                 "summary": "Search tenant events",
-                "description": "Lists the events of the feed of the tenant the caller is acting in, i.e. the events that matched the tenant's identifiers, optionally narrowed by `query` and `filters`. The body is optional; by default results are sorted by match date, most recent first. Pagination is cursor-based: pass the `next` value of a response as `from` in the next request to get the following page. Use `/events/identifiers/{identifier_id}/_search` or `/events/identifier_groups/{identifier_group_id}/_search` for the events of a single identifier or identifier group, and `/events/global/_search` to search all the data collected by Flare.",
+                "description": "Lists the events that matched the identifiers of the tenant the caller is acting in, optionally narrowed by `query` and `filters`. The body is optional.",
                 "operationId": "current_tenant_feed_events_tenant__search_post",
                 "requestBody": {
                     "content": {
@@ -1847,7 +1940,7 @@
                     "Events"
                 ],
                 "summary": "Search events globally",
-                "description": "Searches all the events collected by Flare, not only the ones that matched the tenant's identifiers, sorted by estimated creation date. Only the `severity`, `type` and `estimated_created_at` filters apply; `matched_at`, `tags`, `status` and experimental types are ignored. Pagination is cursor-based: pass the `next` value of a response as `from` in the next request to get the following page. The tenant must have access to global search (403 `FORBIDDEN` otherwise). When the tenant has a global search quota, searches count against it, the `X-Flare-Global-Searches-Remaining` response header gives the number of searches left, a page can hold fewer items than `size`, and an exhausted quota returns 403 `GLOBAL_SEARCH_LIMIT_REACHED`. A 400 `RESTRICTED_TERM` means the query contains a term whose use is restricted, and `INVALID_QUERY` that the query does not respect the search query syntax or is too complex; a `query_string` query can also be rejected with 400 `WILDCARD_FIELD` (wildcard in a field name) or 403 `RESTRICTED_FIELD` (field the caller is not allowed to query).",
+                "description": "Searches all the events collected by Flare, not only the ones that matched the tenant's identifiers, sorted by estimated creation date. When the tenant has a global search quota, searches count against it and the `X-Flare-Global-Searches-Remaining` response header gives the number of searches left.",
                 "operationId": "global_search_events_global__search_post",
                 "requestBody": {
                     "content": {
@@ -1871,7 +1964,7 @@
                         }
                     },
                     "400": {
-                        "description": "INVALID_QUERY, RESTRICTED_TERM",
+                        "description": "- `INVALID_QUERY`: The query does not respect the search query syntax or is too complex.\n- `RESTRICTED_TERM`: The query contains a term whose use is restricted.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -1990,7 +2083,7 @@
                         }
                     },
                     "403": {
-                        "description": "FORBIDDEN, GLOBAL_SEARCH_LIMIT_REACHED",
+                        "description": "- `FORBIDDEN`: Global Search is not enabled on the account, or the API key lacks the permission to use it.\n- `GLOBAL_SEARCH_LIMIT_REACHED`: The global search quota of the tenant is exhausted.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -2127,7 +2220,7 @@
                     "Events"
                 ],
                 "summary": "Search identifier events",
-                "description": "Lists the events of the feed of a single identifier of the tenant the caller is acting in. It takes the same optional body as `/events/tenant/_search`, with the same default sorting (match date, most recent first) and the same cursor pagination: pass the `next` value of a response as `from` to get the following page. A 404 `NOT_FOUND` means the identifier does not exist in the tenant.",
+                "description": "Lists the events that matched a single identifier of the tenant the caller is acting in. It takes the same optional body as `/events/tenant/_search`.",
                 "operationId": "identifier_feed_events_identifiers__identifier_id___search_post",
                 "parameters": [
                     {
@@ -2281,7 +2374,7 @@
                         }
                     },
                     "404": {
-                        "description": "NOT_FOUND",
+                        "description": "- `NOT_FOUND`: The identifier does not exist in the tenant.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -2358,7 +2451,7 @@
                     "Events"
                 ],
                 "summary": "Search identifier group events",
-                "description": "Lists the events of the feed of a single identifier group of the tenant the caller is acting in. It takes the same optional body as `/events/tenant/_search`, with the same default sorting (match date, most recent first) and the same cursor pagination: pass the `next` value of a response as `from` to get the following page. A 404 `NOT_FOUND` means the identifier group does not exist in the tenant.",
+                "description": "Lists the events that matched a single identifier group of the tenant the caller is acting in. It takes the same optional body as `/events/tenant/_search`.",
                 "operationId": "identifier_group_feed_events_identifier_groups__identifier_group_id___search_post",
                 "parameters": [
                     {
@@ -2512,7 +2605,7 @@
                         }
                     },
                     "404": {
-                        "description": "NOT_FOUND",
+                        "description": "- `NOT_FOUND`: The identifier group does not exist in the tenant.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -2589,7 +2682,7 @@
                     "Events"
                 ],
                 "summary": "Apply an action to events",
-                "description": "Applies one action (`ignore`, `unignore`, `remediate` or `unremediate`) to up to 10 events, for the tenant the caller is acting in. The result is visible in `tenant_metadata.ignored_at` and `tenant_metadata.remediated_at` of the feed items, and the feed endpoints can filter on it with `filters.status`. The response body is `null`. Use `/events/tenant/metadata` to edit the tags, notes or severity of an event instead.",
+                "description": "Applies one action to up to 10 events, for the tenant the caller is acting in. The result is visible in `tenant_metadata.ignored_at` and `tenant_metadata.remediated_at` of the feed items.",
                 "operationId": "event_actions_events_actions_post",
                 "requestBody": {
                     "content": {
@@ -2688,7 +2781,7 @@
                     "Events"
                 ],
                 "summary": "Update event tenant metadata",
-                "description": "Sets the tags, notes and severity override that the tenant the caller is acting in attaches to an event; they are returned as `tenant_metadata` in the feed items. Only the body fields that are present and not null are changed, and tags and notes replace the previous values. Returns the tenant metadata of the event after the update. Use `/events/actions` to ignore or remediate events.",
+                "description": "Sets the tags, notes and severity override that the tenant the caller is acting in attaches to an event, and returns them after the update. Only the body fields that are present and not null are changed.",
                 "operationId": "update_tenant_metadata_events_tenant_metadata_patch",
                 "parameters": [
                     {
@@ -2920,7 +3013,7 @@
                     "Events"
                 ],
                 "summary": "Expand an event field",
-                "description": "Returns one page of a nested collection of an event. `field` selects the collection and therefore the schema of the returned items: `credentials` and `cookies` are only available for stealer log events, and a 400 `INVALID_FIELD` means the field is not available for this event. Pagination is cursor-based: pass the `next` value of a response as `from` in the next request to get the following page. `leaked_file_extensions` and `secret_types` are returned in full, with `next` always null. `size` can go up to 1000 for `credentials` and `cookies` and up to 20 for the other fields; a `size` between 21 and 1000 on the other fields returns 400 `INVALID_SIZE`, and any `size` above 1000 returns a 422 validation error.",
+                "description": "Returns a single page of a nested collection in an event. `field` selects the collection, which influences the schema of the returned items.",
                 "operationId": "expand_event_field_events__expand_get",
                 "parameters": [
                     {
@@ -2929,9 +3022,9 @@
                         "required": true,
                         "schema": {
                             "$ref": "#/components/schemas/ExpandableField",
-                            "description": "Nested collection of the event to return."
+                            "description": "Nested collection of the event to return. `credentials`, `cookies` and `files` are only available for stealer log events. A field that is not available for the event returns 400 `INVALID_FIELD`."
                         },
-                        "description": "Nested collection of the event to return."
+                        "description": "Nested collection of the event to return. `credentials`, `cookies` and `files` are only available for stealer log events. A field that is not available for the event returns 400 `INVALID_FIELD`."
                     },
                     {
                         "name": "uid",
@@ -2957,10 +3050,10 @@
                                     "type": "null"
                                 }
                             ],
-                            "description": "Pagination cursor: the `next` value of the previous response. Omit to get the first page.",
+                            "description": "Pagination cursor: the `next` value of the previous response. Omit to get the first page. `leaked_file_extensions` and `secret_types` are returned in full, with `next` always null.",
                             "title": "From"
                         },
-                        "description": "Pagination cursor: the `next` value of the previous response. Omit to get the first page."
+                        "description": "Pagination cursor: the `next` value of the previous response. Omit to get the first page. `leaked_file_extensions` and `secret_types` are returned in full, with `next` always null."
                     },
                     {
                         "name": "size",
@@ -2970,11 +3063,11 @@
                             "type": "integer",
                             "maximum": 1000,
                             "exclusiveMinimum": 0,
-                            "description": "Maximum number of items to return: at most 1000 for `credentials` and `cookies`, at most 20 for the other fields.",
+                            "description": "Maximum number of items to return: at most 1000 for `credentials`, `cookies` and `files`, at most 20 for the other fields. A larger `size` on the other fields returns 400 `INVALID_SIZE`.",
                             "default": 20,
                             "title": "Size"
                         },
-                        "description": "Maximum number of items to return: at most 1000 for `credentials` and `cookies`, at most 20 for the other fields."
+                        "description": "Maximum number of items to return: at most 1000 for `credentials`, `cookies` and `files`, at most 20 for the other fields. A larger `size` on the other fields returns 400 `INVALID_SIZE`."
                     }
                 ],
                 "responses": {
@@ -2989,6 +3082,9 @@
                                         },
                                         {
                                             "$ref": "#/components/schemas/PaginatedResults_StealerLogCookie_str_"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/PaginatedResults_StealerLogFile_str_"
                                         },
                                         {
                                             "$ref": "#/components/schemas/PaginatedResults_FeedItem_str_"
@@ -3268,7 +3364,7 @@
                     "Events"
                 ],
                 "summary": "Explain an identifier match",
-                "description": "Explains why an event matches or does not match an identifier of the tenant the caller is acting in. Each step of the matching is evaluated separately: the identifier's search query, its allowed categories and severities, its matching policies, the tenant's ignored terms and the global policies; `would_match` is the overall verdict. A 404 `NOT_FOUND` or `IDENTIFIER_NOT_FOUND` means the identifier does not exist in the tenant, and `EVENT_NOT_FOUND` that no event has the given `event_uid`.",
+                "description": "Explains why an event matches or does not match an identifier of the tenant the caller is acting in. Each step of the matching is evaluated separately, and `would_match` is the overall verdict.",
                 "operationId": "explain_identifier_event_events_identifiers__identifier_id___explain_get",
                 "parameters": [
                     {
@@ -3288,10 +3384,10 @@
                         "required": true,
                         "schema": {
                             "type": "string",
-                            "description": "Uid of the event to explain, as returned in `metadata.uid` of feed and search results.",
+                            "description": "Uid of the event to explain, as returned in `metadata.uid` of feed and search results. A uid that matches no event returns 404 `EVENT_NOT_FOUND`.",
                             "title": "Event Uid"
                         },
-                        "description": "Uid of the event to explain, as returned in `metadata.uid` of feed and search results."
+                        "description": "Uid of the event to explain, as returned in `metadata.uid` of feed and search results. A uid that matches no event returns 404 `EVENT_NOT_FOUND`."
                     }
                 ],
                 "responses": {
@@ -3424,7 +3520,7 @@
                         }
                     },
                     "404": {
-                        "description": "EVENT_NOT_FOUND, IDENTIFIER_NOT_FOUND, NOT_FOUND",
+                        "description": "- `EVENT_NOT_FOUND`\n- `IDENTIFIER_NOT_FOUND`: The identifier does not exist in the tenant.\n- `NOT_FOUND`: The identifier does not exist in the tenant.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -3503,7 +3599,7 @@
                     "Identifiers"
                 ],
                 "summary": "List identifier recommendations",
-                "description": "List the identifier recommendations of the tenant the caller is acting in: assets (domains, Azure tenants, emails or usernames) suggested for monitoring. Results are sorted by ascending recommendation ID and paginated with a cursor: pass the `next` value of a response as `from` to get the following page, and stop when `next` is `null`; a page can hold fewer than `size` items while more remain. Use `POST /identifier-recommendations/actions` to accept or reject recommendations. Requires read access to the tenant's identifier recommendations.",
+                "description": "List the identifier recommendations of the tenant the caller is acting in, sorted by ascending recommendation ID. Recommendations are assets (domains, Azure tenants, emails or usernames) suggested for monitoring. A page can hold fewer than `size` items while more remain.",
                 "operationId": "fetch_identifier_recommendations_identifier_recommendations__get",
                 "parameters": [
                     {
@@ -3830,7 +3926,7 @@
                     "Identifiers"
                 ],
                 "summary": "Accept or reject identifier recommendations",
-                "description": "Accept or reject identifier recommendations of the tenant the caller is acting in, identified by the IDs returned by `GET /identifier-recommendations/`. Accepting a recommendation starts monitoring its asset as an identifier, which is subject to the identifier limit. The action is recorded and processed asynchronously: the response has an empty body and does not tell whether the action succeeded, so list the recommendations again to check their `status`. Requires write access to the tenant's identifier recommendations.",
+                "description": "Accept or reject identifier recommendations of the tenant the caller is acting in. Accepting a recommendation starts monitoring its asset as an identifier, which is subject to the identifier limit. The action is processed asynchronously and the response does not tell whether it succeeded, so list the recommendations again to check their `status`.",
                 "operationId": "create_action_for_identifier_recommendations_identifier_recommendations_actions_post",
                 "requestBody": {
                     "content": {
@@ -4047,7 +4143,7 @@
                     "Identifiers"
                 ],
                 "summary": "Create an identifier",
-                "description": "Create an identifier, an asset such as a domain, a keyword or an identity that is monitored for matching events, in the tenant the caller is acting in, and return it. Requires write access to the tenant's identifiers.\n\nNotable error codes:\n- `IDENTIFIER_NOT_ALLOWED` (400): the value is restricted and cannot be monitored by this account.\n- `DUPLICATE_EMAIL_FOUND` (400): an email of the identity is already monitored by another identity of the tenant.\n- `IDENTIFIERS_LIMIT_REACHED`, `TENANT_IDENTIFIERS_LIMIT_REACHED` (403): the identifier limit of the organization or of the tenant would be exceeded; an IP range counts once per address.\n- `IDENTIFIER_ROTATION_LIMIT_REACHED` (403): the identifier rotation limit is reached.\n- `ORG_CANNOT_MONITOR_ADS`, `SEARCHING_ADS_NOT_ALLOWED`, `ORG_CANNOT_USE_SEARCH_QUERIES`, `ORG_CANNOT_USE_REGEX_SEARCH_QUERIES`, `SEARCH_TYPES_NOT_ALLOWED` (403): the account is not allowed to use the requested categories, search query identifiers or regular expressions in search queries; the ad category cannot be used on a search query identifier.\n- `RESTRICTED_FIELD` (403): the search query uses fields the caller is not allowed to query.\n- `TENANT_DISABLED` (403): the tenant is disabled.",
+                "description": "Create an identifier in the tenant the caller is acting in and return it. An identifier is an asset, such as a domain, a keyword or an identity, that is monitored for matching events.",
                 "operationId": "create_public_identifier_identifiers__post",
                 "requestBody": {
                     "required": true,
@@ -4071,7 +4167,7 @@
                         }
                     },
                     "400": {
-                        "description": "DUPLICATE_EMAIL_FOUND, IDENTIFIER_NOT_ALLOWED, INCOMPATIBLE_IDENTIFIER_TYPE, MATCHING_POLICY_NOT_FOUND, TOO_MANY_MATCHING_POLICIES",
+                        "description": "- `DUPLICATE_EMAIL_FOUND`: An email of the identity is already monitored by another identity of the tenant.\n- `IDENTIFIER_NOT_ALLOWED`: The value is restricted and cannot be monitored by the account.\n- `INCOMPATIBLE_IDENTIFIER_TYPE`\n- `MATCHING_POLICY_NOT_FOUND`\n- `TOO_MANY_MATCHING_POLICIES`",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -4193,7 +4289,7 @@
                         }
                     },
                     "403": {
-                        "description": "FORBIDDEN, IDENTIFIERS_LIMIT_REACHED, IDENTIFIER_ROTATION_LIMIT_REACHED, ORG_CANNOT_MONITOR_ADS, ORG_CANNOT_USE_REGEX_SEARCH_QUERIES, ORG_CANNOT_USE_SEARCH_QUERIES, RESTRICTED_FIELD, SEARCHING_ADS_NOT_ALLOWED, SEARCH_TYPES_NOT_ALLOWED, TENANT_DISABLED, TENANT_IDENTIFIERS_LIMIT_REACHED",
+                        "description": "- `FORBIDDEN`\n- `IDENTIFIERS_LIMIT_REACHED`: The identifier limit of the organization would be exceeded. An IP range counts once per address.\n- `IDENTIFIER_ROTATION_LIMIT_REACHED`: The identifier rotation limit is reached.\n- `ORG_CANNOT_MONITOR_ADS`: Ad monitoring is not enabled on the account.\n- `ORG_CANNOT_USE_REGEX_SEARCH_QUERIES`: Regular expressions in search queries are not enabled on the account.\n- `ORG_CANNOT_USE_SEARCH_QUERIES`: Search query identifiers are not enabled on the account.\n- `RESTRICTED_FIELD`: The search query uses fields that are not enabled on the account.\n- `SEARCHING_ADS_NOT_ALLOWED`: The ad category cannot be used on a search query identifier.\n- `SEARCH_TYPES_NOT_ALLOWED`: The requested categories cannot be used on this identifier or are not enabled on the account.\n- `TENANT_DISABLED`: The tenant is disabled.\n- `TENANT_IDENTIFIERS_LIMIT_REACHED`: The identifier limit of the tenant would be exceeded. An IP range counts once per address.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -4398,7 +4494,7 @@
                     "Identifiers"
                 ],
                 "summary": "List identifiers",
-                "description": "List the identifiers of the tenant the caller is acting in, sorted in ascending order of `order_by` (identifier ID by default). Results are paginated with a cursor: pass the `next` value of a response as `from` to get the following page, and stop when `next` is `null`. A page can hold fewer than `size` items while more remain, because identifiers of types that this API does not expose are skipped. Requires read access to the tenant's identifiers.",
+                "description": "List the identifiers of the tenant the caller is acting in. A page can hold fewer than `size` items while more remain, because identifiers of types that this API does not expose are skipped.",
                 "operationId": "list_identifiers_identifiers__get",
                 "parameters": [
                     {
@@ -4757,7 +4853,7 @@
                     "Identifiers"
                 ],
                 "summary": "Update an identifier",
-                "description": "Replace the configuration of an identifier of the tenant the caller is acting in and return the updated identifier. The body has the same shape as for creation, so send every field and not only the ones that change; only `name` and `is_disabled` keep their current value when omitted. `data.type` must be the current type of the identifier (`INVALID_DATA` otherwise), and changing `data` is subject to the identifier rotation limit. Requires write access to the identifier.\n\nNotable error codes:\n- `IDENTIFIER_NOT_ALLOWED` (400): the value is restricted and cannot be monitored by this account.\n- `DUPLICATE_EMAIL_FOUND` (400): an email of the identity is already monitored by another identity of the tenant.\n- `IDENTIFIERS_LIMIT_REACHED`, `TENANT_IDENTIFIERS_LIMIT_REACHED` (403): the identifier limit of the organization or of the tenant would be exceeded; an IP range counts once per address.\n- `IDENTIFIER_ROTATION_LIMIT_REACHED` (403): the identifier rotation limit is reached.\n- `ORG_CANNOT_MONITOR_ADS`, `SEARCHING_ADS_NOT_ALLOWED`, `ORG_CANNOT_USE_SEARCH_QUERIES`, `ORG_CANNOT_USE_REGEX_SEARCH_QUERIES`, `SEARCH_TYPES_NOT_ALLOWED` (403): the account is not allowed to use the requested categories, search query identifiers or regular expressions in search queries; the ad category cannot be used on a search query identifier.\n- `RESTRICTED_FIELD` (403): the search query uses fields the caller is not allowed to query.\n- `INVALID_IDENTIFIER_SOURCE`, `INVALID_IDENTIFIER_TYPE` (400): the identifier is managed by the system or its type is not exposed by this API.",
+                "description": "Replace the configuration of an identifier of the tenant the caller is acting in and return the updated identifier. Send every field and not only the ones that change: only `name` and `is_disabled` keep their current value when omitted. Changing `data` is subject to the identifier rotation limit.",
                 "operationId": "update_identifier_by_id_public_identifiers__identifier_id__put",
                 "parameters": [
                     {
@@ -4794,7 +4890,7 @@
                         }
                     },
                     "400": {
-                        "description": "DUPLICATE_EMAIL_FOUND, IDENTIFIER_NOT_ALLOWED, INCOMPATIBLE_IDENTIFIER_TYPE, INVALID_DATA, INVALID_IDENTIFIER_SOURCE, INVALID_IDENTIFIER_TYPE, MATCHING_POLICY_NOT_FOUND, TOO_MANY_MATCHING_POLICIES",
+                        "description": "- `DUPLICATE_EMAIL_FOUND`: An email of the identity is already monitored by another identity of the tenant.\n- `IDENTIFIER_NOT_ALLOWED`: The value is restricted and cannot be monitored by the account.\n- `INCOMPATIBLE_IDENTIFIER_TYPE`\n- `INVALID_DATA`: `data.type` is not the current type of the identifier.\n- `INVALID_IDENTIFIER_SOURCE`: The identifier is managed by the system.\n- `INVALID_IDENTIFIER_TYPE`: The type of the identifier is not exposed by this API.\n- `MATCHING_POLICY_NOT_FOUND`\n- `TOO_MANY_MATCHING_POLICIES`",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -4919,7 +5015,7 @@
                         }
                     },
                     "403": {
-                        "description": "FORBIDDEN, IDENTIFIERS_LIMIT_REACHED, IDENTIFIER_ROTATION_LIMIT_REACHED, ORG_CANNOT_MONITOR_ADS, ORG_CANNOT_USE_REGEX_SEARCH_QUERIES, ORG_CANNOT_USE_SEARCH_QUERIES, RESTRICTED_FIELD, SEARCHING_ADS_NOT_ALLOWED, SEARCH_TYPES_NOT_ALLOWED, TENANT_IDENTIFIERS_LIMIT_REACHED",
+                        "description": "- `FORBIDDEN`\n- `IDENTIFIERS_LIMIT_REACHED`: The identifier limit of the organization would be exceeded. An IP range counts once per address.\n- `IDENTIFIER_ROTATION_LIMIT_REACHED`: The identifier rotation limit is reached.\n- `ORG_CANNOT_MONITOR_ADS`: Ad monitoring is not enabled on the account.\n- `ORG_CANNOT_USE_REGEX_SEARCH_QUERIES`: Regular expressions in search queries are not enabled on the account.\n- `ORG_CANNOT_USE_SEARCH_QUERIES`: Search query identifiers are not enabled on the account.\n- `RESTRICTED_FIELD`: The search query uses fields that are not enabled on the account.\n- `SEARCHING_ADS_NOT_ALLOWED`: The ad category cannot be used on a search query identifier.\n- `SEARCH_TYPES_NOT_ALLOWED`: The requested categories cannot be used on this identifier or are not enabled on the account.\n- `TENANT_IDENTIFIERS_LIMIT_REACHED`: The identifier limit of the tenant would be exceeded. An IP range counts once per address.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -5123,7 +5219,7 @@
                     "Identifiers"
                 ],
                 "summary": "Get an identifier",
-                "description": "Return one identifier of the tenant the caller is acting in. Responds 404 `NOT_FOUND` when the identifier does not exist in that tenant, and 400 `INVALID_IDENTIFIER_SOURCE` or `INVALID_IDENTIFIER_TYPE` when the identifier is managed by the system or its type is not exposed by this API. Requires read access to the identifier.",
+                "description": "Return one identifier of the tenant the caller is acting in.",
                 "operationId": "get_identifier_public_identifiers__identifier_id__get",
                 "parameters": [
                     {
@@ -5150,7 +5246,7 @@
                         }
                     },
                     "400": {
-                        "description": "INVALID_IDENTIFIER_SOURCE, INVALID_IDENTIFIER_TYPE",
+                        "description": "- `INVALID_IDENTIFIER_SOURCE`: The identifier is managed by the system.\n- `INVALID_IDENTIFIER_TYPE`: The type of the identifier is not exposed by this API.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -5328,7 +5424,7 @@
                         }
                     },
                     "404": {
-                        "description": "NOT_FOUND",
+                        "description": "- `NOT_FOUND`: The identifier does not exist in the tenant.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -5403,7 +5499,7 @@
                     "Identifiers"
                 ],
                 "summary": "Delete an identifier",
-                "description": "Request the deletion of an identifier of the tenant the caller is acting in. The deletion is processed asynchronously: the endpoint responds 202 with an empty body once the request is recorded, and the identifier can still be returned by the other endpoints until processing completes. Responds 400 `INVALID_IDENTIFIER_SOURCE` when the identifier is managed by the system. Requires write access to the identifier.",
+                "description": "Request the deletion of an identifier of the tenant the caller is acting in. The deletion is processed asynchronously, so the identifier can still be returned by the other endpoints until processing completes.",
                 "operationId": "delete_identifier_identifiers__identifier_id__delete",
                 "parameters": [
                     {
@@ -5428,7 +5524,7 @@
                         }
                     },
                     "400": {
-                        "description": "INVALID_IDENTIFIER_SOURCE",
+                        "description": "- `INVALID_IDENTIFIER_SOURCE`: The identifier is managed by the system.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -5682,7 +5778,7 @@
                     "Matching Policies"
                 ],
                 "summary": "Create a matching policy",
-                "description": "Create a matching policy in the tenant the caller is acting in and return it. A matching policy refines which events match the identifiers it is assigned to; `type` selects the kind of policy and the shape of `value`. A new policy applies to no identifier until it is assigned with `POST /matching-policies/{policy_uuid}/assignments`. Responds 409 `MATCHING_POLICY_ALREADY_EXISTS` when the tenant already has a policy with the same type and value, 422 `INVALID_MATCHING_POLICY` when the value is rejected (for example too many keywords or an invalid Lucene query), and 403 `UNAUTHORIZED_ACCESS` when the account lacks the permission or feature required by the `ASTP_COOKIES`, `ASTP_DOMAIN` or `LOOKALIKE_STRATEGIES` type.",
+                "description": "Create a matching policy in the tenant the caller is acting in and return it. A matching policy refines which events match the identifiers it is assigned to, and a new policy applies to no identifier until it is assigned.",
                 "operationId": "create_matching_policy_matching_policies_post",
                 "requestBody": {
                     "required": true,
@@ -5785,7 +5881,7 @@
                         }
                     },
                     "403": {
-                        "description": "FORBIDDEN, UNAUTHORIZED_ACCESS",
+                        "description": "- `FORBIDDEN`\n- `UNAUTHORIZED_ACCESS`: The `ASTP_COOKIES`, `ASTP_DOMAIN` or `LOOKALIKE_STRATEGIES` policy type is not enabled on the account.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -5904,7 +6000,7 @@
                         }
                     },
                     "409": {
-                        "description": "MATCHING_POLICY_ALREADY_EXISTS",
+                        "description": "- `MATCHING_POLICY_ALREADY_EXISTS`: The tenant already has a policy with the same type and value.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -5963,7 +6059,7 @@
                         }
                     },
                     "422": {
-                        "description": "INVALID_MATCHING_POLICY",
+                        "description": "- `INVALID_MATCHING_POLICY`: The value is rejected, for example too many keywords or an invalid Lucene query.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -6028,7 +6124,7 @@
                     "Matching Policies"
                 ],
                 "summary": "List matching policies",
-                "description": "List the matching policies of the tenant the caller is acting in, sorted by name then last update date in the direction given by `order`. Results are paginated with a cursor: pass the `next` value of a response as `from` to get the following page, and stop when `next` is `null`.",
+                "description": "List the matching policies of the tenant the caller is acting in, sorted by name then last update date.",
                 "operationId": "list_matching_policies_matching_policies_get",
                 "parameters": [
                     {
@@ -6282,7 +6378,7 @@
                     "Matching Policies"
                 ],
                 "summary": "Update a matching policy",
-                "description": "Replace the name and the value of a matching policy of the tenant the caller is acting in and return it; both fields are required. The type of a policy cannot change: `value` must have the shape of the policy's current type, otherwise the endpoint responds 422 `VALUE_TYPE_MISMATCH`. The new value applies to every identifier the policy is assigned to. Responds 422 `INVALID_MATCHING_POLICY` when the value is rejected and 403 `UNAUTHORIZED_ACCESS` when the account lacks the permission or feature required by the policy type.",
+                "description": "Replace the name and the value of a matching policy of the tenant the caller is acting in and return it. The new value applies to every identifier the policy is assigned to.",
                 "operationId": "update_matching_policy_matching_policies__policy_uuid__put",
                 "parameters": [
                     {
@@ -6379,7 +6475,7 @@
                         }
                     },
                     "403": {
-                        "description": "FORBIDDEN, UNAUTHORIZED_ACCESS",
+                        "description": "- `FORBIDDEN`\n- `UNAUTHORIZED_ACCESS`: The policy type is not enabled on the account.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -6439,7 +6535,7 @@
                         }
                     },
                     "404": {
-                        "description": "NOT_FOUND",
+                        "description": "- `NOT_FOUND`: The policy does not exist in the tenant.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -6498,7 +6594,7 @@
                         }
                     },
                     "422": {
-                        "description": "INVALID_MATCHING_POLICY, VALUE_TYPE_MISMATCH",
+                        "description": "- `INVALID_MATCHING_POLICY`: The value is rejected.\n- `VALUE_TYPE_MISMATCH`: `value` does not have the shape of the policy's current type, which cannot change.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -6564,7 +6660,7 @@
                     "Matching Policies"
                 ],
                 "summary": "Get a matching policy",
-                "description": "Return one matching policy of the tenant the caller is acting in. Responds 404 `NOT_FOUND` when the policy does not exist in that tenant.",
+                "description": "Return one matching policy of the tenant the caller is acting in.",
                 "operationId": "get_matching_policy_matching_policies__policy_uuid__get",
                 "parameters": [
                     {
@@ -6710,7 +6806,7 @@
                         }
                     },
                     "404": {
-                        "description": "NOT_FOUND",
+                        "description": "- `NOT_FOUND`: The policy does not exist in the tenant.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -6785,7 +6881,7 @@
                     "Matching Policies"
                 ],
                 "summary": "Delete a matching policy",
-                "description": "Delete a matching policy of the tenant the caller is acting in and unassign it from every identifier it was assigned to. Responds 204 with an empty body on success and 404 `NOT_FOUND` when the policy does not exist in that tenant.",
+                "description": "Delete a matching policy of the tenant the caller is acting in and unassign it from every identifier it was assigned to.",
                 "operationId": "delete_matching_policy_matching_policies__policy_uuid__delete",
                 "parameters": [
                     {
@@ -6924,7 +7020,7 @@
                         }
                     },
                     "404": {
-                        "description": "NOT_FOUND",
+                        "description": "- `NOT_FOUND`: The policy does not exist in the tenant.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -7001,7 +7097,7 @@
                     "Matching Policies"
                 ],
                 "summary": "List the matching policies of an identifier",
-                "description": "Return the matching policies assigned to an identifier of the tenant the caller is acting in, each with its assignment date and `clean_past_events` setting. The result is not paginated, an identifier having at most 10 matching policies, and it is an empty list when the identifier has no policy or does not exist in the tenant.",
+                "description": "Return the matching policies assigned to an identifier of the tenant the caller is acting in, each with its assignment date and `clean_past_events` setting. The list is empty when the identifier has no policy or does not exist in the tenant.",
                 "operationId": "list_matching_policies_by_identifier_id_matching_policies_by_identifier_id__identifier_id__get",
                 "parameters": [
                     {
@@ -7227,7 +7323,7 @@
                     "Matching Policies"
                 ],
                 "summary": "List the identifiers assigned to a matching policy",
-                "description": "List the identifiers a matching policy of the tenant the caller is acting in is assigned to, sorted by assignment date then identifier ID in the direction given by `order`. Results are paginated with a cursor: pass the `next` value of a response as `from` to get the following page, and stop when `next` is `null`. The list is empty when the policy has no assignment or does not exist in the tenant.",
+                "description": "List the identifiers a matching policy of the tenant the caller is acting in is assigned to, sorted by assignment date then identifier ID. The list is empty when the policy has no assignment or does not exist in the tenant.",
                 "operationId": "list_policy_assignments_matching_policies__policy_uuid__assignments_get",
                 "parameters": [
                     {
@@ -7490,7 +7586,7 @@
                     "Matching Policies"
                 ],
                 "summary": "Assign a matching policy to identifiers",
-                "description": "Assign a matching policy to one or more identifiers of the tenant the caller is acting in; responds 201 with an empty body on success. The request is applied to all the identifiers or to none: it fails with 404 `IDENTIFIER_NOT_FOUND` when an identifier does not exist in the tenant, 400 `INCOMPATIBLE_IDENTIFIER_TYPE` when the policy type does not support the type of an identifier (`ASTP_COOKIES` and `ASTP_DOMAIN` policies only apply to domain identifiers), 400 `TOO_MANY_MATCHING_POLICIES` when an identifier already has 10 matching policies, and 409 `MATCHING_POLICY_ALREADY_ASSIGNED` when the policy is already assigned to one of the identifiers.",
+                "description": "Assign a matching policy to one or more identifiers of the tenant the caller is acting in. The request is applied to all the identifiers or to none.",
                 "operationId": "assign_policy_matching_policies__policy_uuid__assignments_post",
                 "parameters": [
                     {
@@ -7526,7 +7622,7 @@
                         }
                     },
                     "400": {
-                        "description": "INCOMPATIBLE_IDENTIFIER_TYPE, TOO_MANY_MATCHING_POLICIES",
+                        "description": "- `INCOMPATIBLE_IDENTIFIER_TYPE`: The policy type does not support the type of an identifier. `ASTP_COOKIES` and `ASTP_DOMAIN` policies only apply to domain identifiers.\n- `TOO_MANY_MATCHING_POLICIES`: An identifier already has 10 matching policies.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -7704,7 +7800,7 @@
                         }
                     },
                     "404": {
-                        "description": "IDENTIFIER_NOT_FOUND, NOT_FOUND",
+                        "description": "- `IDENTIFIER_NOT_FOUND`: An identifier does not exist in the tenant.\n- `NOT_FOUND`",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -7764,7 +7860,7 @@
                         }
                     },
                     "409": {
-                        "description": "MATCHING_POLICY_ALREADY_ASSIGNED",
+                        "description": "- `MATCHING_POLICY_ALREADY_ASSIGNED`: The policy is already assigned to one of the identifiers.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -7839,7 +7935,7 @@
                     "Matching Policies"
                 ],
                 "summary": "Unassign a matching policy from identifiers",
-                "description": "Remove the assignment of a matching policy from one or more identifiers of the tenant the caller is acting in; responds 204 with an empty body. Identifiers the policy is not assigned to are ignored, and `clean_past_events` has no effect. Responds 404 `NOT_FOUND` when the policy does not exist in that tenant.",
+                "description": "Remove the assignment of a matching policy from one or more identifiers of the tenant the caller is acting in. Identifiers the policy is not assigned to are ignored.",
                 "operationId": "unassign_policy_matching_policies__policy_uuid__assignments_delete",
                 "parameters": [
                     {
@@ -7988,7 +8084,7 @@
                         }
                     },
                     "404": {
-                        "description": "NOT_FOUND",
+                        "description": "- `NOT_FOUND`: The policy does not exist in the tenant.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -8065,7 +8161,7 @@
                     "Threat Flow"
                 ],
                 "summary": "Get a report",
-                "description": "Returns a Threat Flow report by ID, with the entities mentioned in `content` turned into links when the report has entity annotations. The report is either a Custom Intel report of the tenant of the authenticated user, which requires read access to Custom Intel in that tenant, or a report that does not belong to any tenant. The `id` of the `report` returned by `GET /firework/v4/threat_flow/intel/requests/{id}` can be used as `report_id`.",
+                "description": "Returns a Threat Flow report by ID, with the entities mentioned in `content` turned into links when the report has entity annotations. The report is either a Custom Intel report of the tenant of the authenticated user or a report that does not belong to any tenant.",
                 "operationId": "get_report_threat_flow_reports__report_id__get",
                 "parameters": [
                     {
@@ -8140,7 +8236,7 @@
                     "Threat Flow"
                 ],
                 "summary": "Create a report request",
-                "description": "**Deprecated.** Use `POST /firework/v4/threat_flow/intel/requests` and `GET /firework/v4/threat_flow/intel/requests/{id}` instead, which generate the same Custom Intel as the Flare web application. The request and response shapes differ because the underlying product differs. This endpoint will be removed; reports already generated through it stay available in the Flare application and through `GET /firework/v4/threat_flow/reports/{report_id}`.\n\nQueues the generation of a report from the Threat Flow summaries matching the question, time range and keywords, for the tenant of the authenticated user, and returns a `request_id`. The generation is asynchronous: poll `GET /firework/v4/threat_flow/reports/requests/{request_info_id}` until `status` is `completed`. `404 UNIT_SUMMARY_NOT_FOUND_FOR_TIME_FRAME` means nothing matched the filters, so no request was created. A tenant can have at most 10 requests created in the last 24 hours in `processing` status; beyond that the call fails with `429 MAXIMUM_CONCURRENT_INTEL_REQUEST_EXCEEDED`. Requires write access to Custom Intel in the tenant.",
+                "description": "**Deprecated.** Use `POST /firework/v4/threat_flow/intel/requests` and `GET /firework/v4/threat_flow/intel/requests/{id}` instead, which generate the same Custom Intel as the Flare web application. The request and response shapes differ because the underlying product differs. This endpoint will be removed; reports already generated through it stay available in the Flare application and through `GET /firework/v4/threat_flow/reports/{report_id}`.\n\nQueues the generation of a report from the Threat Flow summaries matching the question, time range and keywords, for the tenant of the authenticated user, and returns a `request_id`. The generation is asynchronous: poll `GET /firework/v4/threat_flow/reports/requests/{request_info_id}` until `status` is `completed`.",
                 "operationId": "create_report_request_threat_flow_reports_requests_post",
                 "requestBody": {
                     "content": {
@@ -8341,7 +8437,7 @@
                         }
                     },
                     "404": {
-                        "description": "NOT_FOUND, UNIT_SUMMARY_NOT_FOUND_FOR_TIME_FRAME",
+                        "description": "- `NOT_FOUND`\n- `UNIT_SUMMARY_NOT_FOUND_FOR_TIME_FRAME`: Nothing matched the filters, so no request was created.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -8401,7 +8497,7 @@
                         }
                     },
                     "429": {
-                        "description": "MAXIMUM_CONCURRENT_INTEL_REQUEST_EXCEEDED",
+                        "description": "- `MAXIMUM_CONCURRENT_INTEL_REQUEST_EXCEEDED`: The tenant already has 10 requests created in the last 24 hours in `processing` status.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -8539,7 +8635,7 @@
                     "Threat Flow"
                 ],
                 "summary": "Get a report request",
-                "description": "**Deprecated.** Use `POST /firework/v4/threat_flow/intel/requests` and `GET /firework/v4/threat_flow/intel/requests/{id}` instead, which generate the same Custom Intel as the Flare web application. The request and response shapes differ because the underlying product differs. This endpoint will be removed; reports already generated through it stay available in the Flare application and through `GET /firework/v4/threat_flow/reports/{report_id}`.\n\nReturns the status of a report request created with `POST /firework/v4/threat_flow/reports/requests`. `status` is `processing` until the report is generated, then `completed` with the report in `report`. Only requests of the tenant of the authenticated user are visible; any other ID returns `404 NOT_FOUND`. Requires read access to Custom Intel in the tenant.",
+                "description": "**Deprecated.** Use `POST /firework/v4/threat_flow/intel/requests` and `GET /firework/v4/threat_flow/intel/requests/{id}` instead, which generate the same Custom Intel as the Flare web application. The request and response shapes differ because the underlying product differs. This endpoint will be removed; reports already generated through it stay available in the Flare application and through `GET /firework/v4/threat_flow/reports/{report_id}`.\n\nReturns the status of a report request. `status` is `processing` until the report is generated, then `completed` with the report in `report`.",
                 "operationId": "get_report_request_threat_flow_reports_requests__request_info_id__get",
                 "deprecated": true,
                 "parameters": [
@@ -8686,7 +8782,7 @@
                         }
                     },
                     "404": {
-                        "description": "NOT_FOUND",
+                        "description": "- `NOT_FOUND`: No request of the tenant of the authenticated user has this ID.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -8824,7 +8920,7 @@
                     "Sandbox"
                 ],
                 "summary": "Create a sandbox upload URL",
-                "description": "Returns a presigned URL to upload one file to the Flare sandbox storage, and records a pending upload named `filename` for the tenant of the authenticated user. Send the raw content of the file as the body of an HTTP `PUT` request to `upload_url`; no additional header is required. The URL is valid for 24 hours and each call returns a new URL, even for the same `filename`. The upload stays pending until the file is submitted for analysis, and expires 5 days after this call.",
+                "description": "Returns a presigned URL to upload one file to the Flare sandbox storage. Send the raw content of the file as the body of an HTTP `PUT` request to `upload_url`, without any additional header. The upload stays pending until the file is submitted for analysis, and expires 5 days after this call.",
                 "operationId": "create_presigned_upload_url_sandbox_uploads_post",
                 "requestBody": {
                     "required": true,
@@ -8925,7 +9021,7 @@
                     "Audit Logs"
                 ],
                 "summary": "Search audit logs",
-                "description": "Searches the audit logs of the caller's organization, across all its tenants unless `filters.affected_tenant_ids` narrows them down. Requires the audit log permission. Results are ordered by `created_at` in the direction given by `order` and `total_count` is the number of logs matching the filters. To paginate, pass the `next` value of a response as `from` in the following request with the same body, and stop when `next` is `null`.\n\n`400 INVALID_TENANT_ID` or `400 INVALID_USER_ID` is returned when a filtered tenant or user belongs to another organization, and `403 IMPERSONATION_LOGS_FORBIDDEN` when `filters.impersonation` is not `exclude` and the caller is not allowed to see impersonation logs.",
+                "description": "Searches the audit logs of the caller's organization, across all its tenants unless `filters.affected_tenant_ids` narrows them down. Results are ordered by `created_at`.",
                 "operationId": "search_audit_events_audit_logs__search_post",
                 "requestBody": {
                     "content": {
@@ -8949,7 +9045,7 @@
                         }
                     },
                     "400": {
-                        "description": "INVALID_TENANT_ID, INVALID_USER_ID",
+                        "description": "- `INVALID_TENANT_ID`: A filtered tenant belongs to another organization.\n- `INVALID_USER_ID`: A filtered user belongs to another organization.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -9068,7 +9164,7 @@
                         }
                     },
                     "403": {
-                        "description": "FORBIDDEN, IMPERSONATION_LOGS_FORBIDDEN",
+                        "description": "- `FORBIDDEN`\n- `IMPERSONATION_LOGS_FORBIDDEN`: `filters.impersonation` must be `exclude`.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -13486,7 +13582,7 @@
                     "question": {
                         "type": "string",
                         "title": "Question",
-                        "description": "The question the report must answer, in natural language. At most 500 characters, not blank, without curly braces, angle brackets, backticks, triple quotes or sensitive personal information."
+                        "description": "The question the report must answer, in natural language. At most 500 characters, not blank, without curly braces, angle brackets, backticks, triple quotes or sensitive personal information. A rejected question returns 400 `INVALID_QUESTION`, with the reason in the error message."
                     },
                     "tone": {
                         "$ref": "#/components/schemas/IntelTone",
@@ -13892,7 +13988,7 @@
                         "maximum": 10000.0,
                         "minimum": 1.0,
                         "title": "Size",
-                        "description": "Maximum number of items to return.",
+                        "description": "Maximum number of items to return. When a global search quota applies, a page never crosses a batch of 100 results, so it can hold fewer items.",
                         "default": 10
                     },
                     "include": {
@@ -14286,6 +14382,130 @@
                 "type": "object",
                 "title": "DockerRepositoryEventData"
             },
+            "DomainCertificateEvent": {
+                "properties": {
+                    "event_type": {
+                        "type": "string",
+                        "const": "domain_certificate",
+                        "title": "Event Type",
+                        "default": "domain_certificate"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/DomainCertificateEventData"
+                    },
+                    "metadata": {
+                        "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "data",
+                    "metadata"
+                ],
+                "title": "Lookalike Domain Certificate"
+            },
+            "DomainCertificateEventData": {
+                "properties": {
+                    "domain": {
+                        "type": "string",
+                        "title": "Domain",
+                        "description": "The lookalike domain."
+                    },
+                    "subject": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Subject",
+                        "description": "Subject of the certificate."
+                    },
+                    "issuer": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Issuer",
+                        "description": "Issuer of the certificate."
+                    },
+                    "not_before": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Not Before",
+                        "description": "Date and time the certificate becomes valid."
+                    },
+                    "not_after": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Not After",
+                        "description": "Date and time the certificate expires."
+                    },
+                    "authority_info_access": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Authority Info Access",
+                        "description": "Authority Information Access entries of the certificate."
+                    },
+                    "subject_alt_names": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Subject Alt Names",
+                        "description": "Subject Alternative Names of the certificate."
+                    },
+                    "is_extended_validation": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Is Extended Validation",
+                        "description": "Whether the certificate is an Extended Validation one."
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "domain"
+                ],
+                "title": "DomainCertificateEventData"
+            },
             "DomainData": {
                 "properties": {
                     "type": {
@@ -14306,6 +14526,228 @@
                     "fqdn"
                 ],
                 "title": "DomainData"
+            },
+            "DomainDnsRecordsEvent": {
+                "properties": {
+                    "event_type": {
+                        "type": "string",
+                        "const": "domain_dns_records",
+                        "title": "Event Type",
+                        "default": "domain_dns_records"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/DomainDnsRecordsEventData"
+                    },
+                    "metadata": {
+                        "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "data",
+                    "metadata"
+                ],
+                "title": "Lookalike Domain DNS Records"
+            },
+            "DomainDnsRecordsEventData": {
+                "properties": {
+                    "domain": {
+                        "type": "string",
+                        "title": "Domain",
+                        "description": "The lookalike domain."
+                    },
+                    "a_records": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "A Records",
+                        "description": "IPv4 addresses of the A records of the lookalike domain."
+                    },
+                    "aaaa_records": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Aaaa Records",
+                        "description": "IPv6 addresses of the AAAA records of the lookalike domain."
+                    },
+                    "mx_records": {
+                        "items": {
+                            "$ref": "#/components/schemas/MxRecordData"
+                        },
+                        "type": "array",
+                        "title": "Mx Records",
+                        "description": "MX records of the lookalike domain."
+                    },
+                    "ns_records": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Ns Records",
+                        "description": "Name servers of the NS records of the lookalike domain."
+                    },
+                    "txt_records": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Txt Records",
+                        "description": "Values of the TXT records of the lookalike domain."
+                    },
+                    "has_spf": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Has Spf",
+                        "description": "Whether the lookalike domain publishes an SPF record."
+                    },
+                    "has_dmarc": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Has Dmarc",
+                        "description": "Whether the lookalike domain publishes a DMARC record."
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "domain"
+                ],
+                "title": "DomainDnsRecordsEventData"
+            },
+            "DomainFaviconEvent": {
+                "properties": {
+                    "event_type": {
+                        "type": "string",
+                        "const": "domain_favicon",
+                        "title": "Event Type",
+                        "default": "domain_favicon"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/DomainFaviconEventData"
+                    },
+                    "metadata": {
+                        "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "data",
+                    "metadata"
+                ],
+                "title": "Lookalike Domain Favicon"
+            },
+            "DomainFaviconEventData": {
+                "properties": {
+                    "domain": {
+                        "type": "string",
+                        "title": "Domain",
+                        "description": "The lookalike domain."
+                    },
+                    "favicon": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Favicon",
+                        "description": "A link to the favicon of the lookalike domain, valid for 1 hour."
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "domain"
+                ],
+                "title": "DomainFaviconEventData"
+            },
+            "DomainIpAddressEvent": {
+                "properties": {
+                    "event_type": {
+                        "type": "string",
+                        "const": "domain_ip_address",
+                        "title": "Event Type",
+                        "default": "domain_ip_address"
+                    },
+                    "metadata": {
+                        "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/DomainIpAddressEventData"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "metadata",
+                    "data"
+                ],
+                "title": "Lookalike Domain IP Address"
+            },
+            "DomainIpAddressEventData": {
+                "properties": {
+                    "domain": {
+                        "type": "string",
+                        "title": "Domain",
+                        "description": "The lookalike domain."
+                    },
+                    "ip_addresses": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Ip Addresses",
+                        "description": "IP addresses the lookalike domain resolves to."
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "domain"
+                ],
+                "title": "DomainIpAddressEventData"
             },
             "DomainMatchMode": {
                 "type": "string",
@@ -14335,6 +14777,278 @@
                     "fqdn"
                 ],
                 "title": "DomainQuery"
+            },
+            "DomainScreenshotEvent": {
+                "properties": {
+                    "event_type": {
+                        "type": "string",
+                        "const": "domain_screenshot",
+                        "title": "Event Type",
+                        "default": "domain_screenshot"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/DomainScreenshotEventData"
+                    },
+                    "metadata": {
+                        "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "data",
+                    "metadata"
+                ],
+                "title": "Lookalike Domain Screenshot"
+            },
+            "DomainScreenshotEventData": {
+                "properties": {
+                    "domain": {
+                        "type": "string",
+                        "title": "Domain",
+                        "description": "The lookalike domain."
+                    },
+                    "screenshot": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Screenshot",
+                        "description": "A link to the screenshot of the lookalike domain's web page, valid for 1 hour."
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "domain"
+                ],
+                "title": "DomainScreenshotEventData"
+            },
+            "DomainTitleEvent": {
+                "properties": {
+                    "event_type": {
+                        "type": "string",
+                        "const": "domain_title",
+                        "title": "Event Type",
+                        "default": "domain_title"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/DomainTitleEventData"
+                    },
+                    "metadata": {
+                        "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "data",
+                    "metadata"
+                ],
+                "title": "Lookalike Domain Title"
+            },
+            "DomainTitleEventData": {
+                "properties": {
+                    "domain": {
+                        "type": "string",
+                        "title": "Domain",
+                        "description": "The lookalike domain."
+                    },
+                    "title": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Title",
+                        "description": "The title of the lookalike domain's web page."
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "domain"
+                ],
+                "title": "DomainTitleEventData"
+            },
+            "DomainWhoisRdapEvent": {
+                "properties": {
+                    "event_type": {
+                        "type": "string",
+                        "const": "domain_whois_rdap",
+                        "title": "Event Type",
+                        "default": "domain_whois_rdap"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/DomainWhoisRdapEventData"
+                    },
+                    "metadata": {
+                        "$ref": "#/components/schemas/EventMetadata"
+                    },
+                    "tenant_metadata": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FeedItemTenantMetadata"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "data",
+                    "metadata"
+                ],
+                "title": "Lookalike Domain WHOIS RDAP"
+            },
+            "DomainWhoisRdapEventData": {
+                "properties": {
+                    "domain": {
+                        "type": "string",
+                        "title": "Domain",
+                        "description": "The lookalike domain."
+                    },
+                    "registrar": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Registrar",
+                        "description": "Registrar of the lookalike domain."
+                    },
+                    "contact_email": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Contact Email",
+                        "description": "Contact email of the lookalike domain."
+                    },
+                    "epp_status": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Epp Status",
+                        "description": "EPP status codes of the lookalike domain."
+                    },
+                    "registered_date": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Registered Date",
+                        "description": "Date and time the lookalike domain was registered."
+                    },
+                    "updated_date": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Updated Date",
+                        "description": "Date and time the registration was last updated."
+                    },
+                    "expires_date": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Expires Date",
+                        "description": "Date and time the registration expires."
+                    },
+                    "registrant": {
+                        "anyOf": [
+                            {
+                                "additionalProperties": true,
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Registrant",
+                        "description": "Registrant contact of the lookalike domain."
+                    },
+                    "administrative_contact": {
+                        "anyOf": [
+                            {
+                                "additionalProperties": true,
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Administrative Contact",
+                        "description": "Administrative contact of the lookalike domain."
+                    },
+                    "technical_contact": {
+                        "anyOf": [
+                            {
+                                "additionalProperties": true,
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Technical Contact",
+                        "description": "Technical contact of the lookalike domain."
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "domain"
+                ],
+                "title": "DomainWhoisRdapEventData"
             },
             "DownloadRequestStatus": {
                 "type": "string",
@@ -14963,7 +15677,7 @@
                     "query": {
                         "type": "string",
                         "title": "Query",
-                        "description": "Free-text query matched against entity names, aliases, indicator patterns and descriptions; an empty string matches every entity.",
+                        "description": "Free-text query matched against entity names, aliases, indicator patterns and descriptions; an empty string matches every entity. A restricted search term for the caller returns 400 `RESTRICTED_TERM`.",
                         "default": ""
                     },
                     "filters": {
@@ -15357,6 +16071,7 @@
                 "enum": [
                     "credentials",
                     "cookies",
+                    "files",
                     "associated_events",
                     "leaked_files",
                     "leaked_file_extensions",
@@ -15662,7 +16377,7 @@
                             }
                         ],
                         "title": "Has Notes",
-                        "description": "Restrict to events that have a note when true, or to events without a note when false. No filter is applied when omitted."
+                        "description": "Restrict to events that have a note when true, or to events without a note when false. Applied by the tenant feed only."
                     },
                     "status": {
                         "items": {
@@ -17137,7 +17852,7 @@
                         "maximum": 100.0,
                         "exclusiveMinimum": 0.0,
                         "title": "Size",
-                        "description": "Maximum number of items to return. Older plans return at most 10 items per page.",
+                        "description": "Maximum number of items to return. Older plans return at most 10 items per page. When the tenant has a global search quota, a page can hold fewer items than `size`.",
                         "default": 10
                     }
                 },
@@ -17460,7 +18175,7 @@
                             }
                         ],
                         "title": "Event Count",
-                        "description": "Number of events matched by the identifier; populated when listing identifiers and `null` when it was not computed."
+                        "description": "Number of events matched by the identifier; populated when listing, getting, creating, updating or merging identifiers and `null` when it was not computed."
                     },
                     "authorization_status": {
                         "anyOf": [
@@ -20010,6 +20725,36 @@
                 ],
                 "title": "MitigatedCredentialEventData"
             },
+            "MxRecordData": {
+                "properties": {
+                    "priority": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Priority",
+                        "description": "Priority of the mail exchange server."
+                    },
+                    "exchange": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Exchange",
+                        "description": "Host name of the mail exchange server."
+                    }
+                },
+                "type": "object",
+                "title": "MxRecordData"
+            },
             "NAICSIndustryDefinition": {
                 "properties": {
                     "codes": {
@@ -20857,6 +21602,36 @@
                     "next"
                 ],
                 "title": "PaginatedResults[StealerLogCredential, str]"
+            },
+            "PaginatedResults_StealerLogFile_str_": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/StealerLogFile"
+                        },
+                        "type": "array",
+                        "title": "Items",
+                        "description": "Results of the current page."
+                    },
+                    "next": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Next",
+                        "description": "Cursor to send in the next request to continue after this page, or `null` when no further page is available."
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "items",
+                    "next"
+                ],
+                "title": "PaginatedResults[StealerLogFile, str]"
             },
             "ParentContext": {
                 "properties": {
@@ -21771,7 +22546,7 @@
                         "type": "string",
                         "maxLength": 10000,
                         "title": "Query String",
-                        "description": "Free-form search query written in Flare's search query syntax, at most 10000 characters."
+                        "description": "Free-form search query written in Flare's search query syntax, at most 10000 characters. A wildcard in a field name returns 400 `WILDCARD_FIELD`, and a field that is not enabled on the account returns 403 `RESTRICTED_FIELD`."
                     }
                 },
                 "type": "object",
@@ -22221,7 +22996,7 @@
                     "upload_url": {
                         "type": "string",
                         "title": "Upload Url",
-                        "description": "The presigned URL to send the content of the file to with an HTTP `PUT` request, valid for 24 hours."
+                        "description": "The presigned URL to send the content of the file to with an HTTP `PUT` request, valid for 24 hours. Each call returns a new URL, even for the same `filename`."
                     }
                 },
                 "type": "object",
@@ -24016,10 +24791,39 @@
                         ],
                         "title": "Secrets Count",
                         "description": "Number of secrets found in this stealer log, if any were recorded."
+                    },
+                    "telegram_user_ids": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "integer"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Telegram User Ids",
+                        "description": "Telegram user IDs extracted from the victim's Telegram sessions in this stealer log, if any were found."
                     }
                 },
                 "type": "object",
                 "title": "StealerLogEventData"
+            },
+            "StealerLogFile": {
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "title": "Path",
+                        "description": "Path of the file in the stealer log."
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "path"
+                ],
+                "title": "StealerLogFile"
             },
             "StixCyberObservableType": {
                 "type": "string",
