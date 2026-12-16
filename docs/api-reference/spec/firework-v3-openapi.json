@@ -25,7 +25,7 @@
         "/firework/v3/identifiers/": {
             "get": {
                 "deprecated": true,
-                "description": "Return a page of the identifiers of the tenant the caller is acting in, each with its domain enrichment, event count and rate limits. Results are sorted by `order_by` in ascending order; `size` defaults to 20 and is capped at 100. To get the next page, pass the `next` value of the previous response in `from`. `total_count` is the number of identifiers matching the filters and can be 0 when counting is turned off for the tenant. Requires read access to the tenant's identifiers. Deprecated: use `GET /firework/v4/identifiers/` instead.",
+                "description": "Return a page of the identifiers of the tenant the caller is acting in, each with its domain enrichment, event count and rate limits. `total_count` is the number of identifiers matching the filters and can be 0 when counting is turned off for the tenant. Deprecated: use `GET /firework/v4/identifiers/` instead.",
                 "operationId": "get_identifiers_endpoint",
                 "parameters": [
                     {
@@ -47,7 +47,7 @@
                         }
                     },
                     {
-                        "description": "Field used to sort the identifiers; defaults to `id`.",
+                        "description": "Field used to sort the identifiers, in ascending order; defaults to `id`.",
                         "in": "query",
                         "name": "order_by",
                         "schema": {
@@ -197,7 +197,7 @@
         "/firework/v3/identifiers/{identifier_id}": {
             "get": {
                 "deprecated": true,
-                "description": "Return one identifier of the tenant the caller is acting in under `identifier`, with its rate limits. `enrichments` and `event_count` are not computed by this operation and are returned as null; use the list operation to get them. Requires read access to the identifier. Deprecated: use `GET /firework/v4/identifiers/{identifier_id}` instead.",
+                "description": "Return one identifier of the tenant the caller is acting in under `identifier`, with its rate limits. `enrichments` and `event_count` are not computed by this operation and are returned as null. Deprecated: use `GET /firework/v4/identifiers/{identifier_id}` instead.",
                 "operationId": "get_identifier_endpoint",
                 "parameters": [
                     {
@@ -250,7 +250,7 @@
         },
         "/firework/v3/identifiers/{identifier_id}/feed/credentials": {
             "get": {
-                "description": "Return a page of the leaked credentials found in the feed of an identifier, most recent first. To get the next page, pass the `next` value of the previous response in `from`; `total_count` is not computed and is returned as null. Requires read access to the identifier and the credentials browser permission, otherwise 403 `FORBIDDEN` is returned.",
+                "description": "Return a page of the leaked credentials found in the feed of an identifier, most recent first. `total_count` is not computed and is returned as null.",
                 "operationId": "get_leaked_credentials_feed_endpoint",
                 "parameters": [
                     {
